@@ -2025,33 +2025,10 @@ function mmToPx(mm) {
     }
 
     function autoFitDispenseForPrint(container) {
-        const dispense = container.querySelectorAll('.dispensa-page');
-        if (!dispense.length) return;
-        const prevStyle = container.getAttribute('style') || '';
-        const isAlreadyVisible = container.classList.contains('live-edit-paper');
-        if (!isAlreadyVisible) {
-            container.classList.add('live-edit-mode');
-            container.style.cssText = 'display:block !important; position:fixed; left:-9999px; top:0; width:190mm; padding:0; visibility:hidden;';
-        }
-        const safeTablePx = getA4SafeTableHeightPx();
-        dispense.forEach(dp => {
-            dp.style.zoom = '1';
-            const table = dp.closest('table.print-table');
-            const theadH = table && table.querySelector('thead') ? table.querySelector('thead').offsetHeight : 0;
-            const tfootH = table && table.querySelector('tfoot') ? table.querySelector('tfoot').offsetHeight : mmToPx(22);
-            const fixedChromeH = theadH + tfootH;
-            const dpH = dp.offsetHeight;
-
-            if (fixedChromeH + dpH > safeTablePx && fixedChromeH + dpH <= safeTablePx * 1.35) {
-                const availableForDp = Math.max(380, safeTablePx - fixedChromeH - 6);
-                const scale = Math.max(0.82, Math.floor((availableForDp / dpH) * 100) / 100);
-                dp.style.zoom = String(scale);
-            }
+        // Scala fissa e identica su tutto il manuale: nessuna variazione automatica per pagina
+        container.querySelectorAll('.dispensa-page').forEach(dp => {
+            dp.style.zoom = '0.94';
         });
-        if (!isAlreadyVisible) {
-            container.classList.remove('live-edit-mode');
-            container.setAttribute('style', prevStyle);
-        }
     }
 
     function refreshSheetPagination(sheet) {
@@ -2089,17 +2066,10 @@ function mmToPx(mm) {
             const headerTitleShort = headerTitleEl ? headerTitleEl.innerText.trim().slice(0, 42) : 'Intestazione capitolo';
 
             if (statusBadge) {
-                if (isDispensa && pageCount === 2 && overflowPx < 170) {
-                    statusBadge.innerHTML = `⚠️ Sfora di ${overflowPx}px (tra header e footer) &rarr; premi "-"`;
-                    statusBadge.style.background = '#fef3c7';
-                    statusBadge.style.color = '#92400e';
-                    statusBadge.style.borderColor = '#fcd34d';
-                } else {
-                    statusBadge.innerHTML = `📄 ${pageCount} Pagine A4 (con header e footer su ognuna)`;
-                    statusBadge.style.background = '#e0f2fe';
-                    statusBadge.style.color = '#075985';
-                    statusBadge.style.borderColor = '#7dd3fc';
-                }
+                statusBadge.innerHTML = `📄 ${pageCount} Pagine A4 (flusso continuo uniforme)`;
+                statusBadge.style.background = '#e0f2fe';
+                statusBadge.style.color = '#075985';
+                statusBadge.style.borderColor = '#7dd3fc';
             }
 
             const tbodyStartY = contentEl.offsetTop + theadPx + controlBarH;
@@ -2135,20 +2105,16 @@ function mmToPx(mm) {
             const target = td ? td.firstElementChild : block.firstElementChild;
             if (!target) return;
 
-            const currentZoom = Math.round((parseFloat(target.style.zoom) || 1) * 100);
+            const fixedZoom = Math.round((parseFloat(target.style.zoom) || 1) * 100);
             const bar = document.createElement('div');
             bar.className = 'no-print';
             bar.setAttribute('contenteditable', 'false');
             bar.style.cssText = 'display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; padding-bottom:6px; border-bottom:1px dashed #cbd5e1; font-family:Inter,sans-serif;';
             bar.innerHTML = `
                 <span class="page-status-badge" style="font-size:11px; font-weight:800; padding:2px 8px; border-radius:4px; border:1px solid #cbd5e1;">Calcolo...</span>
-                <div style="display:flex; align-items:center; gap:5px;">
-                    <span style="font-size:11px; font-weight:700; color:#475569; background:#f1f5f9; border:1px solid #cbd5e1; padding:2px 8px; border-radius:4px;">
-                        Scala: <strong class="zoom-label">${currentZoom}%</strong>
-                    </span>
-                    <button type="button" onclick="nudgeBlockZoom(this, -0.02)" title="Riduci del 2%" style="background:#e2e8f0; border:1px solid #94a3b8; color:#0f172a; font-weight:900; width:26px; height:22px; border-radius:4px; cursor:pointer;">-</button>
-                    <button type="button" onclick="nudgeBlockZoom(this, 0.02)" title="Ingrandisci del 2%" style="background:#e2e8f0; border:1px solid #94a3b8; color:#0f172a; font-weight:900; width:26px; height:22px; border-radius:4px; cursor:pointer;">+</button>
-                </div>
+                <span style="font-size:11px; font-weight:700; color:#475569; background:#f1f5f9; border:1px solid #cbd5e1; padding:2px 8px; border-radius:4px;">
+                    Formato Fisso Uniforme: <strong>${fixedZoom}%</strong>
+                </span>
             `;
             if (td) td.insertBefore(bar, target);
             else block.insertBefore(bar, target);
@@ -2172,18 +2138,6 @@ function mmToPx(mm) {
                 paperEl.querySelectorAll('.a4-sheet').forEach(s => refreshSheetPagination(s));
             }, 250);
         });
-    }
-
-    function nudgeBlockZoom(btn, delta) {
-        const bar = btn.closest('.no-print');
-        const target = bar.nextElementSibling;
-        const sheet = btn.closest('.a4-sheet');
-        if (!target) return;
-        const cur = parseFloat(target.style.zoom) || 1;
-        const next = Math.min(1.10, Math.max(0.75, Math.round((cur + delta) * 100) / 100));
-        target.style.zoom = String(next);
-        bar.querySelector('.zoom-label').innerText = Math.round(next * 100) + '%';
-        if (sheet) refreshSheetPagination(sheet);
     }
 
     function printBatch() {
