@@ -46,15 +46,16 @@
         .d-pratica { background-color: #022c22; border: 1px solid #064e3b; font-size: 11pt; line-height: 1.5; color: #d1fae5; }
         .d-pratica p { margin: 0 0 8px 0; }
         
-        /* Stili Matrice Compatta Raggruppata (3 Livelli) */
+        /* Stili Matrice Compatta Raggruppata (3 Livelli Anti-Orfano) */
         .matrice-columns-1 { column-count: 1; }
         @media (min-width: 1024px) { .matrice-columns-2 { column-count: 2; column-gap: 2rem; column-rule: 1px solid #334155; } }
-        .matrice-macro-title { column-span: all; background: linear-gradient(90deg, #1e3a8a, #0f172a); color: #ffffff; font-weight: 900; font-size: 0.95rem; letter-spacing: 1.2px; text-transform: uppercase; padding: 8px 14px; border-radius: 6px; border-left: 5px solid #38bdf8; margin-top: 1.75rem; margin-bottom: 0.75rem; }
-        .matrice-macro-title:first-child { margin-top: 0.25rem; }
+        .matrice-macro-lead { break-inside: avoid !important; page-break-inside: avoid !important; margin-top: 1.5rem; }
+        .matrice-macro-lead:first-child { margin-top: 0.25rem; }
+        .matrice-macro-title { background: linear-gradient(90deg, #1e3a8a, #0f172a); color: #ffffff; font-weight: 900; font-size: 0.95rem; letter-spacing: 1.2px; text-transform: uppercase; padding: 8px 14px; border-radius: 6px; border-left: 5px solid #38bdf8; margin-bottom: 0.65rem; break-after: avoid !important; page-break-after: avoid !important; }
+        .matrice-root-group, .matrice-keep-with-next { break-inside: avoid !important; page-break-inside: avoid !important; }
         .matrice-title { color: #fbbf24; font-weight: 900; font-size: 1.05rem; margin-top: 1.1rem; margin-bottom: 0.5rem; line-height: 1.35; border-left: 4px solid #fbbf24; background: rgba(251,191,36,0.06); padding: 6px 10px; text-transform: uppercase; break-inside: avoid; page-break-inside: avoid; }
         .matrice-single-title { color: #5eead4; font-weight: 800; font-size: 0.92rem; margin-top: 1.25rem; margin-bottom: 0.5rem; line-height: 1.3; border-left: 4px solid #14b8a6; background: rgba(20,184,166,0.08); padding: 6px 10px; text-transform: uppercase; letter-spacing: 0.4px; break-inside: avoid; page-break-inside: avoid; }
         .matrice-single-sub { font-weight: 600; color: #99f6e4; }
-        .matrice-keep-with-next { break-inside: avoid !important; page-break-inside: avoid !important; }
         .force-break-before { break-before: page !important; page-break-before: always !important; }
         .matrice-columns-2 .force-break-before { break-before: column !important; -webkit-column-break-before: always !important; page-break-before: auto !important; }
         #print-area.live-edit-mode .force-break-before { border-top: 2px dashed #2563eb !important; padding-top: 6px !important; margin-top: 10px !important; }
@@ -224,7 +225,7 @@
 
             .batch-page { page-break-after: always !important; break-after: page !important; }
             /* Evita la pagina bianca fantasma alla fine della stampa */
-            .batch-page:last-child { page-break-after: auto !important; break-after: auto !important; }
+            .batch-page:last-child, .batch-page:last-of-type { page-break-after: auto !important; break-after: auto !important; }
             .batch-page-fluid { page-break-after: auto !important; margin-bottom: 2rem; border-bottom: 2px dashed #cbd5e1; padding-bottom: 2rem; }
             .batch-page-fluid:last-child { border-bottom: none; }
             
@@ -236,8 +237,9 @@
             /* Stampa: Matrice Quiz a 2 Colonne */
             .matrice-columns-1 { column-count: 1 !important; display: block; }
             .matrice-columns-2 { column-count: 2 !important; column-gap: 12mm; column-rule: 1px solid #e2e8f0; }
-            .matrice-macro-title { display: block !important; column-span: all !important; background: #1e293b !important; color: #ffffff !important; font-weight: 900 !important; font-size: 9.5pt !important; letter-spacing: 1px; text-transform: uppercase; padding: 5px 10px !important; border-radius: 4px; border-left: 5px solid #d97706 !important; margin-top: 14pt !important; margin-bottom: 6pt !important; page-break-after: avoid !important; break-after: avoid !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-            .matrice-macro-title:first-child { margin-top: 2pt !important; }
+            .matrice-macro-lead { display: block !important; break-inside: avoid !important; page-break-inside: avoid !important; margin-top: 14pt !important; }
+            .matrice-macro-lead:first-child { margin-top: 2pt !important; }
+            .matrice-macro-title { display: block !important; background: #1e293b !important; color: #ffffff !important; font-weight: 900 !important; font-size: 9.5pt !important; letter-spacing: 1px; text-transform: uppercase; padding: 5px 10px !important; border-radius: 4px; border-left: 5px solid #d97706 !important; margin-top: 0 !important; margin-bottom: 6pt !important; page-break-after: avoid !important; break-after: avoid !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
             .matrice-title { display: block !important; color: #1e3a8a !important; font-weight: 900 !important; font-size: 10pt !important; margin-top: 9pt !important; margin-bottom: 4pt !important; line-height: 1.2 !important; border-left: 4px solid #d97706 !important; padding: 3px 6px !important; background: #f8fafc !important; page-break-after: avoid !important; break-after: avoid !important; text-transform: uppercase; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
             .matrice-single-title { display: block !important; color: #0f766e !important; font-weight: 800 !important; font-size: 9pt !important; margin-top: 9pt !important; margin-bottom: 4pt !important; line-height: 1.2 !important; border-left: 4px solid #0d9488 !important; padding: 3px 6px !important; background: #f0fdfa !important; page-break-after: avoid !important; break-after: avoid !important; text-transform: uppercase; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
             .matrice-single-sub { color: #115e59 !important; font-weight: 600 !important; }
@@ -1179,7 +1181,7 @@ function renderMappaConcettuale(text, prefix) {
             </div>`;
     }
 
-// --- RENDER MATRICE COMPATTA (MACRO-SEZIONI, RADICI E QUESITI SINGOLI) ---
+// --- RENDER MATRICE COMPATTA (MACRO-SEZIONI, RADICI E QUESITI SINGOLI ANTI-ORFANO) ---
 function renderMatrice(text, prefix) {
         const lines = text.split('\n');
         
@@ -1190,32 +1192,13 @@ function renderMatrice(text, prefix) {
         }).length;
 
         let colClass = quizCount > 15 ? 'matrice-columns-2' : 'matrice-columns-1';
-        let html = `<div class="${colClass}">`;
-        
         currentCsvData[prefix] = [["Radice Base", "Continuazione", "Frase Unita Completa", "Esito (V/F)", "Motivazione Tecnica"]];
         
+        let sections = [{ macroTitle: null, blocks: [] }];
+        let currentBlock = null;
         let currentMatriceVisual = "";
         let currentMatriceClean = "";
         let isSingleMode = false;
-        let pendingTitleHtml = "";
-        let currentGroup = { vere: [], false: [] };
-
-        function flushGroup() {
-            const allRows = [...currentGroup.vere, ...currentGroup.false];
-            if (allRows.length > 0) {
-                if (pendingTitleHtml) {
-                    html += `<div class="matrice-keep-with-next">${pendingTitleHtml}${allRows[0]}</div>`;
-                    for (let i = 1; i < allRows.length; i++) html += allRows[i];
-                    pendingTitleHtml = "";
-                } else {
-                    allRows.forEach(q => html += q);
-                }
-                currentGroup = { vere: [], false: [] };
-            } else if (pendingTitleHtml) {
-                html += pendingTitleHtml;
-                pendingTitleHtml = "";
-            }
-        }
 
         lines.forEach(line => {
             let l = line.trim(); if(!l) return;
@@ -1224,23 +1207,24 @@ function renderMatrice(text, prefix) {
             // 1. Macro-categoria interna: --- TITOLO ---
             let macroMatch = l.match(/^---+\s*(.+?)\s*---+$/);
             if (macroMatch) {
-                flushGroup();
+                currentBlock = null;
                 currentMatriceVisual = "";
                 currentMatriceClean = "";
                 isSingleMode = false;
-                html += `<div class="matrice-macro-title">${macroMatch[1].trim()}</div>`;
+                sections.push({ macroTitle: macroMatch[1].trim(), blocks: [] });
                 return;
             }
 
             // 2. Blocco Quesiti Singoli: [QUESITI SINGOLI - ...] o [QUESITO SINGOLO - ...]
             let singleMatch = l.match(/^\[QUESIT[OI]\s+SINGOL[OI](?:\s*[-–—:]\s*(.+?))?\]$/i);
             if (singleMatch) {
-                flushGroup();
                 currentMatriceVisual = "";
                 currentMatriceClean = "";
                 isSingleMode = true;
                 let subTitle = singleMatch[1] ? singleMatch[1].trim() : "";
-                pendingTitleHtml = `<div class="matrice-single-title"><i class="fa-solid fa-list-check mr-1.5"></i>Quesiti Singoli${subTitle ? ` <span class="matrice-single-sub">&mdash; ${subTitle}</span>` : ''}</div>`;
+                let tHtml = `<div class="matrice-single-title"><i class="fa-solid fa-list-check mr-1.5"></i>Quesiti Singoli${subTitle ? ` <span class="matrice-single-sub">&mdash; ${subTitle}</span>` : ''}</div>`;
+                currentBlock = { titleHtml: tHtml, vere: [], false: [] };
+                sections[sections.length - 1].blocks.push(currentBlock);
                 return;
             }
 
@@ -1248,13 +1232,19 @@ function renderMatrice(text, prefix) {
 
             // 3. Radice Matrice (intestazione in maiuscolo prima dei ...)
             if (!isContinuation && !isSingleMode) {
-                flushGroup(); 
                 isSingleMode = false;
                 currentMatriceVisual = l.replace(/^\*+|\*+$/g, '').replace(/^#+\s*/, '').trim();
                 currentMatriceClean = currentMatriceVisual.replace(/\.\.\.$/, '').trim();
-                pendingTitleHtml = `<div class="matrice-title">${currentMatriceVisual}</div>`;
+                let tHtml = `<div class="matrice-title">${currentMatriceVisual}</div>`;
+                currentBlock = { titleHtml: tHtml, vere: [], false: [] };
+                sections[sections.length - 1].blocks.push(currentBlock);
             } else {
-                // 4. Singolo Quiz (continuazione con ... oppure quesito autonomo)
+                // 4. Singolo Quiz
+                if (!currentBlock) {
+                    currentBlock = { titleHtml: "", vere: [], false: [] };
+                    sections[sections.length - 1].blocks.push(currentBlock);
+                }
+
                 let parts = l.split('|'); 
                 let rawQuizText = parts[0].trim(); 
                 let esitoStr = parts.length > 1 ? parts[1].trim().toUpperCase() : "";
@@ -1286,12 +1276,49 @@ function renderMatrice(text, prefix) {
                 if(expText) rowHtml += `<span class="matrice-exp">${expText}</span>`;
                 rowHtml += `</div></div>`;
                 
-                if(isVero) currentGroup.vere.push(rowHtml); else currentGroup.false.push(rowHtml);
+                if(isVero) currentBlock.vere.push(rowHtml); else currentBlock.false.push(rowHtml);
                 currentCsvData[prefix].push([radiceCsv, testoClean, fraseCompleta, isVero ? "V" : "F", expText]);
             }
         });
-        flushGroup(); 
-        html += '</div>';
+
+        function renderBlockHtml(blk) {
+            const allRows = [...blk.vere, ...blk.false];
+            if (allRows.length === 0 && !blk.titleHtml) return '';
+            if (allRows.length <= 8) {
+                return `<div class="matrice-root-group">${blk.titleHtml}${allRows.join('')}</div>`;
+            } else {
+                const headRows = allRows.slice(0, 2).join('');
+                const tailRows = allRows.slice(2).join('');
+                return `<div class="matrice-keep-with-next">${blk.titleHtml}${headRows}</div>${tailRows}`;
+            }
+        }
+
+        let html = '';
+        sections.forEach(sec => {
+            const validBlocks = sec.blocks.filter(b => b.titleHtml || b.vere.length > 0 || b.false.length > 0);
+            if (!sec.macroTitle && validBlocks.length === 0) return;
+
+            if (sec.macroTitle) {
+                const macroHtml = `<div class="matrice-macro-title">${sec.macroTitle}</div>`;
+                if (validBlocks.length > 0) {
+                    const firstBlockHtml = renderBlockHtml(validBlocks[0]);
+                    const restBlocksHtml = validBlocks.slice(1).map(renderBlockHtml).join('');
+                    html += `
+                        <div class="matrice-macro-lead">
+                            ${macroHtml}
+                            <div class="${colClass}">${firstBlockHtml}</div>
+                        </div>
+                        ${restBlocksHtml ? `<div class="${colClass}">${restBlocksHtml}</div>` : ''}
+                    `;
+                } else {
+                    html += macroHtml;
+                }
+            } else {
+                const blocksHtml = validBlocks.map(renderBlockHtml).join('');
+                html += `<div class="${colClass}">${blocksHtml}</div>`;
+            }
+        });
+
         document.getElementById(`${prefix}-matrice-render`).innerHTML = html;
     }
     /* ==========================================================================
@@ -2167,17 +2194,17 @@ function mmToPx(mm) {
                         <button onclick="triggerLiveEditWindowPrint('${targetTitle.replace(/'/g, "\\'")}')" class="bg-emerald-500 hover:bg-emerald-400 text-slate-900 px-5 py-1.5 rounded-lg font-black text-sm transition shadow-lg"><i class="fa-solid fa-print mr-1.5"></i> Stampa / Salva PDF</button>
                     </div>
                 </div>
+                ${footerHtml}
                 <div class="live-edit-paper" contenteditable="true" spellcheck="false">
                     ${built.html}
                 </div>
-                ${footerHtml}
             `;
             const paper = printArea.querySelector('.live-edit-paper');
             autoFitDispenseForPrint(paper);
             setupLiveSheets(paper);
         } else {
             printArea.classList.remove('live-edit-mode');
-            printArea.innerHTML = `${built.html}${footerHtml}`;
+            printArea.innerHTML = `${footerHtml}${built.html}`;
             autoFitDispenseForPrint(printArea);
             document.title = targetTitle;
             window.onafterprint = () => {
@@ -2209,7 +2236,7 @@ function mmToPx(mm) {
             return;
         }
         const el = sel.anchorNode.nodeType === 3 ? sel.anchorNode.parentElement : sel.anchorNode;
-        const target = el.closest('.matrice-keep-with-next, .matrice-macro-title, .matrice-row, .pagina-row, .d-section');
+        const target = el.closest('.matrice-macro-lead, .matrice-root-group, .matrice-keep-with-next, .matrice-macro-title, .matrice-row, .pagina-row, .d-section');
         if (!target) {
             alert("Posiziona il cursore dentro un sottotitolo o un quiz per spostarlo.");
             return;
