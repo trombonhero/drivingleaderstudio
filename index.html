@@ -144,6 +144,20 @@
         #print-area.live-edit-mode .matrice-single-sub { color: #115e59 !important; }
         #print-area.live-edit-mode .matrice-row { color: #000 !important; }
         #print-area.live-edit-mode .matrice-exp { color: #555 !important; }
+        #print-area.live-edit-mode .ob-sheet { font-family: 'Segoe UI', Arial, sans-serif; text-align: left; color: #000 !important; }
+        #print-area.live-edit-mode .ob-cap-container { margin-bottom: 18px; }
+        #print-area.live-edit-mode .ob-cap-header { border-bottom: 2px solid #000; padding-bottom: 4px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: baseline; }
+        #print-area.live-edit-mode .ob-cap-title { font-size: 11pt; font-weight: 900; color: #000 !important; text-transform: uppercase; letter-spacing: 0.5px; }
+        #print-area.live-edit-mode .ob-par-block { margin-bottom: 14px; }
+        #print-area.live-edit-mode .ob-par-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; border-left: 3px solid #000; padding-left: 8px; }
+        #print-area.live-edit-mode .ob-par-title { font-size: 9.5pt; font-weight: 800; color: #000 !important; text-transform: uppercase; letter-spacing: 0.3px; }
+        #print-area.live-edit-mode .ob-par-time { font-size: 8.5pt; font-weight: 700; color: #333 !important; font-family: monospace; white-space: nowrap; }
+        #print-area.live-edit-mode .ob-senso-box { font-size: 9pt; color: #222 !important; font-style: italic; margin: 3px 0 8px 11px; padding: 3px 0 3px 8px; border-left: 1.5px solid #888; line-height: 1.35; }
+        #print-area.live-edit-mode .ob-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid #e5e5e5; }
+        #print-area.live-edit-mode .ob-checkbox { display: inline-block; width: 14px; height: 14px; border: 1.5px solid #000; border-radius: 3px; margin-top: 2px; margin-right: 10px; flex-shrink: 0; background: white; }
+        #print-area.live-edit-mode .ob-text { font-size: 10pt; color: #000 !important; line-height: 1.4; font-weight: 500; flex-grow: 1; }
+        #print-area.live-edit-mode .ob-time-tag { font-size: 8pt; font-weight: 700; color: #000 !important; border: 1px solid #000; padding: 1px 6px; border-radius: 3px; white-space: nowrap; flex-shrink: 0; font-family: monospace; }
+        #print-area.live-edit-mode .ob-notes-area { margin-top: 16px; border: 1.5px dashed #555; border-radius: 6px; padding: 12px 14px; background: white !important; }
         #live-edit-toolbar { position: fixed; top: 0; left: 0; right: 0; height: 56px; background: #0f172a; color: white; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; z-index: 100000; box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
         @media print {
             #live-edit-toolbar, .a4-break-marker { display: none !important; }
@@ -1868,7 +1882,7 @@ function createPrintHeader(meta, docTitle) {
                 <table class="print-table">
                     <thead class="print-thead"><tr><td>${headerHtml}</td></tr></thead>
                     <tfoot class="print-tfoot"><tr><td style="height: 22mm; border: none; padding: 0;"></td></tr></tfoot>
-                    <tbody><tr><td>${bodyHtml}${notesHtml}</td></tr></tbody>
+                    <tbody><tr><td><div class="ob-body-wrapper">${bodyHtml}${notesHtml}</div></td></tr></tbody>
                 </table>
             </div>
         `;
@@ -1938,7 +1952,7 @@ function buildBatchHtmlContent() {
                     if(document.getElementById('batch-matrice-render').innerHTML) unitoHtml += `<div>${document.getElementById('batch-matrice-render').innerHTML}</div>`;
                     combinedHtml += `<div class="batch-page"><table class="print-table"><thead class="print-thead"><tr><td>${createPrintHeader(meta, 'Dispensa & Quiz')}</td></tr></thead><tfoot class="print-tfoot"><tr><td style="height: 22mm; border: none; padding: 0;"></td></tr></tfoot><tbody><tr><td>${unitoHtml}</td></tr></tbody></table></div>`;
                 } else {
-                    if(wantDispense && wantMatrici) {
+                    if(wantDispense && wantMatrici && !wantObiettivi) {
                         if(currentDispensaHtml['batch']) {
                             combinedHtml += `<div style="break-before: left; page-break-before: left;"><table class="print-table"><thead class="print-thead"><tr><td>${createPrintHeader(meta, 'Dispensa Allievi')}</td></tr></thead><tfoot class="print-tfoot"><tr><td style="height: 22mm; border: none; padding: 0;"></td></tr></tfoot><tbody><tr><td>${currentDispensaHtml['batch']}</td></tr></tbody></table></div>`;
                         }
