@@ -182,6 +182,13 @@
         #print-area.live-edit-mode .ob-text { font-size: 10pt; color: #000 !important; line-height: 1.4; font-weight: 500; flex-grow: 1; }
         #print-area.live-edit-mode .ob-time-tag { font-size: 8pt; font-weight: 700; color: #000 !important; border: 1px solid #000; padding: 1px 6px; border-radius: 3px; white-space: nowrap; flex-shrink: 0; font-family: monospace; }
         #print-area.live-edit-mode .ob-notes-area { margin-top: 16px; border: 1.5px dashed #555; border-radius: 6px; padding: 12px 14px; background: white !important; }
+        #print-area.live-edit-mode .indice-sheet { font-family: 'Segoe UI', Arial, sans-serif; text-align: left; color: #000 !important; }
+        #print-area.live-edit-mode .ind-cap-block { margin-top: 12px; margin-bottom: 8px; }
+        #print-area.live-edit-mode .ind-cap-code { font-size: 9.5pt; font-weight: 900; color: #1e3a8a !important; text-transform: uppercase; letter-spacing: 0.6px; border-left: 4px solid #d97706; padding-left: 8px; margin-bottom: 2px; }
+        #print-area.live-edit-mode .ind-cap-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 9.5pt; font-weight: 800; color: #000 !important; border-bottom: 1.5px solid #cbd5e1; padding: 2px 0 4px 12px; margin-bottom: 4px; }
+        #print-area.live-edit-mode .ind-par-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 9pt; color: #1e293b !important; border-bottom: 1px dotted #cbd5e1; padding: 3px 0 3px 16px; }
+        #print-area.live-edit-mode .ind-extra-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 9.2pt; font-weight: 700; color: #0f172a !important; border-bottom: 1px dotted #94a3b8; padding: 5px 0; }
+        #print-area.live-edit-mode .ind-pag { font-family: monospace; font-weight: 800; color: #000 !important; white-space: nowrap; flex-shrink: 0; }
         @media print {
             #live-edit-toolbar, .a4-break-marker { display: none !important; }
             #print-area.live-edit-mode .force-break-before { border-top: none !important; padding-top: 0 !important; }
@@ -288,6 +295,13 @@
             .ob-text { font-size: 10pt; color: #000 !important; line-height: 1.4; font-weight: 500; flex-grow: 1; }
             .ob-time-tag { font-size: 8pt; font-weight: 700; color: #000 !important; border: 1px solid #000; padding: 1px 6px; border-radius: 3px; white-space: nowrap; flex-shrink: 0; font-family: monospace; }
             .ob-notes-area { margin-top: 16px; border: 1.5px dashed #555; border-radius: 6px; padding: 12px 14px; background: white !important; page-break-inside: avoid; }
+            .indice-sheet { font-family: 'Segoe UI', Arial, sans-serif; text-align: left; background: white !important; color: black !important; }
+            .ind-cap-block { margin-top: 12px; margin-bottom: 8px; page-break-inside: avoid; }
+            .ind-cap-code { font-size: 9.5pt; font-weight: 900; color: #1e3a8a !important; text-transform: uppercase; letter-spacing: 0.6px; border-left: 4px solid #d97706; padding-left: 8px; margin-bottom: 2px; page-break-after: avoid; }
+            .ind-cap-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 9.5pt; font-weight: 800; color: #000 !important; border-bottom: 1.5px solid #cbd5e1; padding: 2px 0 4px 12px; margin-bottom: 4px; page-break-after: avoid; }
+            .ind-par-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 9pt; color: #1e293b !important; border-bottom: 1px dotted #cbd5e1; padding: 3px 0 3px 16px; page-break-inside: avoid; }
+            .ind-extra-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 9.2pt; font-weight: 700; color: #0f172a !important; border-bottom: 1px dotted #94a3b8; padding: 5px 0; page-break-inside: avoid; }
+            .ind-pag { font-family: monospace; font-weight: 800; color: #000 !important; white-space: nowrap; flex-shrink: 0; }
 
             /* Stampa: Vecchia Mappa Concettuale (se rimasta in memoria) */
             .mindmap-root { background: #1e3a8a !important; color: white !important; font-weight: 900; font-size: 18pt !important; padding: 12px 24px; border-radius: 6px; text-transform: uppercase; margin-bottom: 15px; text-align: center; width: 90%; border: 2px solid #1e3a8a;}
@@ -446,8 +460,11 @@
                     <label class="text-slate-300 hover:text-white cursor-pointer text-sm flex items-center gap-2 font-semibold">
                         <input type="checkbox" id="batch-dispense" checked class="w-4 h-4 accent-amber-500 rounded cursor-pointer"> <span class="hidden md:inline">Dispense</span><span class="md:hidden">Disp</span>
                     </label>
-                    <label class="text-slate-300 hover:text-white cursor-pointer text-sm flex items-center gap-2 font-semibold border-l border-slate-600 pl-3" title="Stampa Foglio di Marcia con gli Obiettivi Didattici per i candidati">
+                    <label class="text-slate-300 hover:text-white cursor-pointer text-sm flex items-center gap-2 font-semibold border-l border-slate-600 pl-3" title="Stampa Foglio di Marcia con gli Obiettivi Didattici all'inizio di ogni capitolo">
                         <input type="checkbox" id="batch-obiettivi" class="w-4 h-4 accent-teal-400 rounded cursor-pointer"> <span class="hidden md:inline text-teal-400 font-bold">Obiettivi</span><span class="md:hidden text-teal-400 font-bold">Ob.</span>
+                    </label>
+                    <label class="text-slate-300 hover:text-white cursor-pointer text-sm flex items-center gap-2 font-semibold border-l border-slate-600 pl-3" title="Genera Indice Generale automatico modificabile al volo">
+                        <input type="checkbox" id="batch-indice" class="w-4 h-4 accent-indigo-400 rounded cursor-pointer"> <span class="hidden md:inline text-indigo-400 font-bold">Indice</span><span class="md:hidden text-indigo-400 font-bold">Ind.</span>
                     </label>
                 </div>
                 <div class="flex gap-4 border-l border-slate-600 pl-4 md:pl-6 shrink-0 items-center">
@@ -599,6 +616,7 @@
                             <option value="cover">Pagina 1: Copertina Principale A4</option>
                             <option value="author">Pagina 2: Chi sono, il Metodo & Nota Quiz</option>
                             <option value="index">Pagina 3: Scheda Candidato & Indice Generale</option>
+                            <option value="resources">Fondo Volume: Risorse Extra Gratuite & QR Code</option>
                             <option value="notes">Fondo Volume: Pagine Note Personali</option>
                         </select>
                     </div>
@@ -655,6 +673,24 @@ Da questa esperienza quotidiana nasce il progetto "Dalla Norma alla Strada": uno
                         <div>
                             <label class="block text-xs font-bold text-slate-400 mb-1">Righe Indice (Formato: Titolo Capitolo | Pagina)</label>
                             <textarea id="ed-index-rows" rows="9" oninput="updateEditorialPreview()" class="w-full bg-slate-900 border border-slate-700 text-slate-200 p-2.5 rounded-lg font-mono text-xs" placeholder="Capitolo 01 - Masse e dimensioni | 5&#10;Capitolo 02 - Tempi di guida | 32"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Campi Specifici Risorse Extra -->
+                    <div id="ed-fields-resources" class="hidden space-y-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 mb-1">Titolo del Volume citato nel ringraziamento</label>
+                            <input type="text" id="ed-res-book" value="CQC Persone: Specialistica Viaggiatori" oninput="updateEditorialPreview()" class="w-full bg-slate-900 border border-slate-700 text-white p-2.5 rounded-lg text-sm font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 mb-1">URL Ufficiale Payhip (genera in automatico il QR Code)</label>
+                            <input type="text" id="ed-res-url" value="https://payhip.com/dallanormaallastrada" oninput="updateEditorialPreview()" class="w-full bg-slate-900 border border-slate-700 text-emerald-300 p-2.5 rounded-lg font-mono text-xs">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 mb-1">Contenuti del Kit Digitale Gratuito (1 voce per riga)</label>
+                            <textarea id="ed-res-items" rows="6" oninput="updateEditorialPreview()" class="w-full bg-slate-900 border border-slate-700 text-slate-200 p-2.5 rounded-lg text-xs leading-relaxed">La Roadmap delle 53 Competenze in PDF stampabile, per tenere sempre a portata di mano il tuo calendario di studio e le caselle di spunta.
+Le Schede Tascabili "Il Campo Minato", con il riepilogo rapido delle trappole d'esame più frequenti sugli obiettivi 1.5, 1.6, 2.3 e 3.8.
+Eventuali aggiornamenti normativi collegati ai programmi ministeriali CQC.</textarea>
                         </div>
                     </div>
 
@@ -1911,6 +1947,180 @@ function createPrintHeader(meta, docTitle) {
         `;
     }
 
+function generateIndiceSheetHtml(selectedDocs, opts) {
+    if(!selectedDocs || selectedDocs.length === 0) return "";
+    const aula = selectedDocs[0].aula || "Manuale Didattico";
+    const isPersonalBrand = document.getElementById('batch-brand-personale') && document.getElementById('batch-brand-personale').checked;
+
+    // Raggruppa per capitolo in ordine naturale
+    const capMap = new Map();
+    selectedDocs.forEach(doc => {
+        const capKey = doc.obiettivo || "Programma";
+        if (!capMap.has(capKey)) capMap.set(capKey, []);
+        capMap.get(capKey).push(doc);
+    });
+
+    const sortedCapKeys = Array.from(capMap.keys()).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+
+    let grandTotalCompetenze = 0;
+    let grandTotalMinutes = 0;
+    const chaptersData = [];
+
+    sortedCapKeys.forEach((capRaw, capIdx) => {
+        const docsInCap = [...capMap.get(capRaw)].sort((a, b) => (a.argomento || "").localeCompare(b.argomento || "", undefined, { numeric: true }));
+        let capCompetenze = 0;
+        let capMinutes = 0;
+        const parsList = [];
+
+        docsInCap.forEach((doc, parIdx) => {
+            let mins = 0;
+            if (doc.tempo) {
+                const m = doc.tempo.match(/\d+/);
+                if (m) mins = parseInt(m[0], 10);
+            }
+
+            // Conta le competenze (OBIETTIVO PRATICO:)
+            const lines = (doc.rawText || "").split('\n');
+            let compCount = 0;
+            lines.forEach(line => {
+                if (line.toUpperCase().includes('OBIETTIVO PRATICO:')) compCount++;
+            });
+            if (compCount === 0) compCount = 1;
+
+            // Stima pagine del singolo paragrafo per dare una base numerica già pronta
+            let estPages = 0;
+            if (opts.wantDispense && (doc.rawText || "").includes('=== DISPENSA ALLIEVI ===')) estPages += 1;
+            if (opts.wantMatrici && (doc.rawText || "").includes('=== MATRICE QUIZ ===')) {
+                const matPart = doc.rawText.split('=== MATRICE QUIZ ===')[1].split('=== DISPENSA ALLIEVI ===')[0];
+                const qCount = matPart.split('\n').filter(l => l.includes('|') || l.trim().startsWith('...')).length;
+                estPages += Math.max(1, Math.ceil(qCount / 26));
+            }
+            if (opts.wantMappe) estPages += 2;
+            if (opts.wantConcept) estPages += 1;
+            if (estPages === 0) estPages = 2;
+
+            capCompetenze += compCount;
+            capMinutes += mins;
+
+            // Pulisce eventuale prefisso lungo ripetuto nel titolo paragrafo
+            let parTitle = (doc.argomento || "Modulo").trim();
+            parTitle = parTitle.replace(/^\d+\.\s*Obiettivo\s+[\d\.]+\s*Par\.\s*\d+\s*/i, '');
+            if (!/^\d+\.\d+/.test(parTitle)) {
+                parTitle = `${capIdx + 1}.${parIdx + 1} ${parTitle}`;
+            }
+
+            parsList.push({
+                title: parTitle,
+                mins: mins,
+                estPages: estPages
+            });
+        });
+
+        grandTotalCompetenze += capCompetenze;
+        grandTotalMinutes += capMinutes;
+
+        // Separa intestazione Capitolo/Obiettivo dal sottotitolo descrittivo
+        let capCode = `CAPITOLO ${capIdx + 1}`;
+        let capDesc = capRaw.trim();
+        const dashSplit = capRaw.match(/^(.+?)\s*[-–—]\s*(.+)$/);
+        if (dashSplit) {
+            const leftClean = dashSplit[1].replace(/^\d+\.\s*/, '').trim().toUpperCase();
+            capCode = leftClean.startsWith('CAPITOLO') ? leftClean : `CAPITOLO ${capIdx + 1} — ${leftClean}`;
+            let rightClean = dashSplit[2].trim();
+            if (rightClean === rightClean.toUpperCase()) {
+                rightClean = rightClean.charAt(0).toUpperCase() + rightClean.slice(1).toLowerCase();
+            }
+            capDesc = rightClean;
+        }
+
+        chaptersData.push({
+            capCode,
+            capDesc,
+            competenze: capCompetenze,
+            mins: capMinutes,
+            pars: parsList
+        });
+    });
+
+    const formattedTotalMins = grandTotalMinutes.toLocaleString('it-IT');
+    const hours = Math.floor(grandTotalMinutes / 60);
+    const remMins = grandTotalMinutes % 60;
+    const hoursStr = hours > 0 ? ` (~${hours} ore${remMins > 0 ? ` e ${remMins} min` : ''})` : '';
+
+    let pageCursor = 5;
+    let chaptersHtml = "";
+
+    chaptersData.forEach(ch => {
+        const chStartPage = pageCursor;
+        if (opts.wantObiettivi) {
+            pageCursor += Math.max(1, Math.ceil(ch.competenze / 9));
+        }
+
+        let parsHtml = "";
+        ch.pars.forEach(p => {
+            const parPage = pageCursor;
+            pageCursor += p.estPages;
+            parsHtml += `
+                <div class="ind-par-row">
+                    <span>- ${p.title} ${p.mins > 0 ? `(~${p.mins} min)` : ''}</span>
+                    <span class="ind-pag">&mdash; Pag. ${parPage}</span>
+                </div>
+            `;
+        });
+
+        chaptersHtml += `
+            <div class="ind-cap-block">
+                <div class="ind-cap-code">${ch.capCode}</div>
+                <div class="ind-cap-row">
+                    <span>${ch.capDesc} (${ch.competenze} Competenze &bull; ~${ch.mins.toLocaleString('it-IT')} min)</span>
+                    <span class="ind-pag">&mdash; Pag. ${chStartPage}</span>
+                </div>
+                ${parsHtml}
+            </div>
+        `;
+    });
+
+    const headerHtml = `
+        <div style="border-bottom: 2.5px solid #000; padding-bottom: 10px; margin-bottom: 14px;">
+            <div style="display: flex; justify-content: space-between; align-items: baseline;">
+                <p style="font-size: 8.5pt; color: #000; margin: 0; text-transform: uppercase; font-weight: 900; letter-spacing: 1px;">
+                    ${isPersonalBrand ? 'DALLA NORMA ALLA STRADA' : 'CONTI AUTOSCUOLE'} <span style="font-weight: normal; color: #444;">| <span class="live-aula-target">${aula}</span></span>
+                </p>
+            </div>
+            <h1 style="font-size: 16pt; font-weight: 900; margin: 6px 0 3px 0; color: #000; text-transform: uppercase; line-height: 1.1;">
+                INDICE GENERALE DEL MANUALE
+            </h1>
+            <p style="font-size: 9.5pt; font-weight: 800; color: #1e3a8a; margin: 0;">
+                ${grandTotalCompetenze} Competenze &bull; Tempo di studio stimato: ~${formattedTotalMins} minuti${hoursStr}
+            </p>
+        </div>
+    `;
+
+    const bodyHtml = `
+        <div class="indice-sheet">
+            <div class="ind-extra-row">
+                <span>- Introduzione al Metodo &ldquo;Dalla Norma alla Strada&rdquo;</span>
+                <span class="ind-pag">&mdash; Pag. 3</span>
+            </div>
+            ${chaptersHtml}
+            <div class="ind-extra-row" style="margin-top: 10px;">
+                <span>- Risorse Extra Gratuite e Kit di Ripasso</span>
+                <span class="ind-pag">&mdash; Pag. ${pageCursor}</span>
+            </div>
+        </div>
+    `;
+
+    return `
+        <div class="batch-page">
+            <table class="print-table">
+                <thead class="print-thead"><tr><td>${headerHtml}</td></tr></thead>
+                <tfoot class="print-tfoot"><tr><td style="height: 22mm; border: none; padding: 0;"></td></tr></tfoot>
+                <tbody><tr><td>${bodyHtml}</td></tr></tbody>
+            </table>
+        </div>
+    `;
+}
+
 function buildBatchHtmlContent() {
         const selectedIds = Array.from(globalSelectedIds);
         const wantMappe = document.getElementById('batch-mappe') ? document.getElementById('batch-mappe').checked : false;
@@ -1918,10 +2128,11 @@ function buildBatchHtmlContent() {
         const wantDispense = document.getElementById('batch-dispense') ? document.getElementById('batch-dispense').checked : false;
         const wantConcept = document.getElementById('batch-concept') ? document.getElementById('batch-concept').checked : false;
         const wantObiettivi = document.getElementById('batch-obiettivi') ? document.getElementById('batch-obiettivi').checked : false;
+        const wantIndice = document.getElementById('batch-indice') ? document.getElementById('batch-indice').checked : false;
         const forceMappaBreak = document.getElementById('batch-mappe-break') ? document.getElementById('batch-mappe-break').checked : false;
         const unisciPagine = document.getElementById('batch-unisci') ? document.getElementById('batch-unisci').checked : false;
 
-        if(!wantMappe && !wantMatrici && !wantDispense && !wantConcept && !wantObiettivi) {
+        if(!wantMappe && !wantMatrici && !wantDispense && !wantConcept && !wantObiettivi && !wantIndice) {
             alert("Seleziona almeno un tipo di documento da esportare/stampare.");
             return null;
         }
@@ -1939,69 +2150,85 @@ function buildBatchHtmlContent() {
             if(doc) selectedDocObjects.push(doc);
         });
 
-        // 1. FOGLIO OBIETTIVI (Se spuntato)
-        if(wantObiettivi) {
-            if (typeof generateObiettiviSheetHtml === "function") {
-                combinedHtml += generateObiettiviSheetHtml(selectedDocObjects);
-            } else {
-                alert("Errore: manca la funzione generateObiettiviSheetHtml nel codice.");
-                return null;
-            }
-        }
-
-        // Pagina 1 vuota solo se Dispensa e Matrice sono separate a libro
-        if (wantDispense && wantMatrici && !unisciPagine && !wantObiettivi) {
-            combinedHtml += `<div style="page-break-after: always; break-after: page; height: 1px;">&nbsp;</div>`;
-        }
-
-        // 2. ALTRI DOCUMENTI (Mappe, Dispense, Matrici, Infografiche)
-        if (wantMappe || wantMatrici || wantDispense || wantConcept) {
-            selectedDocObjects.forEach((doc) => {
-                if(!processAndRender(doc.rawText, 'batch', true, doc.imageUrl)) return;
-                const meta = currentDocMeta['batch'];
-                if(!firstMeta) firstMeta = meta;
-
-                if(wantConcept && currentConceptMapHtml['batch']) {
-                    combinedHtml += `<div class="batch-page">${currentConceptMapHtml['batch']}</div>`;
-                }
-                if(wantMappe) {
-                    let pageClass = forceMappaBreak ? 'batch-page' : 'batch-page-fluid';
-                    combinedHtml += `<div class="${pageClass}"><table class="print-table"><thead class="print-thead"><tr><td>${createPrintHeader(meta, 'Mappa di Regia')}</td></tr></thead><tfoot class="print-tfoot"><tr><td style="height: 22mm; border: none; padding: 0;"></td></tr></tfoot><tbody><tr><td>${document.getElementById('batch-mappa-render').innerHTML}</td></tr></tbody></table></div>`;
-                }
-                
-                if (unisciPagine && wantDispense && wantMatrici) {
-                    let unitoHtml = "";
-                    if(currentDispensaHtml['batch']) unitoHtml += `<div style="margin-bottom: 20px;">${currentDispensaHtml['batch']}</div>`;
-                    if(document.getElementById('batch-matrice-render').innerHTML) unitoHtml += `<div>${document.getElementById('batch-matrice-render').innerHTML}</div>`;
-                    combinedHtml += `<div class="batch-page"><table class="print-table"><thead class="print-thead"><tr><td>${createPrintHeader(meta, 'Dispensa & Quiz')}</td></tr></thead><tfoot class="print-tfoot"><tr><td style="height: 22mm; border: none; padding: 0;"></td></tr></tfoot><tbody><tr><td>${unitoHtml}</td></tr></tbody></table></div>`;
-                } else {
-                    if(wantDispense && wantMatrici && !wantObiettivi) {
-                        if(currentDispensaHtml['batch']) {
-                            combinedHtml += `<div style="break-before: left; page-break-before: left;"><table class="print-table"><thead class="print-thead"><tr><td>${createPrintHeader(meta, 'Dispensa Allievi')}</td></tr></thead><tfoot class="print-tfoot"><tr><td style="height: 22mm; border: none; padding: 0;"></td></tr></tfoot><tbody><tr><td>${currentDispensaHtml['batch']}</td></tr></tbody></table></div>`;
-                        }
-                        if(document.getElementById('batch-matrice-render').innerHTML) {
-                            combinedHtml += `<div style="break-before: right; page-break-before: right;"><table class="print-table"><thead class="print-thead"><tr><td>${createPrintHeader(meta, 'Analisi Matriciale Quiz')}</td></tr></thead><tfoot class="print-tfoot"><tr><td style="height: 22mm; border: none; padding: 0;"></td></tr></tfoot><tbody><tr><td>${document.getElementById('batch-matrice-render').innerHTML}</td></tr></tbody></table></div>`;
-                        }
-                    } else {
-                        if(wantDispense && currentDispensaHtml['batch']) {
-                            combinedHtml += `<div class="batch-page"><table class="print-table"><thead class="print-thead"><tr><td>${createPrintHeader(meta, 'Dispensa Allievi')}</td></tr></thead><tfoot class="print-tfoot"><tr><td style="height: 22mm; border: none; padding: 0;"></td></tr></tfoot><tbody><tr><td>${currentDispensaHtml['batch']}</td></tr></tbody></table></div>`;
-                        }
-                        if(wantMatrici) {
-                            combinedHtml += `<div class="batch-page"><table class="print-table"><thead class="print-thead"><tr><td>${createPrintHeader(meta, 'Analisi Matriciale Quiz')}</td></tr></thead><tfoot class="print-tfoot"><tr><td style="height: 22mm; border: none; padding: 0;"></td></tr></tfoot><tbody><tr><td>${document.getElementById('batch-matrice-render').innerHTML}</td></tr></tbody></table></div>`;
-                        }
-                    }
-                }
+        // 1. INDICE GENERALE AUTOMATICO (Se spuntato)
+        if (wantIndice) {
+            combinedHtml += generateIndiceSheetHtml(selectedDocObjects, {
+                wantObiettivi, wantDispense, wantMatrici, wantMappe, wantConcept
             });
         }
 
+        // Raggruppa i documenti per Capitolo in ordine naturale
+        const chapterMap = new Map();
+        selectedDocObjects.forEach(doc => {
+            const capKey = doc.obiettivo || "Programma";
+            if (!chapterMap.has(capKey)) chapterMap.set(capKey, []);
+            chapterMap.get(capKey).push(doc);
+        });
+
+        const sortedChapterKeys = Array.from(chapterMap.keys()).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+
+        // 2. PER OGNI CAPITOLO: prima i suoi OBIETTIVI, poi i suoi contenuti
+        sortedChapterKeys.forEach(capKey => {
+            const chapterDocs = [...chapterMap.get(capKey)].sort((a, b) => (a.argomento || "").localeCompare(b.argomento || "", undefined, { numeric: true }));
+
+            if (wantObiettivi) {
+                if (typeof generateObiettiviSheetHtml === "function") {
+                    combinedHtml += generateObiettiviSheetHtml(chapterDocs);
+                } else {
+                    alert("Errore: manca la funzione generateObiettiviSheetHtml nel codice.");
+                    return;
+                }
+            }
+
+            if (wantMappe || wantMatrici || wantDispense || wantConcept) {
+                chapterDocs.forEach((doc) => {
+                    if(!processAndRender(doc.rawText, 'batch', true, doc.imageUrl)) return;
+                    const meta = currentDocMeta['batch'];
+                    if(!firstMeta) firstMeta = meta;
+
+                    if(wantConcept && currentConceptMapHtml['batch']) {
+                        combinedHtml += `<div class="batch-page">${currentConceptMapHtml['batch']}</div>`;
+                    }
+                    if(wantMappe) {
+                        let pageClass = forceMappaBreak ? 'batch-page' : 'batch-page-fluid';
+                        combinedHtml += `<div class="${pageClass}"><table class="print-table"><thead class="print-thead"><tr><td>${createPrintHeader(meta, 'Mappa di Regia')}</td></tr></thead><tfoot class="print-tfoot"><tr><td style="height: 22mm; border: none; padding: 0;"></td></tr></tfoot><tbody><tr><td>${document.getElementById('batch-mappa-render').innerHTML}</td></tr></tbody></table></div>`;
+                    }
+                    
+                    if (unisciPagine && wantDispense && wantMatrici) {
+                        let unitoHtml = "";
+                        if(currentDispensaHtml['batch']) unitoHtml += `<div style="margin-bottom: 20px;">${currentDispensaHtml['batch']}</div>`;
+                        if(document.getElementById('batch-matrice-render').innerHTML) unitoHtml += `<div>${document.getElementById('batch-matrice-render').innerHTML}</div>`;
+                        combinedHtml += `<div class="batch-page"><table class="print-table"><thead class="print-thead"><tr><td>${createPrintHeader(meta, 'Dispensa & Quiz')}</td></tr></thead><tfoot class="print-tfoot"><tr><td style="height: 22mm; border: none; padding: 0;"></td></tr></tfoot><tbody><tr><td>${unitoHtml}</td></tr></tbody></table></div>`;
+                    } else {
+                        if(wantDispense && wantMatrici && !wantObiettivi && !wantIndice) {
+                            if(currentDispensaHtml['batch']) {
+                                combinedHtml += `<div style="break-before: left; page-break-before: left;"><table class="print-table"><thead class="print-thead"><tr><td>${createPrintHeader(meta, 'Dispensa Allievi')}</td></tr></thead><tfoot class="print-tfoot"><tr><td style="height: 22mm; border: none; padding: 0;"></td></tr></tfoot><tbody><tr><td>${currentDispensaHtml['batch']}</td></tr></tbody></table></div>`;
+                            }
+                            if(document.getElementById('batch-matrice-render').innerHTML) {
+                                combinedHtml += `<div style="break-before: right; page-break-before: right;"><table class="print-table"><thead class="print-thead"><tr><td>${createPrintHeader(meta, 'Analisi Matriciale Quiz')}</td></tr></thead><tfoot class="print-tfoot"><tr><td style="height: 22mm; border: none; padding: 0;"></td></tr></tfoot><tbody><tr><td>${document.getElementById('batch-matrice-render').innerHTML}</td></tr></tbody></table></div>`;
+                            }
+                        } else {
+                            if(wantDispense && currentDispensaHtml['batch']) {
+                                combinedHtml += `<div class="batch-page"><table class="print-table"><thead class="print-thead"><tr><td>${createPrintHeader(meta, 'Dispensa Allievi')}</td></tr></thead><tfoot class="print-tfoot"><tr><td style="height: 22mm; border: none; padding: 0;"></td></tr></tfoot><tbody><tr><td>${currentDispensaHtml['batch']}</td></tr></tbody></table></div>`;
+                            }
+                            if(wantMatrici) {
+                                combinedHtml += `<div class="batch-page"><table class="print-table"><thead class="print-thead"><tr><td>${createPrintHeader(meta, 'Analisi Matriciale Quiz')}</td></tr></thead><tfoot class="print-tfoot"><tr><td style="height: 22mm; border: none; padding: 0;"></td></tr></tfoot><tbody><tr><td>${document.getElementById('batch-matrice-render').innerHTML}</td></tr></tbody></table></div>`;
+                            }
+                        }
+                    }
+                });
+            }
+        });
+
         let baseName = "FASCICOLO"; 
-        let selCount = [wantMappe, wantMatrici, wantDispense, wantConcept, wantObiettivi].filter(Boolean).length;
+        let selCount = [wantMappe, wantMatrici, wantDispense, wantConcept, wantObiettivi, wantIndice].filter(Boolean).length;
         if (selCount === 1) {
             if(wantMappe) baseName = "MAPPA"; 
             if(wantMatrici) baseName = "MATRICE";
             if(wantDispense) baseName = "DISPENSA"; 
             if(wantConcept) baseName = "INFOGRAFICA";
             if(wantObiettivi) baseName = "OBIETTIVI";
+            if(wantIndice) baseName = "INDICE_GENERALE";
         }
 
         return { html: combinedHtml, meta: firstMeta || selectedDocObjects[0], baseName: baseName };
@@ -2668,10 +2895,11 @@ function executeGlobalQuizSearch(query) {
 
     function switchEditorialTemplate() {
         const type = document.getElementById('ed-page-type').value;
-        document.getElementById('ed-fields-common').classList.toggle('hidden', type === 'notes');
+        document.getElementById('ed-fields-common').classList.toggle('hidden', type === 'notes' || type === 'resources');
         document.getElementById('ed-cover-only-fields').classList.toggle('hidden', type !== 'cover');
         document.getElementById('ed-author-only-fields').classList.toggle('hidden', type !== 'author');
         document.getElementById('ed-fields-index').classList.toggle('hidden', type !== 'index');
+        document.getElementById('ed-fields-resources').classList.toggle('hidden', type !== 'resources');
         document.getElementById('ed-fields-notes').classList.toggle('hidden', type !== 'notes');
         updateEditorialPreview();
     }
@@ -2835,6 +3063,71 @@ function executeGlobalQuizSearch(query) {
                 `;
             }
             paper.innerHTML = pagesHtml;
+        } else if (type === 'resources') {
+            const resBook = document.getElementById('ed-res-book') ? document.getElementById('ed-res-book').value : 'CQC Persone: Specialistica Viaggiatori';
+            const resUrl = document.getElementById('ed-res-url') ? document.getElementById('ed-res-url').value.trim() : 'https://payhip.com/dallanormaallastrada';
+            const resItemsRaw = document.getElementById('ed-res-items') ? document.getElementById('ed-res-items').value : '';
+            const qrApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=4&data=${encodeURIComponent(resUrl || 'https://payhip.com')}`;
+
+            const itemsHtml = resItemsRaw.split('\n').filter(r => r.trim()).map(r => {
+                const clean = r.replace(/^[\-\*\•]\s*/, '').trim();
+                return `<li style="margin-bottom: 10px; font-size: 10.2pt; line-height: 1.45; color: #0f172a;">${clean}</li>`;
+            }).join('');
+
+            paper.innerHTML = `
+                <div style="display: flex; flex-direction: column; justify-content: space-between; min-height: 266mm;">
+                    <div>
+                        <div style="border-bottom: 2.5px solid #000000; padding-bottom: 8px; margin-bottom: 16px;">
+                            <div style="font-size: 8.5pt; font-weight: 800; color: #d97706; text-transform: uppercase; letter-spacing: 1px;">${brand} &bull; RISORSE EXTRA</div>
+                            <h1 style="font-size: 16pt; font-weight: 900; color: #000000; margin: 4px 0 0 0; text-transform: uppercase;">Risorse Extra Gratuite per i Lettori del Manuale</h1>
+                        </div>
+
+                        <p style="font-size: 11pt; line-height: 1.5; color: #0f172a; margin: 0 0 12px 0;">
+                            Grazie per aver scelto <strong>${resBook}</strong> per la tua preparazione professionale.
+                        </p>
+
+                        <p style="font-size: 10.2pt; line-height: 1.5; color: #1e293b; margin: 0 0 12px 0;">
+                            Per aiutarti a organizzare al meglio gli ultimi giorni di ripasso prima dell'esame ministeriale, ho preparato un <strong>Kit Digitale Gratuito di Supporto</strong> riservato ai lettori di questo volume, che include:
+                        </p>
+
+                        <div style="background-color: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #1e3a8a; border-radius: 6px; padding: 14px 18px; margin-bottom: 16px;">
+                            <ul style="margin: 0; padding-left: 18px;">
+                                ${itemsHtml}
+                            </ul>
+                        </div>
+
+                        <div style="background-color: #f0fdf4; border: 1.5px solid #86efac; border-radius: 8px; padding: 16px 20px; text-align: center;">
+                            <div style="font-size: 10pt; font-weight: 800; color: #064e3b; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px;">
+                                Scarica gratuitamente il Kit al link ufficiale:
+                            </div>
+                            <div style="font-size: 12pt; font-weight: 900; color: #1e3a8a; font-family: monospace; margin-bottom: 10px; word-break: break-all;">
+                                ${resUrl}
+                            </div>
+                            <div style="font-size: 9.5pt; color: #334155; margin-bottom: 12px;">
+                                oppure inquadra il QR Code qui sotto con lo smartphone:
+                            </div>
+                            <div style="display: inline-flex; flex-direction: column; align-items: center; justify-content: center; background: #ffffff; border: 2px solid #0f172a; border-radius: 8px; padding: 10px; min-width: 150px; min-height: 150px;">
+                                <img src="${qrApiUrl}" alt="QR Code Risorse Extra" style="width: 140px; height: 140px; display: block;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                <div style="display: none; width: 130px; height: 130px; align-items: center; justify-content: center; text-align: center; font-size: 8.5pt; font-weight: 800; color: #475569; border: 1.5px dashed #94a3b8;">[ SPAZIO QR CODE ]</div>
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 18px; text-align: center;">
+                            <p style="font-size: 11pt; font-weight: 700; color: #0f172a; margin: 0 0 4px 0;">
+                                Buono studio e buon lavoro sulla strada!
+                            </p>
+                            <p style="font-size: 10.5pt; font-weight: 900; color: #1e3a8a; margin: 0;">
+                                Michele Fortunato &mdash; Dalla Norma alla Strada
+                            </p>
+                        </div>
+                    </div>
+
+                    <div style="border-top: 1.5px solid #cbd5e1; padding-top: 6px; display: flex; justify-content: space-between; font-size: 7.5pt; color: #475569;">
+                        <span style="font-weight: 800;">DALLA NORMA ALLA STRADA &bull; COLLANA DIDATTICA</span>
+                        <span style="font-style: italic; text-align: right;">A cura di Michele Fortunato &bull; Tutti i diritti riservati &copy; ${new Date().getFullYear()}</span>
+                    </div>
+                </div>
+            `;
         }
     }
 
