@@ -110,11 +110,11 @@
         #print-area { display: none; }
         #print-area.live-edit-mode { display: block !important; position: fixed; inset: 0; z-index: 99999; background: #94a3b8; overflow-y: auto; padding: 74px 20px 50px 20px; color: black !important; font-family: 'Segoe UI', Arial, sans-serif; font-size: 10pt !important; }
         #print-area.live-edit-mode .live-edit-paper { max-width: 210mm; margin: 0 auto; background: transparent; padding: 0; outline: none; color: #000 !important; font-size: 10pt !important; }
-        #print-area.live-edit-mode .live-edit-paper > .a4-sheet { width: 210mm; min-height: 297mm; background: #ffffff; padding: 10mm; margin: 0 auto 24px auto; box-shadow: 0 14px 32px rgba(15, 23, 42, 0.35); border-radius: 3px; position: relative; box-sizing: border-box; font-size: 10pt !important; }
+        #print-area.live-edit-mode .live-edit-paper > .a4-sheet { width: 210mm; min-height: 297mm; background: #ffffff; padding: 11mm 12.5mm; margin: 0 auto 24px auto; box-shadow: 0 14px 32px rgba(15, 23, 42, 0.35); border-radius: 3px; position: relative; box-sizing: border-box; font-size: 10pt !important; }
         #print-area.live-edit-mode .live-edit-paper > .a4-blank-notice { width: 210mm; background: #f8fafc; border: 2px dashed #64748b; padding: 12px 16px; margin: 0 auto 24px auto; border-radius: 6px; text-align: center; font-size: 12px; font-weight: 700; color: #334155; }
-        .a4-break-marker { position: absolute; left: 6mm; right: 6mm; border-top: 2px dashed #dc2626; pointer-events: none; z-index: 50; display: flex; flex-direction: column; align-items: center; }
+        .a4-break-marker { position: absolute; left: 8mm; right: 8mm; border-top: 2px dashed #dc2626; pointer-events: none; z-index: 50; display: flex; flex-direction: column; align-items: center; }
         .a4-break-marker span { background: #dc2626; color: #ffffff; font-size: 9px; font-weight: 800; letter-spacing: 0.4px; padding: 2px 10px; border-radius: 0 0 6px 6px; box-shadow: 0 2px 6px rgba(220,38,38,0.35); max-width: 95%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .a4-footer-zone { position: absolute; bottom: 10mm; left: 10mm; right: 10mm; height: 22mm; border-top: 1.5px solid #cbd5e1; background: rgba(248, 250, 252, 0.92); display: flex; align-items: center; justify-content: space-between; padding: 4px 6px 0 6px; font-size: 7.5pt; color: #64748b; pointer-events: none; z-index: 40; }
+        .a4-footer-zone { position: absolute; bottom: 11mm; left: 12.5mm; right: 12.5mm; height: 22mm; border-top: 1.5px solid #cbd5e1; background: rgba(248, 250, 252, 0.92); display: flex; align-items: center; justify-content: space-between; padding: 4px 6px 0 6px; font-size: 7.5pt; color: #64748b; pointer-events: none; z-index: 40; }
         #print-area.live-edit-mode .print-footer,
         #print-area.live-edit-mode .ui-header-box { display: none !important; }
 
@@ -213,8 +213,8 @@
             #app-ui, #maximize-backdrop, #batch-action-bar, .ui-header-box { display: none !important; }
             #print-area { display: block !important; padding: 0 !important; font-family: 'Segoe UI', Arial, sans-serif; overflow: visible !important; }
             
-            /* Margine pulito di 10mm su tutto il foglio */
-            @page { margin: 10mm !important; } 
+            /* Margini KDP-ready (11mm alto/basso, 12.5mm lato rilegatura e taglio) */
+            @page { size: A4 portrait; margin: 11mm 12.5mm !important; } 
             
             /* Footer fisso a fondo pagina */
             .print-footer { position: fixed; bottom: 0; left: 0; width: 100%; display: flex; align-items: center; justify-content: space-between; border-top: 1.5px solid #cbd5e1; padding-top: 6px; font-size: 8pt; color: #475569; background: white; z-index: 1000; height: 14mm; overflow: hidden !important; page-break-inside: avoid !important; break-inside: avoid !important; }
@@ -631,6 +631,7 @@
                     <div>
                         <label class="block text-xs font-bold uppercase text-slate-400 mb-1">1. Scegli la pagina da generare</label>
                         <select id="ed-page-type" onchange="switchEditorialTemplate()" class="w-full bg-slate-900 border border-slate-600 text-white p-3 rounded-lg font-bold focus:outline-none focus:border-emerald-500">
+                            <option value="cover_kdp">Copertina Completa KDP (Quarta + Dorso 6,81 mm + Fronte)</option>
                             <option value="cover">Pagina 1: Frontespizio Principale A4</option>
                             <option value="author">Pagina 2: Colophon, Avvertenze & Metodo (Retro Frontespizio)</option>
                             <option value="index">Pagina 3: Indice Generale Manuale (Alternativo)</option>
@@ -730,6 +731,32 @@ Eventuali aggiornamenti normativi collegati ai programmi ministeriali CQC.</text
                         <div>
                             <label class="block text-xs font-bold text-slate-400 mb-1">Email Professionale per Autoscuole / Insegnanti</label>
                             <input type="text" id="ed-dig-email" value="info@dallanormaallastrada.it" oninput="updateEditorialPreview()" class="w-full bg-slate-900 border border-slate-700 text-sky-300 p-2.5 rounded-lg font-mono text-xs">
+                        </div>
+                    </div>
+
+                    <!-- Campi Specifici Copertina Completa KDP -->
+                    <div id="ed-fields-cover-kdp" class="hidden space-y-3">
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-400 mb-1">Spessore Dorso (mm)</label>
+                                <input type="number" step="0.01" id="ed-kdp-spine" value="6.81" oninput="updateEditorialPreview()" class="w-full bg-slate-900 border border-slate-700 text-amber-300 p-2 rounded-lg font-mono text-sm font-bold">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-400 mb-1">Riga 1 Titolo Fronte</label>
+                                <input type="text" id="ed-kdp-title1" value="CQC PERSONE" oninput="updateEditorialPreview()" class="w-full bg-slate-900 border border-slate-700 text-white p-2 rounded-lg text-sm font-bold">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 mb-1">Riga 2 Titolo Fronte (Giallo Ambra)</label>
+                            <input type="text" id="ed-kdp-title2" value="SPECIALISTICA VIAGGIATORI" oninput="updateEditorialPreview()" class="w-full bg-slate-900 border border-slate-700 text-amber-300 p-2 rounded-lg text-sm font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 mb-1">Eyebrow in alto</label>
+                            <input type="text" id="ed-kdp-eyebrow" value="COLLANA DALLA NORMA ALLA STRADA • OBIETTIVI 1.5 - 1.6 - 2.3 - 3.8" oninput="updateEditorialPreview()" class="w-full bg-slate-900 border border-slate-700 text-slate-200 p-2 rounded-lg text-xs">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 mb-1">Testo Dorso</label>
+                            <input type="text" id="ed-kdp-spine-text" value="CQC PERSONE: SPECIALISTICA VIAGGIATORI — M. Fortunato" oninput="updateEditorialPreview()" class="w-full bg-slate-900 border border-slate-700 text-slate-200 p-2 rounded-lg text-xs">
                         </div>
                     </div>
 
@@ -2140,7 +2167,7 @@ function generateRetroMetodoSheetHtml(aulaStr) {
     `;
 
     return `
-        <div class="batch-page">
+        <div class="batch-page" data-idx-retro="true">
             <table class="print-table">
                 <thead class="print-thead"><tr><td>${headerHtml}</td></tr></thead>
                 <tfoot class="print-tfoot"><tr><td style="height: 22mm; border: none; padding: 0;"></td></tr></tfoot>
@@ -2215,7 +2242,7 @@ function generateChiusuraResourcesSheetHtml(aulaStr) {
     `;
 
     return `
-        <div class="batch-page">
+        <div class="batch-page" data-idx-end="true">
             <table class="print-table">
                 <thead class="print-thead"><tr><td>${headerHtml}</td></tr></thead>
                 <tfoot class="print-tfoot"><tr><td style="height: 22mm; border: none; padding: 0;"></td></tr></tfoot>
@@ -2323,7 +2350,7 @@ function generateChiusuraDigitalSheetHtml(aulaStr) {
     `;
 
     return `
-        <div class="batch-page">
+        <div class="batch-page" data-idx-end="true">
             <table class="print-table">
                 <thead class="print-thead"><tr><td>${headerHtml}</td></tr></thead>
                 <tfoot class="print-tfoot"><tr><td style="height: 22mm; border: none; padding: 0;"></td></tr></tfoot>
@@ -2451,7 +2478,7 @@ function generateIndiceSheetHtml(selectedDocs, opts) {
                 <div class="ind-par-row">
                     <a href="#idx-par-${capIdx}-${parIdx}" class="ind-link">
                         <span>${p.title} ${p.mins > 0 ? `(~${p.mins} min)` : ''}</span>
-                        <span class="ind-pag">Pag. ${parPage}</span>
+                        <span class="ind-pag" data-for-par="${capIdx}-${parIdx}">Pag. ${parPage}</span>
                     </a>
                 </div>
             `;
@@ -2463,7 +2490,7 @@ function generateIndiceSheetHtml(selectedDocs, opts) {
                 <div class="ind-cap-row">
                     <a href="#idx-cap-${capIdx}" class="ind-link">
                         <span>${ch.capDesc} (${ch.competenze} Competenze &bull; ~${ch.mins.toLocaleString('it-IT')} min)</span>
-                        <span class="ind-pag">Pag. ${chStartPage}</span>
+                        <span class="ind-pag" data-for-cap="${capIdx}">Pag. ${chStartPage}</span>
                     </a>
                 </div>
                 ${parsHtml}
@@ -2489,15 +2516,17 @@ function generateIndiceSheetHtml(selectedDocs, opts) {
 
     const bodyHtml = `
         <div class="indice-sheet">
+            ${opts.wantRetro ? `
             <div class="ind-extra-row">
                 <span>Colophon, Avvertenze e Guida al Metodo</span>
-                <span class="ind-pag">Pag. 2</span>
-            </div>
+                <span class="ind-pag" data-for-retro="true">Pag. 2</span>
+            </div>` : ''}
             ${chaptersHtml}
+            ${opts.wantChiusura ? `
             <div class="ind-extra-row" style="margin-top: 10px;">
                 <span>Risorse Extra Gratuite e Kit di Ripasso</span>
-                <span class="ind-pag">Pag. ${pageCursor}</span>
-            </div>
+                <span class="ind-pag" data-for-end="true">Pag. ${pageCursor}</span>
+            </div>` : ''}
         </div>
     `;
 
@@ -2560,11 +2589,11 @@ function buildBatchHtmlContent() {
         // PAGINA 3: INDICE GENERALE AUTOMATICO
         if (wantIndice) {
             combinedHtml += generateIndiceSheetHtml(selectedDocObjects, {
-                wantObiettivi, wantDispense, wantMatrici, wantMappe, wantConcept
+                wantObiettivi, wantDispense, wantMatrici, wantMappe, wantConcept, wantRetro, wantChiusura
             });
         }
 
-        // PAGINA 4+: CAPITOLI E ARGOMENTI IN ORDINE NATURALE (CON ANCORE HYPERLINK)
+        // PAGINA 4+: CAPITOLI E ARGOMENTI IN ORDINE NATURALE (CON ANCORE HYPERLINK E CONTAPAGINE REALE)
         if (selectedDocObjects.length > 0) {
             const chapterMap = new Map();
             selectedDocObjects.forEach(doc => {
@@ -2583,7 +2612,7 @@ function buildBatchHtmlContent() {
                     if (typeof generateObiettiviSheetHtml === "function") {
                         let obHtml = generateObiettiviSheetHtml(chapterDocs);
                         if (capAnchorPending && obHtml) {
-                            obHtml = obHtml.replace('<div class="batch-page ob-sheet">', `<div id="idx-cap-${capIdx}" class="batch-page ob-sheet">`);
+                            obHtml = obHtml.replace('<div class="batch-page ob-sheet">', `<div id="idx-cap-${capIdx}" data-idx-cap="${capIdx}" class="batch-page ob-sheet">`);
                             capAnchorPending = false;
                         }
                         combinedHtml += obHtml;
@@ -2597,40 +2626,47 @@ function buildBatchHtmlContent() {
                         if(!firstMeta) firstMeta = meta;
                         let parAnchorPending = true;
 
+                        function pullOuterAttrs() {
+                            let attrs = "";
+                            if (capAnchorPending) { attrs += ` data-idx-cap="${capIdx}"`; capAnchorPending = false; }
+                            if (parAnchorPending) { attrs += ` data-idx-par="${capIdx}-${parIdx}"`; parAnchorPending = false; }
+                            return attrs;
+                        }
+
                         function pullAnchors() {
                             let out = "";
-                            if (capAnchorPending) { out += `<span id="idx-cap-${capIdx}"></span>`; capAnchorPending = false; }
-                            if (parAnchorPending) { out += `<span id="idx-par-${capIdx}-${parIdx}"></span>`; parAnchorPending = false; }
+                            if (!document.getElementById(`idx-cap-${capIdx}`)) out += `<span id="idx-cap-${capIdx}"></span>`;
+                            if (!document.getElementById(`idx-par-${capIdx}-${parIdx}`)) out += `<span id="idx-par-${capIdx}-${parIdx}"></span>`;
                             return out;
                         }
 
                         if(wantConcept && currentConceptMapHtml['batch']) {
-                            combinedHtml += `<div class="batch-page">${pullAnchors()}${currentConceptMapHtml['batch']}</div>`;
+                            combinedHtml += `<div class="batch-page"${pullOuterAttrs()}><span id="idx-par-${capIdx}-${parIdx}"></span>${currentConceptMapHtml['batch']}</div>`;
                         }
                         if(wantMappe) {
                             let pageClass = forceMappaBreak ? 'batch-page' : 'batch-page-fluid';
-                            combinedHtml += `<div class="${pageClass}"><table class="print-table"><thead class="print-thead"><tr><td>${createPrintHeader(meta, 'Mappa di Regia')}</td></tr></thead><tfoot class="print-tfoot"><tr><td style="height: 22mm; border: none; padding: 0;"></td></tr></tfoot><tbody><tr><td>${pullAnchors()}${document.getElementById('batch-mappa-render').innerHTML}</td></tr></tbody></table></div>`;
+                            combinedHtml += `<div class="${pageClass}"${pullOuterAttrs()}><table class="print-table"><thead class="print-thead"><tr><td>${createPrintHeader(meta, 'Mappa di Regia')}</td></tr></thead><tfoot class="print-tfoot"><tr><td style="height: 22mm; border: none; padding: 0;"></td></tr></tfoot><tbody><tr><td><span id="idx-par-${capIdx}-${parIdx}"></span>${document.getElementById('batch-mappa-render').innerHTML}</td></tr></tbody></table></div>`;
                         }
                         
                         if (unisciPagine && wantDispense && wantMatrici) {
                             let unitoHtml = "";
                             if(currentDispensaHtml['batch']) unitoHtml += `<div style="margin-bottom: 20px;">${currentDispensaHtml['batch']}</div>`;
                             if(document.getElementById('batch-matrice-render').innerHTML) unitoHtml += `<div>${document.getElementById('batch-matrice-render').innerHTML}</div>`;
-                            combinedHtml += `<div class="batch-page"><table class="print-table"><thead class="print-thead"><tr><td>${createPrintHeader(meta, 'Dispensa & Quiz')}</td></tr></thead><tfoot class="print-tfoot"><tr><td style="height: 22mm; border: none; padding: 0;"></td></tr></tfoot><tbody><tr><td>${pullAnchors()}${unitoHtml}</td></tr></tbody></table></div>`;
+                            combinedHtml += `<div class="batch-page"${pullOuterAttrs()}><table class="print-table"><thead class="print-thead"><tr><td>${createPrintHeader(meta, 'Dispensa & Quiz')}</td></tr></thead><tfoot class="print-tfoot"><tr><td style="height: 22mm; border: none; padding: 0;"></td></tr></tfoot><tbody><tr><td><span id="idx-par-${capIdx}-${parIdx}"></span>${unitoHtml}</td></tr></tbody></table></div>`;
                         } else {
                             if(wantDispense && wantMatrici && !wantObiettivi && !wantFrontespizio && !wantRetro && !wantIndice) {
                                 if(currentDispensaHtml['batch']) {
-                                    combinedHtml += `<div style="break-before: left; page-break-before: left;"><table class="print-table"><thead class="print-thead"><tr><td>${createPrintHeader(meta, 'Dispensa Allievi')}</td></tr></thead><tfoot class="print-tfoot"><tr><td style="height: 22mm; border: none; padding: 0;"></td></tr></tfoot><tbody><tr><td>${pullAnchors()}${currentDispensaHtml['batch']}</td></tr></tbody></table></div>`;
+                                    combinedHtml += `<div data-idx-block="true"${pullOuterAttrs()} style="break-before: left; page-break-before: left;"><table class="print-table"><thead class="print-thead"><tr><td>${createPrintHeader(meta, 'Dispensa Allievi')}</td></tr></thead><tfoot class="print-tfoot"><tr><td style="height: 22mm; border: none; padding: 0;"></td></tr></tfoot><tbody><tr><td><span id="idx-par-${capIdx}-${parIdx}"></span>${currentDispensaHtml['batch']}</td></tr></tbody></table></div>`;
                                 }
                                 if(document.getElementById('batch-matrice-render').innerHTML) {
-                                    combinedHtml += `<div style="break-before: right; page-break-before: right;"><table class="print-table"><thead class="print-thead"><tr><td>${createPrintHeader(meta, 'Analisi Matriciale Quiz')}</td></tr></thead><tfoot class="print-tfoot"><tr><td style="height: 22mm; border: none; padding: 0;"></td></tr></tfoot><tbody><tr><td>${pullAnchors()}${document.getElementById('batch-matrice-render').innerHTML}</td></tr></tbody></table></div>`;
+                                    combinedHtml += `<div data-idx-block="true"${pullOuterAttrs()} style="break-before: right; page-break-before: right;"><table class="print-table"><thead class="print-thead"><tr><td>${createPrintHeader(meta, 'Analisi Matriciale Quiz')}</td></tr></thead><tfoot class="print-tfoot"><tr><td style="height: 22mm; border: none; padding: 0;"></td></tr></tfoot><tbody><tr><td>${document.getElementById('batch-matrice-render').innerHTML}</td></tr></tbody></table></div>`;
                                 }
                             } else {
                                 if(wantDispense && currentDispensaHtml['batch']) {
-                                    combinedHtml += `<div class="batch-page"><table class="print-table"><thead class="print-thead"><tr><td>${createPrintHeader(meta, 'Dispensa Allievi')}</td></tr></thead><tfoot class="print-tfoot"><tr><td style="height: 22mm; border: none; padding: 0;"></td></tr></tfoot><tbody><tr><td>${pullAnchors()}${currentDispensaHtml['batch']}</td></tr></tbody></table></div>`;
+                                    combinedHtml += `<div class="batch-page"${pullOuterAttrs()}><table class="print-table"><thead class="print-thead"><tr><td>${createPrintHeader(meta, 'Dispensa Allievi')}</td></tr></thead><tfoot class="print-tfoot"><tr><td style="height: 22mm; border: none; padding: 0;"></td></tr></tfoot><tbody><tr><td><span id="idx-par-${capIdx}-${parIdx}"></span>${currentDispensaHtml['batch']}</td></tr></tbody></table></div>`;
                                 }
                                 if(wantMatrici) {
-                                    combinedHtml += `<div class="batch-page"><table class="print-table"><thead class="print-thead"><tr><td>${createPrintHeader(meta, 'Analisi Matriciale Quiz')}</td></tr></thead><tfoot class="print-tfoot"><tr><td style="height: 22mm; border: none; padding: 0;"></td></tr></tfoot><tbody><tr><td>${pullAnchors()}${document.getElementById('batch-matrice-render').innerHTML}</td></tr></tbody></table></div>`;
+                                    combinedHtml += `<div class="batch-page"${pullOuterAttrs()}><table class="print-table"><thead class="print-thead"><tr><td>${createPrintHeader(meta, 'Analisi Matriciale Quiz')}</td></tr></thead><tfoot class="print-tfoot"><tr><td style="height: 22mm; border: none; padding: 0;"></td></tr></tfoot><tbody><tr><td><span id="idx-par-${capIdx}-${parIdx}"></span>${document.getElementById('batch-matrice-render').innerHTML}</td></tr></tbody></table></div>`;
                                 }
                             }
                         }
@@ -2676,8 +2712,8 @@ function mmToPx(mm) {
     }
 
     function getA4SafeTableHeightPx() {
-        // 297mm A4 - 20mm margini @page - 17mm margine sicurezza footer/browser = 260mm utili
-        return mmToPx(260);
+        // 297mm A4 - 22mm margini @page (11mm x 2) - 17mm margine sicurezza footer/browser = 258mm utili
+        return mmToPx(258);
     }
 
     function autoFitDispenseForPrint(container) {
@@ -2798,6 +2834,90 @@ function mmToPx(mm) {
         });
     }
 
+function countRealPagesForBlock(block) {
+        if (!block) return 0;
+        if (block.style && block.style.height === '1px') return 1;
+        const contentEl = block.querySelector('table.print-table') || block.querySelector('.infografica-wrapper');
+        if (!contentEl) return 1;
+
+        const safeTablePx = getA4SafeTableHeightPx();
+        const hasTfoot = !!contentEl.querySelector('tfoot.print-tfoot');
+        const tfootPx = hasTfoot ? contentEl.querySelector('tfoot.print-tfoot').offsetHeight : mmToPx(22);
+        const theadPx = contentEl.querySelector('thead.print-thead') ? contentEl.querySelector('thead.print-thead').offsetHeight : 0;
+        const controlBar = block.querySelector('.no-print');
+        const controlBarH = controlBar ? controlBar.offsetHeight + 8 : 0;
+
+        const usableBodyPerPagePx = Math.max(450, safeTablePx - theadPx - tfootPx);
+        const actualBodyH = contentEl.offsetHeight - theadPx - (hasTfoot ? tfootPx : 0) - controlBarH;
+
+        if (actualBodyH <= usableBodyPerPagePx) return 1;
+        const overflowPx = Math.round(actualBodyH - usableBodyPerPagePx);
+        return 1 + Math.ceil(overflowPx / usableBodyPerPagePx);
+    }
+
+    function syncIndexPageNumbers(container) {
+        const indiceSheet = container.querySelector('.indice-sheet');
+        if (!indiceSheet) return;
+
+        const isAlreadyVisible = container.classList.contains('live-edit-paper');
+        const prevStyle = container.getAttribute('style') || '';
+        if (!isAlreadyVisible) {
+            container.classList.add('live-edit-mode');
+            container.style.cssText = 'display:block !important; position:fixed; left:-9999px; top:0; width:210mm; padding:0; visibility:hidden;';
+        }
+
+        const blocks = Array.from(container.children).filter(el =>
+            el.classList.contains('batch-page') ||
+            el.classList.contains('batch-page-fluid') ||
+            el.hasAttribute('data-idx-block')
+        );
+
+        let pageCursor = 1;
+        const capPages = {};
+        const parPages = {};
+        let retroPage = null;
+        let endPage = null;
+
+        blocks.forEach(blk => {
+            if (blk.hasAttribute('data-idx-retro')) retroPage = pageCursor;
+            if (blk.hasAttribute('data-idx-cap')) {
+                const cId = blk.getAttribute('data-idx-cap');
+                if (capPages[cId] === undefined) capPages[cId] = pageCursor;
+            }
+            if (blk.hasAttribute('data-idx-par')) {
+                const pId = blk.getAttribute('data-idx-par');
+                if (parPages[pId] === undefined) parPages[pId] = pageCursor;
+            }
+            if (blk.hasAttribute('data-idx-end')) endPage = pageCursor;
+
+            pageCursor += countRealPagesForBlock(blk);
+        });
+
+        if (retroPage !== null) {
+            const el = indiceSheet.querySelector('[data-for-retro="true"]');
+            if (el) el.innerText = `Pag. ${retroPage}`;
+        }
+        if (Object.keys(capPages).length > 0) {
+            Object.keys(capPages).forEach(cId => {
+                const el = indiceSheet.querySelector(`[data-for-cap="${cId}"]`);
+                if (el) el.innerText = `Pag. ${capPages[cId]}`;
+            });
+            Object.keys(parPages).forEach(pId => {
+                const el = indiceSheet.querySelector(`[data-for-par="${pId}"]`);
+                if (el) el.innerText = `Pag. ${parPages[pId]}`;
+            });
+            if (endPage !== null) {
+                const el = indiceSheet.querySelector('[data-for-end="true"]');
+                if (el) el.innerText = `Pag. ${endPage}`;
+            }
+        }
+
+        if (!isAlreadyVisible) {
+            container.classList.remove('live-edit-mode');
+            container.setAttribute('style', prevStyle);
+        }
+    }
+
     function printBatch() {
         const built = buildBatchHtmlContent();
         if(!built) return;
@@ -2812,17 +2932,20 @@ function mmToPx(mm) {
             printArea.classList.add('live-edit-mode');
             printArea.innerHTML = `
                 <div id="live-edit-toolbar">
-                    <div class="flex items-center gap-2.5">
+                    <div class="flex items-center gap-2">
                         <span class="bg-amber-500 text-slate-900 text-xs font-black px-2.5 py-1 rounded uppercase">Modifica al Volo</span>
-                        <input type="text" id="live-global-aula-input" placeholder="Nuovo titolo corso..." class="bg-slate-800 border border-slate-600 text-white text-xs px-3 py-1.5 rounded-lg w-52 focus:outline-none focus:border-amber-400">
-                        <button type="button" onclick="applyGlobalAulaTitle()" class="bg-blue-600 hover:bg-blue-500 text-white px-3 py-1.5 rounded-lg font-bold text-xs transition">Applica a tutto</button>
-                        <button type="button" onmousedown="event.preventDefault(); toggleManualBreakAtCursor()" title="Clicca su un sottotitolo o una riga e premi qui (o Ctrl+Invio) per mandarlo a capo alla colonna/pagina successiva" class="bg-indigo-600 hover:bg-indigo-500 text-white border border-indigo-400 px-3 py-1.5 rounded-lg font-bold text-xs transition flex items-center gap-1.5">
+                        <input type="text" id="live-global-aula-input" placeholder="Nuovo titolo corso..." class="bg-slate-800 border border-slate-600 text-white text-xs px-3 py-1.5 rounded-lg w-44 focus:outline-none focus:border-amber-400">
+                        <button type="button" onclick="applyGlobalAulaTitle()" class="bg-blue-600 hover:bg-blue-500 text-white px-2.5 py-1.5 rounded-lg font-bold text-xs transition">Applica</button>
+                        <button type="button" onmousedown="event.preventDefault(); toggleManualBreakAtCursor()" title="Manda a capo il blocco selezionato (Ctrl+Invio)" class="bg-indigo-600 hover:bg-indigo-500 text-white border border-indigo-400 px-2.5 py-1.5 rounded-lg font-bold text-xs transition flex items-center gap-1">
                             <i class="fa-solid fa-turn-down"></i> Sposta a capo
                         </button>
+                        <button type="button" onclick="syncIndexPageNumbers(document.querySelector('.live-edit-paper'))" title="Ricalcola tutti i numeri di pagina nell'Indice" class="bg-teal-600 hover:bg-teal-500 text-white border border-teal-400 px-2.5 py-1.5 rounded-lg font-bold text-xs transition flex items-center gap-1">
+                            <i class="fa-solid fa-rotate"></i> Aggiorna Pag. Indice
+                        </button>
                     </div>
-                    <div class="flex gap-3">
-                        <button onclick="closeLiveEditPrint()" class="bg-slate-700 hover:bg-slate-600 text-white px-4 py-1.5 rounded-lg font-bold text-sm transition">Chiudi</button>
-                        <button onclick="triggerLiveEditWindowPrint('${targetTitle.replace(/'/g, "\\'")}')" class="bg-emerald-500 hover:bg-emerald-400 text-slate-900 px-5 py-1.5 rounded-lg font-black text-sm transition shadow-lg"><i class="fa-solid fa-print mr-1.5"></i> Stampa / Salva PDF</button>
+                    <div class="flex gap-2">
+                        <button onclick="closeLiveEditPrint()" class="bg-slate-700 hover:bg-slate-600 text-white px-3.5 py-1.5 rounded-lg font-bold text-sm transition">Chiudi</button>
+                        <button onclick="triggerLiveEditWindowPrint('${targetTitle.replace(/'/g, "\\'")}')" class="bg-emerald-500 hover:bg-emerald-400 text-slate-900 px-4 py-1.5 rounded-lg font-black text-sm transition shadow-lg"><i class="fa-solid fa-print mr-1.5"></i> Stampa / Salva PDF</button>
                     </div>
                 </div>
                 ${footerHtml}
@@ -2833,10 +2956,12 @@ function mmToPx(mm) {
             const paper = printArea.querySelector('.live-edit-paper');
             autoFitDispenseForPrint(paper);
             setupLiveSheets(paper);
+            syncIndexPageNumbers(paper);
         } else {
             printArea.classList.remove('live-edit-mode');
             printArea.innerHTML = `${footerHtml}${built.html}`;
             autoFitDispenseForPrint(printArea);
+            syncIndexPageNumbers(printArea);
             document.title = targetTitle;
             window.onafterprint = () => {
                 document.title = originalTitle;
@@ -2848,6 +2973,8 @@ function mmToPx(mm) {
     }
 
     function triggerLiveEditWindowPrint(pdfTitle) {
+        const paper = document.querySelector('#print-area.live-edit-mode .live-edit-paper');
+        if (paper) syncIndexPageNumbers(paper);
         const originalTitle = document.title;
         document.title = pdfTitle;
         window.print();
@@ -3329,12 +3456,13 @@ function executeGlobalQuizSearch(query) {
 
     function switchEditorialTemplate() {
         const type = document.getElementById('ed-page-type').value;
-        document.getElementById('ed-fields-common').classList.toggle('hidden', type === 'notes' || type === 'resources' || type === 'resources_digital');
+        document.getElementById('ed-fields-common').classList.toggle('hidden', type === 'notes' || type === 'resources' || type === 'resources_digital' || type === 'cover_kdp');
         document.getElementById('ed-cover-only-fields').classList.toggle('hidden', type !== 'cover');
         document.getElementById('ed-author-only-fields').classList.toggle('hidden', type !== 'author');
         document.getElementById('ed-fields-index').classList.toggle('hidden', type !== 'index');
         document.getElementById('ed-fields-resources').classList.toggle('hidden', type !== 'resources');
         document.getElementById('ed-fields-resources-digital').classList.toggle('hidden', type !== 'resources_digital');
+        document.getElementById('ed-fields-cover-kdp').classList.toggle('hidden', type !== 'cover_kdp');
         document.getElementById('ed-fields-notes').classList.toggle('hidden', type !== 'notes');
         updateEditorialPreview();
     }
@@ -3348,6 +3476,13 @@ function executeGlobalQuizSearch(query) {
         const author = document.getElementById('ed-author').value;
         const bioRaw = document.getElementById('ed-bio') ? document.getElementById('ed-bio').value : '';
         const paper = document.getElementById('ed-preview-paper');
+
+        // Ripristina le dimensioni standard A4 prima di disegnare il modello selezionato
+        paper.style.width = '100%';
+        paper.style.maxWidth = '210mm';
+        paper.style.minHeight = '297mm';
+        paper.style.padding = '14mm';
+        paper.style.background = '#ffffff';
 
         if (type === 'cover') {
             paper.innerHTML = `
@@ -3554,20 +3689,158 @@ paper.innerHTML = `
                     </div>
                 </div>
             `;
+        } else if (type === 'cover_kdp') {
+            const spineMm = parseFloat(document.getElementById('ed-kdp-spine').value) || 6.81;
+            const bleedMm = 3.2;
+            const totalW = (210 + spineMm + 210 + bleedMm * 2).toFixed(2);
+            const totalH = (297 + bleedMm * 2).toFixed(2);
+            const t1 = document.getElementById('ed-kdp-title1').value || 'CQC PERSONE';
+            const t2 = document.getElementById('ed-kdp-title2').value || 'SPECIALISTICA VIAGGIATORI';
+            const eyebrow = document.getElementById('ed-kdp-eyebrow').value || 'COLLANA DALLA NORMA ALLA STRADA • OBIETTIVI 1.5 - 1.6 - 2.3 - 3.8';
+            const spineTxt = document.getElementById('ed-kdp-spine-text').value || 'CQC PERSONE: SPECIALISTICA VIAGGIATORI — M. Fortunato';
+
+            paper.style.maxWidth = 'none';
+            paper.style.width = `${totalW}mm`;
+            paper.style.minHeight = `${totalH}mm`;
+            paper.style.padding = '0';
+            paper.style.background = '#0F172A';
+
+            paper.innerHTML = `
+                <div id="kdp-cover-canvas" data-w="${totalW}" data-h="${totalH}" style="width:${totalW}mm; height:${totalH}mm; background:#0F172A; color:#FFFFFF; font-family:'Segoe UI',Arial,sans-serif; display:flex; box-sizing:border-box; padding:${bleedMm}mm; position:relative; overflow:hidden;">
+                    
+                    <!-- QUARTA DI COPERTINA (SINISTRA: 210mm) -->
+                    <div style="width:210mm; height:297mm; padding:18mm 18mm 16mm 20mm; box-sizing:border-box; display:flex; flex-direction:column; justify-content:space-between; border-right:1px dashed rgba(245,158,11,0.35);">
+                        <div>
+                            <div style="width:48px; height:4px; background:#F59E0B; margin-bottom:14px; border-radius:2px;"></div>
+                            <h2 style="font-size:16.5pt; font-weight:900; color:#F59E0B; line-height:1.25; margin:0 0 12px 0;">
+                                Smetti di imparare i quiz CQC a memoria. Capisci la norma, domina la strada, supera l'esame.
+                            </h2>
+                            <p style="font-size:10.5pt; line-height:1.5; color:#E2E8F0; margin:0 0 18px 0;">
+                                <strong style="color:#FFFFFF;">CQC Persone: Specialistica Viaggiatori</strong> trasforma l'intero programma ministeriale (Obiettivi 1.5, 1.6, 2.3 e 3.8) in un percorso operativo chiaro, cronometrato e orientato al risultato d'esame.
+                            </p>
+
+                            <div style="display:flex; flex-direction:column; gap:11px;">
+                                <div style="background:rgba(30,41,59,0.85); border-left:4px solid #F59E0B; padding:10px 14px; border-radius:4px;">
+                                    <div style="font-size:10pt; font-weight:800; color:#F59E0B; margin-bottom:2px;">Roadmap delle 53 Competenze</div>
+                                    <div style="font-size:9.3pt; color:#CBD5E1; line-height:1.4;">Tempi di studio stimati (~18,5 ore totali) e caselle di spunta per monitorare il ripasso.</div>
+                                </div>
+                                <div style="background:rgba(30,41,59,0.85); border-left:4px solid #F59E0B; padding:10px 14px; border-radius:4px;">
+                                    <div style="font-size:10pt; font-weight:800; color:#F59E0B; margin-bottom:2px;">La Norma + Applicazione Pratica</div>
+                                    <div style="font-size:9.3pt; color:#CBD5E1; line-height:1.4;">Gli articoli del Codice della Strada e delle norme UE tradotti nella realt&agrave; alla guida di autobus, scuolabus e mezzi NCC.</div>
+                                </div>
+                                <div style="background:rgba(30,41,59,0.85); border-left:4px solid #F59E0B; padding:10px 14px; border-radius:4px;">
+                                    <div style="font-size:10pt; font-weight:800; color:#F59E0B; margin-bottom:2px;">Il Campo Minato</div>
+                                    <div style="font-size:9.3pt; color:#CBD5E1; line-height:1.4;">Per ogni paragrafo, le 6 affermazioni false pi&ugrave; insidiose smontate con parole-esca evidenziate.</div>
+                                </div>
+                                <div style="background:rgba(30,41,59,0.85); border-left:4px solid #F59E0B; padding:10px 14px; border-radius:4px;">
+                                    <div style="font-size:10pt; font-weight:800; color:#F59E0B; margin-bottom:2px;">Matrici Quiz Commentate</div>
+                                    <div style="font-size:9.3pt; color:#CBD5E1; line-height:1.4;">Ogni quesito Vero/Falso spiegato riga per riga per eliminare ogni dubbio prima dell'esame.</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:14px; border-top:1px solid #334155; padding-top:12px;">
+                            <div style="font-size:8.8pt; line-height:1.45; color:#CBD5E1; flex:1;">
+                                <strong style="color:#FFFFFF; display:block; font-size:9.5pt; margin-bottom:2px;">A cura di Michele Fortunato</strong>
+                                Insegnante di teoria, istruttore di guida e gestore dell'autotrasporto viaggiatori e merci.
+                            </div>
+                            <!-- SPAZIO RISERVATO ISBN AMAZON KDP (50.8mm x 30.5mm) -->
+                            <div style="width:52mm; height:31mm; border:1px dashed rgba(148,163,184,0.45); border-radius:4px; display:flex; align-items:center; justify-content:center; font-size:7pt; color:#64748B; text-align:center; flex-shrink:0;">
+                                AREA CODICE A BARRE<br>ISBN AMAZON KDP
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- DORSO (CENTRO: ${spineMm}mm) -->
+                    <div style="width:${spineMm}mm; height:297mm; display:flex; align-items:center; justify-content:center; overflow:hidden;">
+                        <div style="writing-mode:vertical-rl; text-orientation:mixed; font-size:7.5pt; font-weight:800; letter-spacing:0.6px; color:#FFFFFF; white-space:nowrap;">
+                            ${spineTxt.replace('—', '<span style="color:#F59E0B;">—</span>')}
+                        </div>
+                    </div>
+
+                    <!-- PRIMA DI COPERTINA / FRONTE (DESTRA: 210mm) -->
+                    <div style="width:210mm; height:297mm; padding:18mm 18mm 16mm 18mm; box-sizing:border-box; display:flex; flex-direction:column; justify-content:space-between; align-items:center; text-align:center; border-left:1px dashed rgba(245,158,11,0.35);">
+                        
+                        <div style="width:100%; border-bottom:1.5px solid #334155; padding-bottom:10px;">
+                            <div style="font-size:8.5pt; font-weight:800; letter-spacing:1.4px; color:#F59E0B; text-transform:uppercase;">
+                                ${eyebrow}
+                            </div>
+                        </div>
+
+                        <div style="margin:auto 0; width:100%;">
+                            <h1 style="font-size:38pt; font-weight:900; color:#FFFFFF; line-height:1.05; margin:0 0 8px 0; letter-spacing:1px; text-transform:uppercase;">
+                                ${t1}
+                            </h1>
+                            <div style="font-size:27pt; font-weight:900; color:#F59E0B; line-height:1.1; margin:0 0 28px 0; letter-spacing:0.8px; text-transform:uppercase;">
+                                ${t2}
+                            </div>
+
+                            <!-- Grafica Vettoriale Minimalista Autobus + Segno di Spunta -->
+                            <div style="display:inline-flex; align-items:center; justify-content:center; background:rgba(30,41,59,0.75); border:2px solid #334155; border-radius:20px; padding:22px 34px;">
+                                <svg width="170" height="105" viewBox="0 0 180 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <rect x="12" y="24" width="124" height="58" rx="10" stroke="#FFFFFF" stroke-width="4.5" fill="#1E293B"/>
+                                    <rect x="24" y="34" width="22" height="18" rx="3" fill="#38BDF8" fill-opacity="0.25" stroke="#FFFFFF" stroke-width="2.5"/>
+                                    <rect x="52" y="34" width="22" height="18" rx="3" fill="#38BDF8" fill-opacity="0.25" stroke="#FFFFFF" stroke-width="2.5"/>
+                                    <rect x="80" y="34" width="22" height="18" rx="3" fill="#38BDF8" fill-opacity="0.25" stroke="#FFFFFF" stroke-width="2.5"/>
+                                    <rect x="108" y="34" width="18" height="26" rx="3" fill="#F59E0B" fill-opacity="0.25" stroke="#F59E0B" stroke-width="2.5"/>
+                                    <line x1="14" y1="64" x2="104" y2="64" stroke="#F59E0B" stroke-width="3.5" stroke-linecap="round"/>
+                                    <circle cx="40" cy="84" r="11" fill="#0F172A" stroke="#FFFFFF" stroke-width="4.5"/>
+                                    <circle cx="40" cy="84" r="3.5" fill="#F59E0B"/>
+                                    <circle cx="108" cy="84" r="11" fill="#0F172A" stroke="#FFFFFF" stroke-width="4.5"/>
+                                    <circle cx="108" cy="84" r="3.5" fill="#F59E0B"/>
+                                    <circle cx="144" cy="32" r="24" fill="#F59E0B" stroke="#0F172A" stroke-width="4"/>
+                                    <path d="M133 32.5L140.5 40L156 24.5" stroke="#0F172A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <div style="width:100%;">
+                            <div style="display:flex; justify-content:center; gap:8px; margin-bottom:18px; flex-wrap:wrap;">
+                                <span style="background:#1E293B; border:1.5px solid #F59E0B; color:#FFFFFF; font-size:7.8pt; font-weight:800; padding:6px 10px; border-radius:5px; letter-spacing:0.4px;">53 COMPETENZE CRONOMETRATE</span>
+                                <span style="background:#1E293B; border:1.5px solid #F59E0B; color:#F59E0B; font-size:7.8pt; font-weight:800; padding:6px 10px; border-radius:5px; letter-spacing:0.4px;">IL CAMPO MINATO</span>
+                                <span style="background:#1E293B; border:1.5px solid #F59E0B; color:#FFFFFF; font-size:7.8pt; font-weight:800; padding:6px 10px; border-radius:5px; letter-spacing:0.4px;">QUIZ COMMENTATI</span>
+                            </div>
+                            <div style="border-top:1.5px solid #334155; padding-top:12px; font-size:11pt; font-weight:700; color:#E2E8F0; letter-spacing:0.5px;">
+                                A cura di <strong style="color:#FFFFFF; font-weight:900;">Michele Fortunato</strong>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            `;
         }
     }
 
     function printEditorialPage() {
         const paperContent = document.getElementById('ed-preview-paper').innerHTML;
-        const type = document.getElementById('ed-page-type').value.toUpperCase();
+        const rawType = document.getElementById('ed-page-type').value;
+        const type = rawType.toUpperCase();
         const printArea = document.getElementById('print-area');
         printArea.classList.remove('live-edit-mode');
-        printArea.innerHTML = `<div style="padding: 4mm; font-family: 'Segoe UI', Arial, sans-serif; color: #000;">${paperContent}</div>`;
+
+        let tempStyle = document.getElementById('kdp-cover-page-style');
+        if (tempStyle) tempStyle.remove();
+
+        if (rawType === 'cover_kdp') {
+            const canvas = document.getElementById('kdp-cover-canvas');
+            const w = canvas ? canvas.getAttribute('data-w') : '433.21';
+            const h = canvas ? canvas.getAttribute('data-h') : '303.40';
+            tempStyle = document.createElement('style');
+            tempStyle.id = 'kdp-cover-page-style';
+            tempStyle.textContent = `@media print { @page { size: ${w}mm ${h}mm; margin: 0 !important; } }`;
+            document.head.appendChild(tempStyle);
+            printArea.innerHTML = paperContent;
+        } else {
+            printArea.innerHTML = `<div style="padding: 4mm; font-family: 'Segoe UI', Arial, sans-serif; color: #000;">${paperContent}</div>`;
+        }
+
         const origTitle = document.title;
         document.title = `EDITORIALE_${type}_${getFormattedDateString()}`;
         window.onafterprint = () => {
             document.title = origTitle;
             printArea.innerHTML = '';
+            const st = document.getElementById('kdp-cover-page-style');
+            if (st) st.remove();
             window.onafterprint = null;
         };
         setTimeout(() => { window.print(); }, 400);
