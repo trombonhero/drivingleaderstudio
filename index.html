@@ -463,8 +463,17 @@
                     <label class="text-slate-300 hover:text-white cursor-pointer text-sm flex items-center gap-2 font-semibold border-l border-slate-600 pl-3" title="Stampa Foglio di Marcia con gli Obiettivi Didattici all'inizio di ogni capitolo">
                         <input type="checkbox" id="batch-obiettivi" class="w-4 h-4 accent-teal-400 rounded cursor-pointer"> <span class="hidden md:inline text-teal-400 font-bold">Obiettivi</span><span class="md:hidden text-teal-400 font-bold">Ob.</span>
                     </label>
-                    <label class="text-slate-300 hover:text-white cursor-pointer text-sm flex items-center gap-2 font-semibold border-l border-slate-600 pl-3" title="Genera Indice Generale automatico modificabile al volo">
-                        <input type="checkbox" id="batch-indice" class="w-4 h-4 accent-indigo-400 rounded cursor-pointer"> <span class="hidden md:inline text-indigo-400 font-bold">Indice</span><span class="md:hidden text-indigo-400 font-bold">Ind.</span>
+                    <label class="text-slate-300 hover:text-white cursor-pointer text-sm flex items-center gap-2 font-semibold border-l border-slate-600 pl-3" title="Pag. 1: Frontespizio con Copyright e Nota Tecnica">
+                        <input type="checkbox" id="batch-frontespizio" class="w-4 h-4 accent-amber-400 rounded cursor-pointer"> <span class="hidden lg:inline text-amber-300 font-bold">Frontespizio</span><span class="lg:hidden text-amber-300 font-bold">Front.</span>
+                    </label>
+                    <label class="text-slate-300 hover:text-white cursor-pointer text-sm flex items-center gap-2 font-semibold border-l border-slate-600 pl-3" title="Pag. 2: Retro Frontespizio con il Metodo in 5 Fasi">
+                        <input type="checkbox" id="batch-retro" class="w-4 h-4 accent-amber-400 rounded cursor-pointer"> <span class="hidden lg:inline text-amber-300 font-bold">Retro/Metodo</span><span class="lg:hidden text-amber-300 font-bold">Retro</span>
+                    </label>
+                    <label class="text-slate-300 hover:text-white cursor-pointer text-sm flex items-center gap-2 font-semibold border-l border-slate-600 pl-3" title="Pag. 3: Genera Indice Generale automatico modificabile al volo">
+                        <input type="checkbox" id="batch-indice" class="w-4 h-4 accent-indigo-400 rounded cursor-pointer"> <span class="hidden lg:inline text-indigo-400 font-bold">Indice</span><span class="lg:hidden text-indigo-400 font-bold">Ind.</span>
+                    </label>
+                    <label class="text-slate-300 hover:text-white cursor-pointer text-sm flex items-center gap-2 font-semibold border-l border-slate-600 pl-3" title="Ultima Pagina: Risorse Extra Gratuite e QR Code Payhip">
+                        <input type="checkbox" id="batch-chiusura" class="w-4 h-4 accent-emerald-400 rounded cursor-pointer"> <span class="hidden lg:inline text-emerald-300 font-bold">Chiusura/QR</span><span class="lg:hidden text-emerald-300 font-bold">QR</span>
                     </label>
                 </div>
                 <div class="flex gap-4 border-l border-slate-600 pl-4 md:pl-6 shrink-0 items-center">
@@ -613,10 +622,10 @@
                     <div>
                         <label class="block text-xs font-bold uppercase text-slate-400 mb-1">1. Scegli la pagina da generare</label>
                         <select id="ed-page-type" onchange="switchEditorialTemplate()" class="w-full bg-slate-900 border border-slate-600 text-white p-3 rounded-lg font-bold focus:outline-none focus:border-emerald-500">
-                            <option value="cover">Pagina 1: Copertina Principale A4</option>
-                            <option value="author">Pagina 2: Chi sono, il Metodo & Nota Quiz</option>
-                            <option value="index">Pagina 3: Scheda Candidato & Indice Generale</option>
-                            <option value="resources">Fondo Volume: Risorse Extra Gratuite & QR Code</option>
+                            <option value="cover">Pagina 1: Frontespizio Principale A4</option>
+                            <option value="author">Pagina 2: Colophon, Avvertenze & Metodo (Retro Frontespizio)</option>
+                            <option value="index">Pagina 3: Indice Generale Manuale (Alternativo)</option>
+                            <option value="resources">Chiusura Volume: Risorse Extra Gratuite & QR Code</option>
                             <option value="notes">Fondo Volume: Pagine Note Personali</option>
                         </select>
                     </div>
@@ -1696,7 +1705,7 @@ function getActiveFooterHtml() {
         return `
             <div class="print-footer">
                 <div style="display: flex; align-items: center;">
-                    <span class="print-footer-text" style="font-size: 8pt; color: #1e3a8a;">DALLA NORMA ALLA STRADA &bull; METODO DIDATTICO</span>
+                    <span class="print-footer-text" style="font-size: 8pt; color: #1e3a8a;">DALLA NORMA ALLA STRADA &bull; COLLANA FORMAZIONE PROFESSIONALE</span>
                 </div>
                 <div style="font-style: italic; font-size: 7.5pt; text-align: right; line-height: 1.2; white-space: nowrap;">
                     A cura di Michele Fortunato<br>
@@ -1947,6 +1956,245 @@ function createPrintHeader(meta, docTitle) {
         `;
     }
 
+function getEditorialSpecConfig(aulaStr) {
+    const isMerci = (aulaStr || "").toUpperCase().includes("MERCI");
+    if (isMerci) {
+        return {
+            mainTitle: "CQC MERCI: SPECIALISTICA",
+            mainSub: "TRASPORTO COSE",
+            vehiclesLine: "Manuale Completo per Autocarri, Autoarticolati e Trasporti Eccezionali",
+            obiettiviList: "Obiettivi 1.1, 1.2, 1.3, 2.1 e 3.7",
+            specLabel: "Parte Specialistica Trasporto Merci",
+            examLabel: "CQC MERCI"
+        };
+    }
+    return {
+        mainTitle: "CQC PERSONE: SPECIALISTICA",
+        mainSub: "VIAGGIATORI",
+        vehiclesLine: "Manuale Completo per Autobus, Scuolabus e NCC",
+        obiettiviList: "Obiettivi 1.5, 1.6, 2.3 e 3.8",
+        specLabel: "Parte Specialistica Trasporto Persone",
+        examLabel: "CQC PERSONE"
+    };
+}
+
+function generateFrontespizioSheetHtml(aulaStr) {
+    const cfg = getEditorialSpecConfig(aulaStr);
+    const year = new Date().getFullYear();
+
+    return `
+        <div class="batch-page" data-no-footer-preview="true">
+            <div style="font-family: 'Segoe UI', Arial, sans-serif; color: #000000; display: flex; flex-direction: column; justify-content: space-between; min-height: 268mm; padding: 6mm 4mm 2mm 4mm; box-sizing: border-box;">
+                
+                <!-- INTESTAZIONE COLLANA -->
+                <div style="text-align: center; border-bottom: 2px solid #0f172a; padding-bottom: 14px;">
+                    <div style="font-size: 13pt; font-weight: 900; letter-spacing: 2.5px; color: #0f172a; text-transform: uppercase;">
+                        DALLA NORMA ALLA STRADA
+                    </div>
+                    <div style="display: inline-block; margin-top: 8px; background: #0f172a; color: #ffffff; font-size: 8.5pt; font-weight: 800; letter-spacing: 1.8px; padding: 3px 14px; border-radius: 3px; text-transform: uppercase;">
+                        PRIMA EDIZIONE ${year}
+                    </div>
+                    <div style="font-size: 9pt; font-weight: 700; letter-spacing: 1.2px; color: #475569; text-transform: uppercase; margin-top: 8px;">
+                        METODO DIDATTICO PER L'AUTOTRASPORTO PROFESSIONALE
+                    </div>
+                </div>
+
+                <!-- BLOCCO CENTRALE TITOLO -->
+                <div style="text-align: center; margin: auto 0; padding: 24px 10px;">
+                    <div style="width: 60px; height: 4px; background: #d97706; margin: 0 auto 20px auto; border-radius: 2px;"></div>
+                    
+                    <h1 style="font-size: 24pt; font-weight: 900; color: #0f172a; line-height: 1.15; margin: 0; text-transform: uppercase; letter-spacing: 0.5px;">
+                        ${cfg.mainTitle}
+                    </h1>
+                    <div style="font-size: 26pt; font-weight: 900; color: #1e3a8a; line-height: 1.15; margin: 4px 0 18px 0; text-transform: uppercase; letter-spacing: 1px;">
+                        ${cfg.mainSub}
+                    </div>
+
+                    <p style="font-size: 13pt; font-weight: 800; color: #1e293b; margin: 0 0 10px 0; line-height: 1.35;">
+                        ${cfg.vehiclesLine}
+                    </p>
+                    <p style="font-size: 10.5pt; font-weight: 600; color: #334155; margin: 0 0 10px 0; line-height: 1.4;">
+                        Teoria Pratica, Trappole &ldquo;Il Campo Minato&rdquo; e Quiz Ministeriali Commentati
+                    </p>
+                    <p style="font-size: 9.5pt; font-weight: 700; color: #64748b; margin: 0;">
+                        (Programma Formazione Iniziale 2021)
+                    </p>
+
+                    <div style="width: 60px; height: 4px; background: #1e3a8a; margin: 22px auto 0 auto; border-radius: 2px;"></div>
+                </div>
+
+                <!-- COLOPHON E NOTA TECNICA A FONDO PAGINA -->
+                <div style="border-top: 1.5px solid #94a3b8; padding-top: 12px; text-align: left; font-size: 8.3pt; line-height: 1.42; color: #1e293b;">
+                    <div style="font-weight: 800; color: #000000; margin-bottom: 4px;">
+                        Tutti i diritti riservati &bull; &copy; ${year} Michele Fortunato
+                    </div>
+                    <p style="margin: 0 0 10px 0; color: #334155;">
+                        Nessuna parte di questa pubblicazione pu&ograve; essere riprodotta, archiviata in sistemi di recupero o trasmessa in qualsiasi forma o con qualsiasi mezzo (elettronico, meccanico, fotocopiatura, registrazione o altro) senza la preventiva autorizzazione scritta dell'Autore.
+                    </p>
+                    <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-left: 3.5px solid #1e3a8a; padding: 8px 12px; border-radius: 4px; margin-bottom: 10px;">
+                        <div style="font-weight: 800; color: #0f172a; margin-bottom: 3px;">Nota tecnica e didattica:</div>
+                        <p style="margin: 0; color: #334155; font-size: 8.1pt; line-height: 1.38;">
+                            Il presente manuale copre integralmente gli <strong>${cfg.obiettiviList}</strong> previsti dal programma ministeriale per la Carta di Qualificazione del Conducente (CQC) - ${cfg.specLabel} (D.M. 30 luglio 2021 e successivi aggiornamenti). I testi normativi, le sintesi operative e i commenti ai quesiti ministeriali sono stati elaborati a scopo esclusivamente didattico per facilitare la preparazione all'esame e la formazione in autoscuola. Pur nella massima cura redazionale, si raccomanda di fare sempre riferimento alle disposizioni ufficiali vigenti del Codice della Strada e del Ministero delle Infrastrutture e dei Trasporti.
+                        </p>
+                    </div>
+                    <div style="font-size: 9pt; font-weight: 800; color: #0f172a; text-align: right;">
+                        Autore e curatore del metodo didattico: <span style="color: #1e3a8a;">Michele Fortunato</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    `;
+}
+
+function generateRetroMetodoSheetHtml(aulaStr) {
+    const cfg = getEditorialSpecConfig(aulaStr);
+    const headerHtml = `
+        <div style="border-bottom: 2.5px solid #000000; padding-bottom: 8px; margin-bottom: 14px;">
+            <div style="font-size: 8.5pt; font-weight: 800; color: #d97706; text-transform: uppercase; letter-spacing: 0.8px;">
+                DALLA NORMA ALLA STRADA <span style="color: #475569; font-weight: 700;">| METODO DIDATTICO PER L'AUTOTRASPORTO PROFESSIONALE</span>
+            </div>
+            <h1 style="font-size: 16pt; font-weight: 900; color: #000000; margin: 4px 0 0 0; text-transform: uppercase; line-height: 1.15;">
+                IL METODO: DALLA NORMA ALLA STRADA
+            </h1>
+        </div>
+    `;
+
+    const bodyHtml = `
+        <div style="font-family: 'Segoe UI', Arial, sans-serif; color: #0f172a; text-align: left; font-size: 9.6pt; line-height: 1.45;">
+            
+            <!-- SEZIONE 1: AUTORE -->
+            <div style="margin-bottom: 14px;">
+                <h2 style="font-size: 10.5pt; font-weight: 900; color: #1e3a8a; text-transform: uppercase; letter-spacing: 0.4px; border-left: 4px solid #d97706; padding-left: 8px; margin: 0 0 8px 0;">
+                    CHI HA COSTRUITO QUESTO MANUALE
+                </h2>
+                <p style="margin: 0 0 7px 0;">
+                    Mi chiamo <strong>Michele Fortunato</strong> e lavoro ogni giorno in aula e su strada come insegnante di teoria e istruttore di guida presso la <em>Conti Autoscuole</em> e il <em>Consorzio Driving Leader</em> di Colleferro (RM), oltre a ricoprire la qualifica di gestore dell'autotrasporto sia viaggiatori che merci.
+                </p>
+                <p style="margin: 0 0 7px 0;">
+                    Accompagnando centinaia di candidati verso il conseguimento delle patenti superiori e delle abilitazioni professionali, ho osservato un ostacolo ricorrente: spesso l'allievo comprende la regola generale, ma durante lo studio individuale fatica a collegare l'articolo di legge alla realt&agrave; operativa e cade sulle sfumature linguistiche dei quesiti d'esame.
+                </p>
+                <p style="margin: 0;">
+                    Da questa esperienza quotidiana nasce il progetto <strong>&ldquo;Dalla Norma alla Strada&rdquo;</strong>: uno strumento pensato per affiancare le lezioni tradizionali e offrire un percorso ordinato, dove ogni argomento viene prima tradotto nella pratica della guida e poi analizzato attraverso le matrici dei quiz ministeriali.
+                </p>
+            </div>
+
+            <!-- SEZIONE 2: LE 5 FASI -->
+            <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 12px 15px; margin-bottom: 14px;">
+                <h2 style="font-size: 10.2pt; font-weight: 900; color: #0f172a; text-transform: uppercase; letter-spacing: 0.3px; border-bottom: 1.5px solid #cbd5e1; padding-bottom: 5px; margin: 0 0 8px 0;">
+                    COME PREPARARE E SUPERARE L'ESAME ${cfg.examLabel} SENZA STUDIARE A MEMORIA
+                </h2>
+                <p style="margin: 0 0 9px 0; font-size: 9.3pt; color: #334155;">
+                    Questo manuale nasce dall'esperienza diretta in aula e sulla strada per risolvere il problema principale di chi affronta l'esame CQC: la distanza tra il linguaggio burocratico delle norme e i trabocchetti dei quiz ministeriali. Ogni paragrafo &egrave; progettato come un percorso guidato in <strong>5 fasi</strong>:
+                </p>
+                <ol style="margin: 0; padding-left: 18px; font-size: 9.4pt; line-height: 1.42;">
+                    <li style="margin-bottom: 5px;"><strong>Roadmap Obiettivi:</strong> checklist iniziale per verificare i traguardi raggiunti capitolo per capitolo.</li>
+                    <li style="margin-bottom: 5px;"><strong>La Norma (Sintesi):</strong> i riferimenti legislativi e i dati tecnici essenziali senza giri di parole.</li>
+                    <li style="margin-bottom: 5px;"><strong>Applicazione Pratica:</strong> la traduzione della regola nella guida reale su strada.</li>
+                    <li style="margin-bottom: 5px;"><strong>Il Campo Minato:</strong> le parole-esca tra parentesi quadre che cambiano il senso delle domande d'esame.</li>
+                    <li style="margin-bottom: 0;"><strong>Le Matrici Quiz:</strong> le varianti ministeriali raggruppate per radice comune (Vero / Falso).</li>
+                </ol>
+            </div>
+
+            <!-- SEZIONE 3: NOTA APP QUIZ -->
+            <div style="background: #fffbeb; border: 1px solid #fcd34d; border-left: 4px solid #d97706; border-radius: 6px; padding: 10px 14px;">
+                <div style="font-size: 9.5pt; font-weight: 900; color: #92400e; text-transform: uppercase; margin-bottom: 4px;">
+                    NOTA SULLE SIMULAZIONI D'ESAME E SULLE APP QUIZ
+                </div>
+                <p style="margin: 0; font-size: 9pt; line-height: 1.4; color: #451a03;">
+                    Questo volume nasce come guida di supporto allo studio teorico e alla comprensione logica dei quesiti. Poich&eacute; il listato ministeriale pu&ograve; essere soggetto a periodici oscuramenti o aggiornamenti tecnici, per le esercitazioni a scheda e le simulazioni d'esame complete si raccomanda di affiancare sempre a questo manuale l'utilizzo di un'app quiz aggiornata o dei portali ufficiali messi a disposizione dalla propria autoscuola.
+                </p>
+            </div>
+
+        </div>
+    `;
+
+    return `
+        <div class="batch-page">
+            <table class="print-table">
+                <thead class="print-thead"><tr><td>${headerHtml}</td></tr></thead>
+                <tfoot class="print-tfoot"><tr><td style="height: 22mm; border: none; padding: 0;"></td></tr></tfoot>
+                <tbody><tr><td>${bodyHtml}</td></tr></tbody>
+            </table>
+        </div>
+    `;
+}
+
+function generateChiusuraResourcesSheetHtml(aulaStr) {
+    const cfg = getEditorialSpecConfig(aulaStr);
+    const defaultBook = (aulaStr || "").toUpperCase().includes("MERCI") ? "CQC Merci: Specialistica Trasporto Cose" : "CQC Persone: Specialistica Viaggiatori";
+    const resBookEl = document.getElementById('ed-res-book');
+    const resUrlEl = document.getElementById('ed-res-url');
+    const resItemsEl = document.getElementById('ed-res-items');
+
+    const resBook = (resBookEl && resBookEl.value.trim() && resBookEl.value !== "CQC Persone: Specialistica Viaggiatori") ? resBookEl.value : defaultBook;
+    const resUrl = (resUrlEl && resUrlEl.value.trim()) ? resUrlEl.value.trim() : "https://payhip.com/dallanormaallastrada";
+    const defaultItems = `La Roadmap completa delle Competenze in PDF stampabile, per tenere sempre a portata di mano il tuo calendario di studio e le caselle di spunta.\nLe Schede Tascabili "Il Campo Minato", con il riepilogo rapido delle trappole d'esame più frequenti sugli ${cfg.obiettiviList}.\nEventuali aggiornamenti normativi collegati ai programmi ministeriali CQC.`;
+    const resItemsRaw = (resItemsEl && resItemsEl.value.trim()) ? resItemsEl.value : defaultItems;
+    const qrApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=4&data=${encodeURIComponent(resUrl)}`;
+
+    const itemsHtml = resItemsRaw.split('\n').filter(r => r.trim()).map(r => {
+        const clean = r.replace(/^[\-\*\•]\s*/, '').trim();
+        return `<li style="margin-bottom: 9px; font-size: 10pt; line-height: 1.42; color: #0f172a;">${clean}</li>`;
+    }).join('');
+
+    const headerHtml = `
+        <div style="border-bottom: 2.5px solid #000000; padding-bottom: 8px; margin-bottom: 14px;">
+            <div style="font-size: 8.5pt; font-weight: 800; color: #d97706; text-transform: uppercase; letter-spacing: 1px;">DALLA NORMA ALLA STRADA &bull; RISORSE EXTRA</div>
+            <h1 style="font-size: 15.5pt; font-weight: 900; color: #000000; margin: 4px 0 0 0; text-transform: uppercase;">Risorse Extra Gratuite per i Lettori del Manuale</h1>
+        </div>
+    `;
+
+    const bodyHtml = `
+        <div style="font-family: 'Segoe UI', Arial, sans-serif; color: #0f172a; text-align: left;">
+            <p style="font-size: 10.8pt; line-height: 1.48; margin: 0 0 10px 0;">
+                Grazie per aver scelto <strong>${resBook}</strong> per la tua preparazione professionale.
+            </p>
+            <p style="font-size: 10pt; line-height: 1.48; color: #1e293b; margin: 0 0 12px 0;">
+                Per aiutarti a organizzare al meglio gli ultimi giorni di ripasso prima dell'esame ministeriale, ho preparato un <strong>Kit Digitale Gratuito di Supporto</strong> riservato ai lettori di questo volume, che include:
+            </p>
+            <div style="background-color: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #1e3a8a; border-radius: 6px; padding: 12px 16px; margin-bottom: 14px;">
+                <ul style="margin: 0; padding-left: 18px;">
+                    ${itemsHtml}
+                </ul>
+            </div>
+            <div style="background-color: #f0fdf4; border: 1.5px solid #86efac; border-radius: 8px; padding: 14px 18px; text-align: center;">
+                <div style="font-size: 9.8pt; font-weight: 800; color: #064e3b; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 5px;">
+                    Scarica gratuitamente il Kit al link ufficiale:
+                </div>
+                <div style="font-size: 11.5pt; font-weight: 900; color: #1e3a8a; font-family: monospace; margin-bottom: 8px; word-break: break-all;">
+                    ${resUrl}
+                </div>
+                <div style="font-size: 9.2pt; color: #334155; margin-bottom: 10px;">
+                    oppure inquadra il QR Code qui sotto con lo smartphone:
+                </div>
+                <div style="display: inline-flex; flex-direction: column; align-items: center; justify-content: center; background: #ffffff; border: 2px solid #0f172a; border-radius: 8px; padding: 8px; min-width: 140px; min-height: 140px;">
+                    <img src="${qrApiUrl}" alt="QR Code Risorse Extra" style="width: 132px; height: 132px; display: block;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div style="display: none; width: 126px; height: 126px; align-items: center; justify-content: center; text-align: center; font-size: 8.5pt; font-weight: 800; color: #475569; border: 1.5px dashed #94a3b8;">[ SPAZIO QR CODE ]</div>
+                </div>
+            </div>
+            <div style="margin-top: 16px; text-align: center;">
+                <p style="font-size: 10.8pt; font-weight: 700; color: #0f172a; margin: 0 0 3px 0;">
+                    Buono studio e buon lavoro sulla strada!
+                </p>
+                <p style="font-size: 10.2pt; font-weight: 900; color: #1e3a8a; margin: 0;">
+                    Michele Fortunato &mdash; Dalla Norma alla Strada
+                </p>
+            </div>
+        </div>
+    `;
+
+    return `
+        <div class="batch-page">
+            <table class="print-table">
+                <thead class="print-thead"><tr><td>${headerHtml}</td></tr></thead>
+                <tfoot class="print-tfoot"><tr><td style="height: 22mm; border: none; padding: 0;"></td></tr></tfoot>
+                <tbody><tr><td>${bodyHtml}</td></tr></tbody>
+            </table>
+        </div>
+    `;
+}
+
 function generateIndiceSheetHtml(selectedDocs, opts) {
     if(!selectedDocs || selectedDocs.length === 0) return "";
     const aula = selectedDocs[0].aula || "Manuale Didattico";
@@ -2047,7 +2295,8 @@ function generateIndiceSheetHtml(selectedDocs, opts) {
     const remMins = grandTotalMinutes % 60;
     const hoursStr = hours > 0 ? ` (~${hours} ore${remMins > 0 ? ` e ${remMins} min` : ''})` : '';
 
-    let pageCursor = 5;
+    // Pag. 1 Frontespizio | Pag. 2 Colophon e Avvertenze | Pag. 3 Indice -> Capitoli a partire da Pag. 4
+    let pageCursor = 4;
     let chaptersHtml = "";
 
     chaptersData.forEach(ch => {
@@ -2062,8 +2311,8 @@ function generateIndiceSheetHtml(selectedDocs, opts) {
             pageCursor += p.estPages;
             parsHtml += `
                 <div class="ind-par-row">
-                    <span>- ${p.title} ${p.mins > 0 ? `(~${p.mins} min)` : ''}</span>
-                    <span class="ind-pag">&mdash; Pag. ${parPage}</span>
+                    <span>${p.title} ${p.mins > 0 ? `(~${p.mins} min)` : ''}</span>
+                    <span class="ind-pag">Pag. ${parPage}</span>
                 </div>
             `;
         });
@@ -2073,7 +2322,7 @@ function generateIndiceSheetHtml(selectedDocs, opts) {
                 <div class="ind-cap-code">${ch.capCode}</div>
                 <div class="ind-cap-row">
                     <span>${ch.capDesc} (${ch.competenze} Competenze &bull; ~${ch.mins.toLocaleString('it-IT')} min)</span>
-                    <span class="ind-pag">&mdash; Pag. ${chStartPage}</span>
+                    <span class="ind-pag">Pag. ${chStartPage}</span>
                 </div>
                 ${parsHtml}
             </div>
@@ -2099,13 +2348,13 @@ function generateIndiceSheetHtml(selectedDocs, opts) {
     const bodyHtml = `
         <div class="indice-sheet">
             <div class="ind-extra-row">
-                <span>- Introduzione al Metodo &ldquo;Dalla Norma alla Strada&rdquo;</span>
-                <span class="ind-pag">&mdash; Pag. 3</span>
+                <span>Colophon, Avvertenze e Guida al Metodo</span>
+                <span class="ind-pag">Pag. 2</span>
             </div>
             ${chaptersHtml}
             <div class="ind-extra-row" style="margin-top: 10px;">
-                <span>- Risorse Extra Gratuite e Kit di Ripasso</span>
-                <span class="ind-pag">&mdash; Pag. ${pageCursor}</span>
+                <span>Risorse Extra Gratuite e Kit di Ripasso</span>
+                <span class="ind-pag">Pag. ${pageCursor}</span>
             </div>
         </div>
     `;
@@ -2128,16 +2377,20 @@ function buildBatchHtmlContent() {
         const wantDispense = document.getElementById('batch-dispense') ? document.getElementById('batch-dispense').checked : false;
         const wantConcept = document.getElementById('batch-concept') ? document.getElementById('batch-concept').checked : false;
         const wantObiettivi = document.getElementById('batch-obiettivi') ? document.getElementById('batch-obiettivi').checked : false;
+        const wantFrontespizio = document.getElementById('batch-frontespizio') ? document.getElementById('batch-frontespizio').checked : false;
+        const wantRetro = document.getElementById('batch-retro') ? document.getElementById('batch-retro').checked : false;
         const wantIndice = document.getElementById('batch-indice') ? document.getElementById('batch-indice').checked : false;
+        const wantChiusura = document.getElementById('batch-chiusura') ? document.getElementById('batch-chiusura').checked : false;
         const forceMappaBreak = document.getElementById('batch-mappe-break') ? document.getElementById('batch-mappe-break').checked : false;
         const unisciPagine = document.getElementById('batch-unisci') ? document.getElementById('batch-unisci').checked : false;
 
-        if(!wantMappe && !wantMatrici && !wantDispense && !wantConcept && !wantObiettivi && !wantIndice) {
+        if(!wantMappe && !wantMatrici && !wantDispense && !wantConcept && !wantObiettivi && !wantFrontespizio && !wantRetro && !wantIndice && !wantChiusura) {
             alert("Seleziona almeno un tipo di documento da esportare/stampare.");
             return null;
         }
-        if(selectedIds.length === 0) {
-            alert("Nessun documento selezionato.");
+        const needsDocs = wantMappe || wantMatrici || wantDispense || wantConcept || wantObiettivi || wantIndice;
+        if(needsDocs && selectedIds.length === 0) {
+            alert("Seleziona almeno un argomento dall'archivio.");
             return null;
         }
 
@@ -2150,88 +2403,106 @@ function buildBatchHtmlContent() {
             if(doc) selectedDocObjects.push(doc);
         });
 
-        // 1. INDICE GENERALE AUTOMATICO (Se spuntato)
+        const refAula = selectedDocObjects.length > 0 ? selectedDocObjects[0].aula : "CQC Persone: Specialistica Viaggiatori";
+
+        // PAGINA 1: FRONTESPIZIO
+        if (wantFrontespizio) {
+            combinedHtml += generateFrontespizioSheetHtml(refAula);
+        }
+
+        // PAGINA 2: RETRO FRONTESPIZIO (IL METODO)
+        if (wantRetro) {
+            combinedHtml += generateRetroMetodoSheetHtml(refAula);
+        }
+
+        // PAGINA 3: INDICE GENERALE AUTOMATICO
         if (wantIndice) {
             combinedHtml += generateIndiceSheetHtml(selectedDocObjects, {
                 wantObiettivi, wantDispense, wantMatrici, wantMappe, wantConcept
             });
         }
 
-        // Raggruppa i documenti per Capitolo in ordine naturale
-        const chapterMap = new Map();
-        selectedDocObjects.forEach(doc => {
-            const capKey = doc.obiettivo || "Programma";
-            if (!chapterMap.has(capKey)) chapterMap.set(capKey, []);
-            chapterMap.get(capKey).push(doc);
-        });
+        // PAGINA 4+: CAPITOLI E ARGOMENTI IN ORDINE NATURALE
+        if (selectedDocObjects.length > 0) {
+            const chapterMap = new Map();
+            selectedDocObjects.forEach(doc => {
+                const capKey = doc.obiettivo || "Programma";
+                if (!chapterMap.has(capKey)) chapterMap.set(capKey, []);
+                chapterMap.get(capKey).push(doc);
+            });
 
-        const sortedChapterKeys = Array.from(chapterMap.keys()).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+            const sortedChapterKeys = Array.from(chapterMap.keys()).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
 
-        // 2. PER OGNI CAPITOLO: prima i suoi OBIETTIVI, poi i suoi contenuti
-        sortedChapterKeys.forEach(capKey => {
-            const chapterDocs = [...chapterMap.get(capKey)].sort((a, b) => (a.argomento || "").localeCompare(b.argomento || "", undefined, { numeric: true }));
+            sortedChapterKeys.forEach(capKey => {
+                const chapterDocs = [...chapterMap.get(capKey)].sort((a, b) => (a.argomento || "").localeCompare(b.argomento || "", undefined, { numeric: true }));
 
-            if (wantObiettivi) {
-                if (typeof generateObiettiviSheetHtml === "function") {
-                    combinedHtml += generateObiettiviSheetHtml(chapterDocs);
-                } else {
-                    alert("Errore: manca la funzione generateObiettiviSheetHtml nel codice.");
-                    return;
+                if (wantObiettivi) {
+                    if (typeof generateObiettiviSheetHtml === "function") {
+                        combinedHtml += generateObiettiviSheetHtml(chapterDocs);
+                    }
                 }
-            }
 
-            if (wantMappe || wantMatrici || wantDispense || wantConcept) {
-                chapterDocs.forEach((doc) => {
-                    if(!processAndRender(doc.rawText, 'batch', true, doc.imageUrl)) return;
-                    const meta = currentDocMeta['batch'];
-                    if(!firstMeta) firstMeta = meta;
+                if (wantMappe || wantMatrici || wantDispense || wantConcept) {
+                    chapterDocs.forEach((doc) => {
+                        if(!processAndRender(doc.rawText, 'batch', true, doc.imageUrl)) return;
+                        const meta = currentDocMeta['batch'];
+                        if(!firstMeta) firstMeta = meta;
 
-                    if(wantConcept && currentConceptMapHtml['batch']) {
-                        combinedHtml += `<div class="batch-page">${currentConceptMapHtml['batch']}</div>`;
-                    }
-                    if(wantMappe) {
-                        let pageClass = forceMappaBreak ? 'batch-page' : 'batch-page-fluid';
-                        combinedHtml += `<div class="${pageClass}"><table class="print-table"><thead class="print-thead"><tr><td>${createPrintHeader(meta, 'Mappa di Regia')}</td></tr></thead><tfoot class="print-tfoot"><tr><td style="height: 22mm; border: none; padding: 0;"></td></tr></tfoot><tbody><tr><td>${document.getElementById('batch-mappa-render').innerHTML}</td></tr></tbody></table></div>`;
-                    }
-                    
-                    if (unisciPagine && wantDispense && wantMatrici) {
-                        let unitoHtml = "";
-                        if(currentDispensaHtml['batch']) unitoHtml += `<div style="margin-bottom: 20px;">${currentDispensaHtml['batch']}</div>`;
-                        if(document.getElementById('batch-matrice-render').innerHTML) unitoHtml += `<div>${document.getElementById('batch-matrice-render').innerHTML}</div>`;
-                        combinedHtml += `<div class="batch-page"><table class="print-table"><thead class="print-thead"><tr><td>${createPrintHeader(meta, 'Dispensa & Quiz')}</td></tr></thead><tfoot class="print-tfoot"><tr><td style="height: 22mm; border: none; padding: 0;"></td></tr></tfoot><tbody><tr><td>${unitoHtml}</td></tr></tbody></table></div>`;
-                    } else {
-                        if(wantDispense && wantMatrici && !wantObiettivi && !wantIndice) {
-                            if(currentDispensaHtml['batch']) {
-                                combinedHtml += `<div style="break-before: left; page-break-before: left;"><table class="print-table"><thead class="print-thead"><tr><td>${createPrintHeader(meta, 'Dispensa Allievi')}</td></tr></thead><tfoot class="print-tfoot"><tr><td style="height: 22mm; border: none; padding: 0;"></td></tr></tfoot><tbody><tr><td>${currentDispensaHtml['batch']}</td></tr></tbody></table></div>`;
-                            }
-                            if(document.getElementById('batch-matrice-render').innerHTML) {
-                                combinedHtml += `<div style="break-before: right; page-break-before: right;"><table class="print-table"><thead class="print-thead"><tr><td>${createPrintHeader(meta, 'Analisi Matriciale Quiz')}</td></tr></thead><tfoot class="print-tfoot"><tr><td style="height: 22mm; border: none; padding: 0;"></td></tr></tfoot><tbody><tr><td>${document.getElementById('batch-matrice-render').innerHTML}</td></tr></tbody></table></div>`;
-                            }
+                        if(wantConcept && currentConceptMapHtml['batch']) {
+                            combinedHtml += `<div class="batch-page">${currentConceptMapHtml['batch']}</div>`;
+                        }
+                        if(wantMappe) {
+                            let pageClass = forceMappaBreak ? 'batch-page' : 'batch-page-fluid';
+                            combinedHtml += `<div class="${pageClass}"><table class="print-table"><thead class="print-thead"><tr><td>${createPrintHeader(meta, 'Mappa di Regia')}</td></tr></thead><tfoot class="print-tfoot"><tr><td style="height: 22mm; border: none; padding: 0;"></td></tr></tfoot><tbody><tr><td>${document.getElementById('batch-mappa-render').innerHTML}</td></tr></tbody></table></div>`;
+                        }
+                        
+                        if (unisciPagine && wantDispense && wantMatrici) {
+                            let unitoHtml = "";
+                            if(currentDispensaHtml['batch']) unitoHtml += `<div style="margin-bottom: 20px;">${currentDispensaHtml['batch']}</div>`;
+                            if(document.getElementById('batch-matrice-render').innerHTML) unitoHtml += `<div>${document.getElementById('batch-matrice-render').innerHTML}</div>`;
+                            combinedHtml += `<div class="batch-page"><table class="print-table"><thead class="print-thead"><tr><td>${createPrintHeader(meta, 'Dispensa & Quiz')}</td></tr></thead><tfoot class="print-tfoot"><tr><td style="height: 22mm; border: none; padding: 0;"></td></tr></tfoot><tbody><tr><td>${unitoHtml}</td></tr></tbody></table></div>`;
                         } else {
-                            if(wantDispense && currentDispensaHtml['batch']) {
-                                combinedHtml += `<div class="batch-page"><table class="print-table"><thead class="print-thead"><tr><td>${createPrintHeader(meta, 'Dispensa Allievi')}</td></tr></thead><tfoot class="print-tfoot"><tr><td style="height: 22mm; border: none; padding: 0;"></td></tr></tfoot><tbody><tr><td>${currentDispensaHtml['batch']}</td></tr></tbody></table></div>`;
-                            }
-                            if(wantMatrici) {
-                                combinedHtml += `<div class="batch-page"><table class="print-table"><thead class="print-thead"><tr><td>${createPrintHeader(meta, 'Analisi Matriciale Quiz')}</td></tr></thead><tfoot class="print-tfoot"><tr><td style="height: 22mm; border: none; padding: 0;"></td></tr></tfoot><tbody><tr><td>${document.getElementById('batch-matrice-render').innerHTML}</td></tr></tbody></table></div>`;
+                            if(wantDispense && wantMatrici && !wantObiettivi && !wantFrontespizio && !wantRetro && !wantIndice) {
+                                if(currentDispensaHtml['batch']) {
+                                    combinedHtml += `<div style="break-before: left; page-break-before: left;"><table class="print-table"><thead class="print-thead"><tr><td>${createPrintHeader(meta, 'Dispensa Allievi')}</td></tr></thead><tfoot class="print-tfoot"><tr><td style="height: 22mm; border: none; padding: 0;"></td></tr></tfoot><tbody><tr><td>${currentDispensaHtml['batch']}</td></tr></tbody></table></div>`;
+                                }
+                                if(document.getElementById('batch-matrice-render').innerHTML) {
+                                    combinedHtml += `<div style="break-before: right; page-break-before: right;"><table class="print-table"><thead class="print-thead"><tr><td>${createPrintHeader(meta, 'Analisi Matriciale Quiz')}</td></tr></thead><tfoot class="print-tfoot"><tr><td style="height: 22mm; border: none; padding: 0;"></td></tr></tfoot><tbody><tr><td>${document.getElementById('batch-matrice-render').innerHTML}</td></tr></tbody></table></div>`;
+                                }
+                            } else {
+                                if(wantDispense && currentDispensaHtml['batch']) {
+                                    combinedHtml += `<div class="batch-page"><table class="print-table"><thead class="print-thead"><tr><td>${createPrintHeader(meta, 'Dispensa Allievi')}</td></tr></thead><tfoot class="print-tfoot"><tr><td style="height: 22mm; border: none; padding: 0;"></td></tr></tfoot><tbody><tr><td>${currentDispensaHtml['batch']}</td></tr></tbody></table></div>`;
+                                }
+                                if(wantMatrici) {
+                                    combinedHtml += `<div class="batch-page"><table class="print-table"><thead class="print-thead"><tr><td>${createPrintHeader(meta, 'Analisi Matriciale Quiz')}</td></tr></thead><tfoot class="print-tfoot"><tr><td style="height: 22mm; border: none; padding: 0;"></td></tr></tfoot><tbody><tr><td>${document.getElementById('batch-matrice-render').innerHTML}</td></tr></tbody></table></div>`;
+                                }
                             }
                         }
-                    }
-                });
-            }
-        });
+                    });
+                }
+            });
+        }
 
-        let baseName = "FASCICOLO"; 
-        let selCount = [wantMappe, wantMatrici, wantDispense, wantConcept, wantObiettivi, wantIndice].filter(Boolean).length;
+        // ULTIMA PAGINA: CHIUSURA E RISORSE EXTRA CON QR CODE
+        if (wantChiusura) {
+            combinedHtml += generateChiusuraResourcesSheetHtml(refAula);
+        }
+
+        let baseName = "MANUALE_COMPLETO"; 
+        let selCount = [wantMappe, wantMatrici, wantDispense, wantConcept, wantObiettivi, wantFrontespizio, wantRetro, wantIndice, wantChiusura].filter(Boolean).length;
         if (selCount === 1) {
             if(wantMappe) baseName = "MAPPA"; 
             if(wantMatrici) baseName = "MATRICE";
             if(wantDispense) baseName = "DISPENSA"; 
             if(wantConcept) baseName = "INFOGRAFICA";
             if(wantObiettivi) baseName = "OBIETTIVI";
+            if(wantFrontespizio) baseName = "FRONTESPIZIO";
+            if(wantRetro) baseName = "RETRO_METODO";
             if(wantIndice) baseName = "INDICE_GENERALE";
+            if(wantChiusura) baseName = "RISORSE_EXTRA";
         }
 
-        return { html: combinedHtml, meta: firstMeta || selectedDocObjects[0], baseName: baseName };
+        return { html: combinedHtml, meta: firstMeta || selectedDocObjects[0] || { aula: refAula, obiettivo: "Manuale", argomento: "Completo" }, baseName: baseName };
     }
 
 function mmToPx(mm) {
@@ -2313,7 +2584,7 @@ function mmToPx(mm) {
 
     function setupLiveSheets(paperEl) {
         const isPersonalBrand = document.getElementById('batch-brand-personale') && document.getElementById('batch-brand-personale').checked;
-        const footerLeftLabel = isPersonalBrand ? 'DALLA NORMA ALLA STRADA • METODO DIDATTICO' : 'CONTI AUTOSCUOLE • MATERIALE DIDATTICO RISERVATO';
+        const footerLeftLabel = isPersonalBrand ? 'DALLA NORMA ALLA STRADA • COLLANA FORMAZIONE PROFESSIONALE' : 'CONTI AUTOSCUOLE • MATERIALE DIDATTICO RISERVATO';
         const blocks = Array.from(paperEl.children);
 
         blocks.forEach(block => {
@@ -2343,14 +2614,16 @@ function mmToPx(mm) {
             if (td) td.insertBefore(bar, target);
             else block.insertBefore(bar, target);
 
-            const footerPreview = document.createElement('div');
-            footerPreview.className = 'a4-footer-zone no-print';
-            footerPreview.setAttribute('contenteditable', 'false');
-            footerPreview.innerHTML = `
-                <span style="font-weight:800;">${footerLeftLabel}</span>
-                <span style="font-style:italic;">A cura di Michele Fortunato &copy; ${new Date().getFullYear()}</span>
-            `;
-            block.appendChild(footerPreview);
+            if (!block.hasAttribute('data-no-footer-preview')) {
+                const footerPreview = document.createElement('div');
+                footerPreview.className = 'a4-footer-zone no-print';
+                footerPreview.setAttribute('contenteditable', 'false');
+                footerPreview.innerHTML = `
+                    <span style="font-weight:800;">${footerLeftLabel}</span>
+                    <span style="font-style:italic;">A cura di Michele Fortunato &copy; ${new Date().getFullYear()}</span>
+                `;
+                block.appendChild(footerPreview);
+            }
 
             refreshSheetPagination(block);
         });
@@ -3002,7 +3275,7 @@ function executeGlobalQuizSearch(query) {
                     </div>
 
                     <div style="border-top: 1.5px solid #cbd5e1; padding-top: 6px; display: flex; justify-content: space-between; font-size: 7.5pt; color: #475569;">
-                        <span style="font-weight: 800;">DALLA NORMA ALLA STRADA &bull; COLLANA DIDATTICA</span>
+                        <span style="font-weight: 800;">DALLA NORMA ALLA STRADA &bull; COLLANA FORMAZIONE PROFESSIONALE</span>
                         <span style="font-style: italic; text-align: right;">A cura di Michele Fortunato &bull; Tutti i diritti riservati &copy; ${new Date().getFullYear()}</span>
                     </div>
                 </div>
