@@ -202,9 +202,13 @@
         }
         .kdp-spine-guide { border-left: 1px dashed rgba(245, 158, 11, 0.35); border-right: 1px dashed rgba(245, 158, 11, 0.35); }
         .kdp-barcode-guide { border: 1px dashed rgba(148, 163, 184, 0.45); color: #64748B; }
+        @page payhip_cover_a4 { size: A4 portrait; margin: 0 !important; }
+        .payhip-cover-sheet { width: 210mm; height: 297mm; background: #0F172A !important; color: #FFFFFF; font-family: 'Segoe UI', Arial, sans-serif; padding: 17mm 17mm 15mm 17mm; box-sizing: border-box; margin: 0; display: flex; flex-direction: column; justify-content: space-between; align-items: center; text-align: center; overflow: hidden; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        #print-area.live-edit-mode .live-edit-paper > .a4-sheet.payhip-cover-wrapper { padding: 0 !important; background: #0F172A !important; overflow: hidden; }
         @media print {
             .kdp-spine-guide { border: none !important; }
             .kdp-barcode-guide { border: none !important; color: transparent !important; }
+            .payhip-cover-wrapper { page: payhip_cover_a4 !important; width: 210mm !important; height: 297mm !important; margin: 0 !important; padding: 0 !important; background: #0F172A !important; position: relative; z-index: 2000; overflow: hidden; }
         }
         ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.5); border-radius: 10px;}
@@ -469,6 +473,9 @@
                     </label>
                     <label class="text-slate-300 hover:text-white cursor-pointer text-sm flex items-center gap-2 font-semibold border-l border-slate-600 pl-3" title="Stampa Foglio di Marcia con gli Obiettivi Didattici all'inizio di ogni capitolo">
                         <input type="checkbox" id="batch-obiettivi" class="w-4 h-4 accent-teal-400 rounded cursor-pointer"> <span class="hidden md:inline text-teal-400 font-bold">Obiettivi</span><span class="md:hidden text-teal-400 font-bold">Ob.</span>
+                    </label>
+                    <label class="text-slate-300 hover:text-white cursor-pointer text-sm flex items-center gap-2 font-semibold border-l border-slate-600 pl-3" title="Solo Edizione Digitale Payhip: inserisce la Copertina A4 verticale davanti al Frontespizio">
+                        <input type="checkbox" id="batch-copertina-payhip" onchange="if(this.checked && document.getElementById('batch-chiusura-type')) document.getElementById('batch-chiusura-type').value='digitale';" class="w-4 h-4 accent-sky-400 rounded cursor-pointer"> <span class="hidden lg:inline text-sky-300 font-bold">Copertina (Payhip)</span><span class="lg:hidden text-sky-300 font-bold">Cop.</span>
                     </label>
                     <label class="text-slate-300 hover:text-white cursor-pointer text-sm flex items-center gap-2 font-semibold border-l border-slate-600 pl-3" title="Pag. 1: Frontespizio con Copyright e Nota Tecnica">
                         <input type="checkbox" id="batch-frontespizio" class="w-4 h-4 accent-amber-400 rounded cursor-pointer"> <span class="hidden lg:inline text-amber-300 font-bold">Frontespizio</span><span class="lg:hidden text-amber-300 font-bold">Front.</span>
@@ -768,6 +775,10 @@ Eventuali aggiornamenti normativi collegati ai programmi ministeriali CQC.</text
                         <div id="ed-kdp-spine-txt-box">
                             <label class="block text-xs font-bold text-slate-400 mb-1">Testo Dorso (max 2,5 mm)</label>
                             <input type="text" id="ed-kdp-spine-text" value="CQC PERSONE: SPECIALISTICA VIAGGIATORI — M. Fortunato" oninput="updateEditorialPreview()" class="w-full bg-slate-900 border border-slate-700 text-slate-200 p-2 rounded-lg text-xs">
+                        </div>
+                        <div class="flex gap-2 pt-1">
+                            <button type="button" onclick="applyEditorialCoverPreset('persone')" class="flex-1 bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-600 py-1.5 px-2 rounded text-xs font-bold transition">Preset CQC Persone</button>
+                            <button type="button" onclick="applyEditorialCoverPreset('merci')" class="flex-1 bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-600 py-1.5 px-2 rounded text-xs font-bold transition">Preset CQC Merci</button>
                         </div>
                     </div>
 
@@ -2046,6 +2057,36 @@ function getEditorialSpecConfig(aulaStr) {
     };
 }
 
+function generatePayhipCoverSheetHtml(aulaStr) {
+    const isMerci = (aulaStr || "").toUpperCase().includes("MERCI");
+    const t1El = document.getElementById('ed-kdp-title1');
+    const t2El = document.getElementById('ed-kdp-title2');
+    const subEl = document.getElementById('ed-kdp-sub');
+    const eyeEl = document.getElementById('ed-kdp-eyebrow');
+
+    let t1 = isMerci ? 'CQC MERCI' : 'CQC PERSONE';
+    let t2 = isMerci ? 'SPECIALISTICA TRASPORTO COSE' : 'SPECIALISTICA VIAGGIATORI';
+    let subOp = isMerci
+        ? 'Manuale Completo per Autocarri, Autoarticolati e Trasporti Eccezionali • Programma 2021'
+        : 'Manuale Completo per Autobus, Scuolabus e NCC • Programma 2021';
+    let eyebrow = isMerci
+        ? 'COLLANA DALLA NORMA ALLA STRADA • OBIETTIVI 1.1 - 1.2 - 1.3 - 2.1 - 3.7'
+        : 'COLLANA DALLA NORMA ALLA STRADA • OBIETTIVI 1.5 - 1.6 - 2.3 - 3.8';
+
+    if (t1El && t1El.value.trim() && !(isMerci && t1El.value.trim() === 'CQC PERSONE')) t1 = t1El.value.trim();
+    if (t2El && t2El.value.trim() && !(isMerci && t2El.value.trim() === 'SPECIALISTICA VIAGGIATORI')) t2 = t2El.value.trim();
+    if (subEl && subEl.value.trim() && !(isMerci && subEl.value.trim().includes('Autobus'))) subOp = subEl.value.trim();
+    if (eyeEl && eyeEl.value.trim() && !(isMerci && eyeEl.value.trim().includes('1.5 - 1.6'))) eyebrow = eyeEl.value.trim();
+
+    return `
+        <div class="batch-page payhip-cover-wrapper" data-no-footer-preview="true" data-single-page="true">
+            <div class="payhip-cover-sheet">
+                ${buildFrontCoverInnerHtml(t1, t2, subOp, eyebrow)}
+            </div>
+        </div>
+    `;
+}
+
 function generateFrontespizioSheetHtml(aulaStr) {
     const cfg = getEditorialSpecConfig(aulaStr);
     const year = new Date().getFullYear();
@@ -2550,6 +2591,7 @@ function buildBatchHtmlContent() {
         const wantDispense = document.getElementById('batch-dispense') ? document.getElementById('batch-dispense').checked : false;
         const wantConcept = document.getElementById('batch-concept') ? document.getElementById('batch-concept').checked : false;
         const wantObiettivi = document.getElementById('batch-obiettivi') ? document.getElementById('batch-obiettivi').checked : false;
+        const wantCopertinaPayhip = document.getElementById('batch-copertina-payhip') ? document.getElementById('batch-copertina-payhip').checked : false;
         const wantFrontespizio = document.getElementById('batch-frontespizio') ? document.getElementById('batch-frontespizio').checked : false;
         const wantRetro = document.getElementById('batch-retro') ? document.getElementById('batch-retro').checked : false;
         const wantIndice = document.getElementById('batch-indice') ? document.getElementById('batch-indice').checked : false;
@@ -2557,7 +2599,7 @@ function buildBatchHtmlContent() {
         const forceMappaBreak = document.getElementById('batch-mappe-break') ? document.getElementById('batch-mappe-break').checked : false;
         const unisciPagine = document.getElementById('batch-unisci') ? document.getElementById('batch-unisci').checked : false;
 
-        if(!wantMappe && !wantMatrici && !wantDispense && !wantConcept && !wantObiettivi && !wantFrontespizio && !wantRetro && !wantIndice && !wantChiusura) {
+        if(!wantMappe && !wantMatrici && !wantDispense && !wantConcept && !wantObiettivi && !wantCopertinaPayhip && !wantFrontespizio && !wantRetro && !wantIndice && !wantChiusura) {
             alert("Seleziona almeno un tipo di documento da esportare/stampare.");
             return null;
         }
@@ -2578,7 +2620,12 @@ function buildBatchHtmlContent() {
 
         const refAula = selectedDocObjects.length > 0 ? selectedDocObjects[0].aula : "CQC Persone: Specialistica Viaggiatori";
 
-        // PAGINA 1: FRONTESPIZIO
+        // COPERTINA DIGITALE PAYHIP (A4 VERTICALE DAVANTI AL FRONTESPIZIO)
+        if (wantCopertinaPayhip) {
+            combinedHtml += generatePayhipCoverSheetHtml(refAula);
+        }
+
+        // PAGINA 1 (O PAGINA 2 SE PRESENTE COPERTINA PAYHIP): FRONTESPIZIO
         if (wantFrontespizio) {
             combinedHtml += generateFrontespizioSheetHtml(refAula);
         }
@@ -2687,14 +2734,15 @@ function buildBatchHtmlContent() {
             }
         }
 
-        let baseName = "MANUALE_COMPLETO"; 
-        let selCount = [wantMappe, wantMatrici, wantDispense, wantConcept, wantObiettivi, wantFrontespizio, wantRetro, wantIndice, wantChiusura].filter(Boolean).length;
+        let baseName = wantCopertinaPayhip ? "MANUALE_PAYHIP" : "MANUALE_KDP"; 
+        let selCount = [wantMappe, wantMatrici, wantDispense, wantConcept, wantObiettivi, wantCopertinaPayhip, wantFrontespizio, wantRetro, wantIndice, wantChiusura].filter(Boolean).length;
         if (selCount === 1) {
             if(wantMappe) baseName = "MAPPA"; 
             if(wantMatrici) baseName = "MATRICE";
             if(wantDispense) baseName = "DISPENSA"; 
             if(wantConcept) baseName = "INFOGRAFICA";
             if(wantObiettivi) baseName = "OBIETTIVI";
+            if(wantCopertinaPayhip) baseName = "COPERTINA_PAYHIP";
             if(wantFrontespizio) baseName = "FRONTESPIZIO";
             if(wantRetro) baseName = "RETRO_METODO";
             if(wantIndice) baseName = "INDICE_GENERALE";
@@ -2836,9 +2884,24 @@ function mmToPx(mm) {
         });
     }
 
-function countRealPagesForBlock(block) {
-        if (!block) return 0;
-        if (block.style && block.style.height === '1px') return 1;
+function applyEditorialCoverPreset(mode) {
+    if (mode === 'merci') {
+        document.getElementById('ed-kdp-title1').value = 'CQC MERCI';
+        document.getElementById('ed-kdp-title2').value = 'SPECIALISTICA TRASPORTO COSE';
+        document.getElementById('ed-kdp-sub').value = 'Manuale Completo per Autocarri, Autoarticolati e Trasporti Eccezionali • Programma 2021';
+        document.getElementById('ed-kdp-eyebrow').value = 'COLLANA DALLA NORMA ALLA STRADA • OBIETTIVI 1.1 - 1.2 - 1.3 - 2.1 - 3.7';
+        document.getElementById('ed-kdp-spine-text').value = 'CQC MERCI: SPECIALISTICA TRASPORTO COSE — M. Fortunato';
+    } else {
+        document.getElementById('ed-kdp-title1').value = 'CQC PERSONE';
+        document.getElementById('ed-kdp-title2').value = 'SPECIALISTICA VIAGGIATORI';
+        document.getElementById('ed-kdp-sub').value = 'Manuale Completo per Autobus, Scuolabus e NCC • Programma 2021';
+        document.getElementById('ed-kdp-eyebrow').value = 'COLLANA DALLA NORMA ALLA STRADA • OBIETTIVI 1.5 - 1.6 - 2.3 - 3.8';
+        document.getElementById('ed-kdp-spine-text').value = 'CQC PERSONE: SPECIALISTICA VIAGGIATORI — M. Fortunato';
+    }
+    updateEditorialPreview();
+}
+
+function switchEditorialTemplate() {
         const contentEl = block.querySelector('table.print-table') || block.querySelector('.infografica-wrapper');
         if (!contentEl) return 1;
 
