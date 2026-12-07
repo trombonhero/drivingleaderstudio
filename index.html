@@ -2426,12 +2426,8 @@ function generateIndiceSheetHtml(selectedDocs, opts) {
             capCompetenze += compCount;
             capMinutes += mins;
 
-            // Pulisce eventuale prefisso lungo ripetuto nel titolo paragrafo
+            // Mantiene esattamente il titolo originale del paragrafo salvato in archivio
             let parTitle = (doc.argomento || "Modulo").trim();
-            parTitle = parTitle.replace(/^\d+\.\s*Obiettivo\s+[\d\.]+\s*Par\.\s*\d+\s*/i, '');
-            if (!/^\d+\.\d+/.test(parTitle)) {
-                parTitle = `${capIdx + 1}.${parIdx + 1} ${parTitle}`;
-            }
 
             parsList.push({
                 title: parTitle,
@@ -2443,18 +2439,13 @@ function generateIndiceSheetHtml(selectedDocs, opts) {
         grandTotalCompetenze += capCompetenze;
         grandTotalMinutes += capMinutes;
 
-        // Separa intestazione Capitolo/Obiettivo dal sottotitolo descrittivo
-        let capCode = `CAPITOLO ${capIdx + 1}`;
+        // Mantiene esattamente il titolo originale del capitolo/obiettivo selezionato
+        let capCode = "";
         let capDesc = capRaw.trim();
         const dashSplit = capRaw.match(/^(.+?)\s*[-–—]\s*(.+)$/);
         if (dashSplit) {
-            const leftClean = dashSplit[1].replace(/^\d+\.\s*/, '').trim().toUpperCase();
-            capCode = leftClean.startsWith('CAPITOLO') ? leftClean : `CAPITOLO ${capIdx + 1} — ${leftClean}`;
-            let rightClean = dashSplit[2].trim();
-            if (rightClean === rightClean.toUpperCase()) {
-                rightClean = rightClean.charAt(0).toUpperCase() + rightClean.slice(1).toLowerCase();
-            }
-            capDesc = rightClean;
+            capCode = dashSplit[1].trim().toUpperCase();
+            capDesc = dashSplit[2].trim();
         }
 
         chaptersData.push({
@@ -2497,7 +2488,7 @@ function generateIndiceSheetHtml(selectedDocs, opts) {
 
         chaptersHtml += `
             <div class="ind-cap-block">
-                <div class="ind-cap-code">${ch.capCode}</div>
+                ${ch.capCode ? `<div class="ind-cap-code">${ch.capCode}</div>` : ''}
                 <div class="ind-cap-row">
                     <a href="#idx-cap-${capIdx}" class="ind-link">
                         <span>${ch.capDesc} (${ch.competenze} Competenze &bull; ~${ch.mins.toLocaleString('it-IT')} min)</span>
