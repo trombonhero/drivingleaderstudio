@@ -2984,8 +2984,6 @@ function countRealPagesForBlock(block) {
     }
 
     function triggerLiveEditWindowPrint(pdfTitle) {
-        const paper = document.querySelector('#print-area.live-edit-mode .live-edit-paper');
-        if (paper) syncIndexPageNumbers(paper);
         const originalTitle = document.title;
         document.title = pdfTitle;
         window.print();
