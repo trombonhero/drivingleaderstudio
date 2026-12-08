@@ -3034,7 +3034,8 @@ function getA4SafeTableHeightPx() {
             payhipStyle.id = 'payhip-cover-batch-style';
             payhipStyle.textContent = `
                 @media print {
-                    @page :first { size: A4 portrait; margin: 0; }
+                    @page :first { size: A4 portrait; margin: 0 !important; }
+                    #print-area .print-footer { left: 0 !important; bottom: 10mm !important; width: 190mm !important; box-sizing: border-box !important; }
                 }
             `;
             document.head.appendChild(payhipStyle);
