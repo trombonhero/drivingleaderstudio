@@ -202,11 +202,12 @@
         }
         .kdp-spine-guide { border-left: 1px dashed rgba(245, 158, 11, 0.35); border-right: 1px dashed rgba(245, 158, 11, 0.35); }
         .kdp-barcode-guide { border: 1px dashed rgba(148, 163, 184, 0.45); color: #64748B; }
-        .payhip-cover-sheet { width: 100%; height: 273mm; background: #0F172A !important; color: #FFFFFF; font-family: 'Segoe UI', Arial, sans-serif; padding: 14mm 14mm 12mm 14mm; box-sizing: border-box; margin: 0; display: flex; flex-direction: column; justify-content: space-between; align-items: center; text-align: center; overflow: hidden; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        .payhip-cover-sheet { width: 210mm; height: 297mm; background: #0F172A !important; color: #FFFFFF; font-family: 'Segoe UI', Arial, sans-serif; padding: 17mm 17mm 15mm 17mm; box-sizing: border-box; margin: 0; display: flex; flex-direction: column; justify-content: space-between; align-items: center; text-align: center; overflow: hidden; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        #print-area.live-edit-mode .live-edit-paper > .a4-sheet.payhip-cover-wrapper { padding: 0 !important; background: #0F172A !important; overflow: hidden; }
         @media print {
             .kdp-spine-guide { border: none !important; }
             .kdp-barcode-guide { border: none !important; color: transparent !important; }
-            .payhip-cover-wrapper { width: 100% !important; height: 273mm !important; margin: 0 !important; padding: 0 !important; background: #0F172A !important; position: relative; z-index: 2000; overflow: hidden; }
+            .payhip-cover-wrapper { width: 210mm !important; height: 297mm !important; margin: 0 !important; padding: 0 !important; background: #0F172A !important; position: relative; z-index: 2000; overflow: hidden; }
         }
         ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.5); border-radius: 10px;}
@@ -2987,9 +2988,24 @@ function switchEditorialTemplate() {
 
         const footerHtml = (typeof getActiveFooterHtml === "function") ? getActiveFooterHtml() : printFooterHtmlBlock;
         const isLiveEdit = document.getElementById('batch-live-edit') && document.getElementById('batch-live-edit').checked;
+        const wantCopertinaPayhip = document.getElementById('batch-copertina-payhip') && document.getElementById('batch-copertina-payhip').checked;
         const printArea = document.getElementById('print-area');
         const originalTitle = document.title;
         const targetTitle = getAutomatedPrintName(built.baseName, built.meta);
+
+        let payhipStyle = document.getElementById('payhip-cover-batch-style');
+        if (payhipStyle) payhipStyle.remove();
+        if (wantCopertinaPayhip) {
+            payhipStyle = document.createElement('style');
+            payhipStyle.id = 'payhip-cover-batch-style';
+            payhipStyle.textContent = `
+                @media print {
+                    @page :first { size: A4 portrait; margin: 0 !important; }
+                    #print-area .print-footer { left: 0 !important; right: 25mm !important; bottom: 22mm !important; width: auto !important; }
+                }
+            `;
+            document.head.appendChild(payhipStyle);
+        }
 
         if (isLiveEdit) {
             printArea.classList.add('live-edit-mode');
@@ -3029,6 +3045,8 @@ function switchEditorialTemplate() {
             window.onafterprint = () => {
                 document.title = originalTitle;
                 printArea.innerHTML = '';
+                const st = document.getElementById('payhip-cover-batch-style');
+                if (st) st.remove();
                 window.onafterprint = null;
             };
             setTimeout(() => { window.print(); }, 400);
@@ -3046,6 +3064,8 @@ function switchEditorialTemplate() {
         const printArea = document.getElementById('print-area');
         printArea.classList.remove('live-edit-mode');
         printArea.innerHTML = '';
+        const st = document.getElementById('payhip-cover-batch-style');
+        if (st) st.remove();
     }
 
 function toggleManualBreakAtCursor() {
