@@ -202,9 +202,11 @@
         }
         .kdp-spine-guide { border-left: 1px dashed rgba(245, 158, 11, 0.35); border-right: 1px dashed rgba(245, 158, 11, 0.35); }
         .kdp-barcode-guide { border: 1px dashed rgba(148, 163, 184, 0.45); color: #64748B; }
+        .subpage-pag-num { position: absolute; z-index: 60; font-family: 'Segoe UI', Arial, sans-serif; font-size: 8.5pt; font-weight: 800; color: #1e3a8a; background: #eff6ff; border: 1px dashed #93c5fd; padding: 0 6px; border-radius: 4px; cursor: text; white-space: nowrap; }
         @media print {
             .kdp-spine-guide { border: none !important; }
             .kdp-barcode-guide { border: none !important; color: transparent !important; }
+            .subpage-pag-num { font-size: 9pt !important; font-weight: bold !important; color: #555555 !important; background: #ffffff !important; border: none !important; border-radius: 0 !important; padding: 0 0 0 3px !important; line-height: 1.2 !important; }
         }
         ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.5); border-radius: 10px;}
@@ -469,6 +471,9 @@
                     </label>
                     <label class="text-slate-300 hover:text-white cursor-pointer text-sm flex items-center gap-2 font-semibold border-l border-slate-600 pl-3" title="Stampa Foglio di Marcia con gli Obiettivi Didattici all'inizio di ogni capitolo">
                         <input type="checkbox" id="batch-obiettivi" class="w-4 h-4 accent-teal-400 rounded cursor-pointer"> <span class="hidden md:inline text-teal-400 font-bold">Obiettivi</span><span class="md:hidden text-teal-400 font-bold">Ob.</span>
+                    </label>
+                    <label class="text-slate-300 hover:text-white cursor-pointer text-sm flex items-center gap-2 font-semibold border-l border-slate-600 pl-3" title="Aggiunge la Copertina A4 a pagina piena davanti al Frontespizio">
+                        <input type="checkbox" id="batch-copertina-payhip" onchange="if(this.checked && document.getElementById('batch-chiusura-type')) document.getElementById('batch-chiusura-type').value='digitale';" class="w-4 h-4 accent-sky-400 rounded cursor-pointer"> <span class="hidden lg:inline text-sky-300 font-bold">Copertina (Payhip)</span><span class="lg:hidden text-sky-300 font-bold">Cop.</span>
                     </label>
                     <label class="text-slate-300 hover:text-white cursor-pointer text-sm flex items-center gap-2 font-semibold border-l border-slate-600 pl-3" title="Pag. 1: Frontespizio con Copyright e Nota Tecnica">
                         <input type="checkbox" id="batch-frontespizio" class="w-4 h-4 accent-amber-400 rounded cursor-pointer"> <span class="hidden lg:inline text-amber-300 font-bold">Frontespizio</span><span class="lg:hidden text-amber-300 font-bold">Front.</span>
@@ -2046,6 +2051,36 @@ function getEditorialSpecConfig(aulaStr) {
     };
 }
 
+function generatePayhipCoverSheetHtml(aulaStr) {
+    const isMerci = (aulaStr || "").toUpperCase().includes("MERCI");
+    const t1El = document.getElementById('ed-kdp-title1');
+    const t2El = document.getElementById('ed-kdp-title2');
+    const subEl = document.getElementById('ed-kdp-sub');
+    const eyeEl = document.getElementById('ed-kdp-eyebrow');
+
+    let t1 = isMerci ? 'CQC MERCI' : 'CQC PERSONE';
+    let t2 = isMerci ? 'SPECIALISTICA TRASPORTO COSE' : 'SPECIALISTICA VIAGGIATORI';
+    let subOp = isMerci
+        ? 'Manuale Completo per Autocarri, Autoarticolati e Trasporti Eccezionali • Programma 2021'
+        : 'Manuale Completo per Autobus, Scuolabus e NCC • Programma 2021';
+    let eyebrow = isMerci
+        ? 'COLLANA DALLA NORMA ALLA STRADA • OBIETTIVI 1.1 - 1.2 - 1.3 - 2.1 - 3.7'
+        : 'COLLANA DALLA NORMA ALLA STRADA • OBIETTIVI 1.5 - 1.6 - 2.3 - 3.8';
+
+    if (t1El && t1El.value.trim() && !(isMerci && t1El.value.trim() === 'CQC PERSONE')) t1 = t1El.value.trim();
+    if (t2El && t2El.value.trim() && !(isMerci && t2El.value.trim() === 'SPECIALISTICA VIAGGIATORI')) t2 = t2El.value.trim();
+    if (subEl && subEl.value.trim() && !(isMerci && subEl.value.trim().includes('Autobus'))) subOp = subEl.value.trim();
+    if (eyeEl && eyeEl.value.trim() && !(isMerci && eyeEl.value.trim().includes('1.5 - 1.6'))) eyebrow = eyeEl.value.trim();
+
+    return `
+        <div class="batch-page payhip-cover-page" data-no-footer-preview="true" data-no-page-count="true">
+            <div style="width:210mm; height:297mm; background:#0F172A !important; color:#FFFFFF; font-family:'Segoe UI',Arial,sans-serif; padding:17mm 17mm 15mm 17mm; box-sizing:border-box; margin:0; display:flex; flex-direction:column; justify-content:space-between; align-items:center; text-align:center; overflow:hidden; -webkit-print-color-adjust:exact; print-color-adjust:exact;">
+                ${buildFrontCoverInnerHtml(t1, t2, subOp, eyebrow)}
+            </div>
+        </div>
+    `;
+}
+
 function generateFrontespizioSheetHtml(aulaStr) {
     const cfg = getEditorialSpecConfig(aulaStr);
     const year = new Date().getFullYear();
@@ -2550,6 +2585,7 @@ function buildBatchHtmlContent() {
         const wantDispense = document.getElementById('batch-dispense') ? document.getElementById('batch-dispense').checked : false;
         const wantConcept = document.getElementById('batch-concept') ? document.getElementById('batch-concept').checked : false;
         const wantObiettivi = document.getElementById('batch-obiettivi') ? document.getElementById('batch-obiettivi').checked : false;
+        const wantCopertinaPayhip = document.getElementById('batch-copertina-payhip') ? document.getElementById('batch-copertina-payhip').checked : false;
         const wantFrontespizio = document.getElementById('batch-frontespizio') ? document.getElementById('batch-frontespizio').checked : false;
         const wantRetro = document.getElementById('batch-retro') ? document.getElementById('batch-retro').checked : false;
         const wantIndice = document.getElementById('batch-indice') ? document.getElementById('batch-indice').checked : false;
@@ -2557,7 +2593,7 @@ function buildBatchHtmlContent() {
         const forceMappaBreak = document.getElementById('batch-mappe-break') ? document.getElementById('batch-mappe-break').checked : false;
         const unisciPagine = document.getElementById('batch-unisci') ? document.getElementById('batch-unisci').checked : false;
 
-        if(!wantMappe && !wantMatrici && !wantDispense && !wantConcept && !wantObiettivi && !wantFrontespizio && !wantRetro && !wantIndice && !wantChiusura) {
+        if(!wantMappe && !wantMatrici && !wantDispense && !wantConcept && !wantObiettivi && !wantCopertinaPayhip && !wantFrontespizio && !wantRetro && !wantIndice && !wantChiusura) {
             alert("Seleziona almeno un tipo di documento da esportare/stampare.");
             return null;
         }
@@ -2577,6 +2613,11 @@ function buildBatchHtmlContent() {
         });
 
         const refAula = selectedDocObjects.length > 0 ? selectedDocObjects[0].aula : "CQC Persone: Specialistica Viaggiatori";
+
+        // COPERTINA AGGIUNTIVA PAYHIP (DAVANTI AL FRONTESPIZIO, NON CONTEGGIATA NELLE PAGINE)
+        if (wantCopertinaPayhip) {
+            combinedHtml += generatePayhipCoverSheetHtml(refAula);
+        }
 
         // PAGINA 1: FRONTESPIZIO
         if (wantFrontespizio) {
@@ -2880,6 +2921,7 @@ function countRealPagesForBlock(block) {
         let endPage = null;
 
         blocks.forEach(blk => {
+            if (blk.hasAttribute('data-no-page-count')) return;
             if (blk.hasAttribute('data-idx-retro')) retroPage = pageCursor;
             if (blk.hasAttribute('data-idx-cap')) {
                 const cId = blk.getAttribute('data-idx-cap');
@@ -2891,6 +2933,10 @@ function countRealPagesForBlock(block) {
             }
             if (blk.hasAttribute('data-idx-end')) endPage = pageCursor;
 
+            const blockPages = countRealPagesForBlock(blk);
+            const firstPagEl = blk.querySelector('.header-pag-num');
+            const hasTempo = firstPagEl && firstPagEl.getAttribute('data-has-tempo') === '1';
+
             blk.querySelectorAll('.header-pag-num').forEach(el => {
                 if (el.getAttribute('data-has-tempo') === '1') {
                     el.innerHTML = ` &bull; Pag. ${pageCursor}`;
@@ -2899,7 +2945,29 @@ function countRealPagesForBlock(block) {
                 }
             });
 
-            pageCursor += countRealPagesForBlock(blk);
+            blk.querySelectorAll('.subpage-pag-num').forEach(el => el.remove());
+            if (firstPagEl && blockPages > 1) {
+                blk.style.position = 'relative';
+                const markers = Array.from(blk.querySelectorAll('.a4-break-marker'));
+                for (let p = 1; p < blockPages; p++) {
+                    const subBadge = document.createElement('span');
+                    subBadge.className = 'subpage-pag-num';
+                    subBadge.setAttribute('contenteditable', 'true');
+                    subBadge.setAttribute('data-subpage', String(p));
+                    subBadge.setAttribute('title', 'Modifica o cancella numero pagina');
+                    subBadge.innerHTML = hasTempo ? ` &bull; Pag. ${pageCursor + p}` : `Pag. ${pageCursor + p}`;
+                    if (isAlreadyVisible && markers[p - 1]) {
+                        subBadge.style.top = (markers[p - 1].offsetTop + 3) + 'px';
+                        subBadge.style.right = '12.5mm';
+                    } else {
+                        subBadge.style.top = `calc(${p} * var(--page-pitch, 275mm) + var(--header-top-offset, 0mm))`;
+                        subBadge.style.right = `var(--header-right-offset, 0mm)`;
+                    }
+                    blk.appendChild(subBadge);
+                }
+            }
+
+            pageCursor += blockPages;
         });
 
         if (indiceSheet) {
@@ -2929,15 +2997,45 @@ function countRealPagesForBlock(block) {
         }
     }
 
-    function printBatch() {
+function printBatch() {
         const built = buildBatchHtmlContent();
         if(!built) return;
 
         const footerHtml = (typeof getActiveFooterHtml === "function") ? getActiveFooterHtml() : printFooterHtmlBlock;
         const isLiveEdit = document.getElementById('batch-live-edit') && document.getElementById('batch-live-edit').checked;
+        const wantCopertinaPayhip = document.getElementById('batch-copertina-payhip') && document.getElementById('batch-copertina-payhip').checked;
         const printArea = document.getElementById('print-area');
         const originalTitle = document.title;
         const targetTitle = getAutomatedPrintName(built.baseName, built.meta);
+
+        let payhipPrintStyle = document.getElementById('payhip-cover-print-style');
+        if (payhipPrintStyle) payhipPrintStyle.remove();
+        if (wantCopertinaPayhip) {
+            printArea.style.setProperty('--page-pitch', '297mm');
+            printArea.style.setProperty('--header-top-offset', '11mm');
+            printArea.style.setProperty('--header-right-offset', '12.5mm');
+            payhipPrintStyle = document.createElement('style');
+            payhipPrintStyle.id = 'payhip-cover-print-style';
+            payhipPrintStyle.textContent = `
+                #print-area.live-edit-mode .live-edit-paper > .a4-sheet.payhip-cover-page { padding: 0 !important; background: #0F172A !important; overflow: hidden; }
+                @media print {
+                    @page { size: A4 portrait; margin: 0 !important; }
+                    #print-area.live-edit-mode .live-edit-paper > .a4-sheet.payhip-cover-page,
+                    .payhip-cover-page { width: 210mm !important; height: 297mm !important; min-height: 297mm !important; max-height: 297mm !important; padding: 0 !important; margin: 0 !important; background: #0F172A !important; position: relative !important; z-index: 2000 !important; overflow: hidden !important; }
+                    .batch-page:not(.payhip-cover-page):not(:has(table.print-table)),
+                    .batch-page-fluid:not(:has(table.print-table)) { padding: 11mm 12.5mm !important; box-sizing: border-box !important; }
+                    table.print-table > thead.print-thead > tr > td { padding: 11mm 12.5mm 0 12.5mm !important; }
+                    table.print-table > tbody > tr > td { padding: 0 12.5mm !important; }
+                    table.print-table > tfoot.print-tfoot > tr > td { height: 33mm !important; }
+                    #print-area .print-footer { left: 12.5mm !important; right: 12.5mm !important; bottom: 11mm !important; width: auto !important; }
+                }
+            `;
+            document.head.appendChild(payhipPrintStyle);
+        } else {
+            printArea.style.setProperty('--page-pitch', '275mm');
+            printArea.style.setProperty('--header-top-offset', '0mm');
+            printArea.style.setProperty('--header-right-offset', '0mm');
+        }
 
         if (isLiveEdit) {
             printArea.classList.add('live-edit-mode');
@@ -2977,6 +3075,8 @@ function countRealPagesForBlock(block) {
             window.onafterprint = () => {
                 document.title = originalTitle;
                 printArea.innerHTML = '';
+                const st = document.getElementById('payhip-cover-print-style');
+                if (st) st.remove();
                 window.onafterprint = null;
             };
             setTimeout(() => { window.print(); }, 400);
@@ -2984,16 +3084,36 @@ function countRealPagesForBlock(block) {
     }
 
     function triggerLiveEditWindowPrint(pdfTitle) {
+        const savedScreenPos = [];
+        document.querySelectorAll('#print-area.live-edit-mode .subpage-pag-num').forEach(el => {
+            savedScreenPos.push({ el, top: el.style.top, right: el.style.right, display: el.style.display });
+            const p = parseInt(el.getAttribute('data-subpage') || '1', 10);
+            if (!el.innerText.trim()) {
+                el.style.display = 'none';
+            } else {
+                el.style.top = `calc(${p} * var(--page-pitch, 275mm) + var(--header-top-offset, 0mm))`;
+                el.style.right = `var(--header-right-offset, 0mm)`;
+            }
+        });
         const originalTitle = document.title;
         document.title = pdfTitle;
         window.print();
-        setTimeout(() => { document.title = originalTitle; }, 1000);
+        setTimeout(() => {
+            document.title = originalTitle;
+            savedScreenPos.forEach(item => {
+                item.el.style.top = item.top;
+                item.el.style.right = item.right;
+                item.el.style.display = item.display;
+            });
+        }, 1000);
     }
 
     function closeLiveEditPrint() {
         const printArea = document.getElementById('print-area');
         printArea.classList.remove('live-edit-mode');
         printArea.innerHTML = '';
+        const st = document.getElementById('payhip-cover-print-style');
+        if (st) st.remove();
     }
 
 function toggleManualBreakAtCursor() {
