@@ -202,9 +202,9 @@
             #print-area.live-edit-mode .live-edit-paper > .a4-sheet { width: auto !important; min-height: 0 !important; padding: 0 !important; margin: 0 !important; box-shadow: none !important; border-radius: 0 !important; }
             #print-area.live-edit-mode .live-edit-paper > .a4-blank-notice { width: auto !important; border: none !important; background: transparent !important; color: transparent !important; padding: 0 !important; margin: 0 !important; height: 1px !important; overflow: hidden !important; }
             #print-area.live-edit-mode .print-footer { display: flex !important; }
-            .a4-footer-zone { border: none !important; background: transparent !important; bottom: auto !important; top: 265mm !important; left: 0 !important; right: 0 !important; height: auto !important; padding: 0 !important; justify-content: center !important; z-index: 1500 !important; }
+            .a4-footer-zone { border: none !important; background: transparent !important; bottom: auto !important; top: 270mm !important; left: 0 !important; right: 0 !important; height: auto !important; padding: 0 !important; justify-content: center !important; z-index: 1500 !important; }
             .a4-break-marker { border: none !important; background: transparent !important; left: 0 !important; right: 0 !important; justify-content: center !important; z-index: 1500 !important; }
-            .live-page-num { background: transparent !important; border: none !important; color: #334155 !important; font-size: 8pt !important; font-weight: 800 !important; padding: 0 !important; margin: 0 !important; }
+            .live-page-num { background: #ffffff !important; border: none !important; color: #334155 !important; font-size: 8pt !important; font-weight: 800 !important; padding: 0 5px !important; margin: 0 !important; line-height: 1.2 !important; }
             .live-page-num:empty { display: none !important; }
         }
         .kdp-spine-guide { border-left: 1px dashed rgba(245, 158, 11, 0.35); border-right: 1px dashed rgba(245, 158, 11, 0.35); }
@@ -1791,9 +1791,9 @@ function getActiveFooterHtml() {
         return `
             <div class="print-footer">
                 <div style="display: flex; align-items: center;">
-                    <span class="print-footer-text" style="font-size: 8pt; color: #1e3a8a;">DALLA NORMA ALLA STRADA &bull; COLLANA FORMAZIONE PROFESSIONALE</span>
+                    <span class="print-footer-text" style="font-size: 7.5pt; color: #1e3a8a;">DALLA NORMA ALLA STRADA &bull; COLLANA FORMAZIONE PROFESSIONALE</span>
                 </div>
-                <div style="font-style: italic; font-size: 7.5pt; text-align: right; line-height: 1.2; white-space: nowrap;">
+                <div style="font-style: italic; font-size: 7.2pt; text-align: right; line-height: 1.2; white-space: nowrap;">
                     A cura di Michele Fortunato<br>
                     Tutti i diritti riservati &copy; ${new Date().getFullYear()}
                 </div>
@@ -2964,7 +2964,7 @@ function getA4SafeTableHeightPx() {
                     blk.querySelectorAll('.a4-break-marker').forEach(mk => {
                         const subIdx = parseInt(mk.getAttribute('data-subpage') || '1', 10);
                         const pageNumVal = pageCursor + subIdx;
-                        mk.style.setProperty('--print-top', `calc(${subIdx} * 277mm + 265mm)`);
+                        mk.style.setProperty('--print-top', `calc(${subIdx} * 277mm + 270mm)`);
                         const numEl = document.createElement('span');
                         numEl.className = 'live-page-num';
                         numEl.setAttribute('contenteditable', 'true');
@@ -2977,7 +2977,7 @@ function getA4SafeTableHeightPx() {
                     for (let p = 0; p < blockPages; p++) {
                         const numEl = document.createElement('span');
                         numEl.className = 'live-page-num';
-                        numEl.style.cssText = `position:absolute; left:50%; transform:translateX(-50%); top:calc(${p} * 277mm + 265mm); z-index:1500;`;
+                        numEl.style.cssText = `position:absolute; left:50%; transform:translateX(-50%); top:calc(${p} * 277mm + 270mm); z-index:1500;`;
                         numEl.innerText = String(pageCursor + p);
                         blk.appendChild(numEl);
                     }
@@ -3034,8 +3034,8 @@ function getA4SafeTableHeightPx() {
             payhipStyle.id = 'payhip-cover-batch-style';
             payhipStyle.textContent = `
                 @media print {
-                    @page :first { size: A4 portrait; margin: 0 !important; }
-                    #print-area .print-footer { left: 0 !important; bottom: 10mm !important; width: 190mm !important; box-sizing: border-box !important; }
+                    @page :first { size: A4 portrait; margin: 0; }
+                    #print-area .print-footer { left: 10mm !important; width: 190mm !important; bottom: 10mm !important; height: 14mm !important; box-sizing: border-box !important; }
                 }
             `;
             document.head.appendChild(payhipStyle);
@@ -3091,7 +3091,7 @@ function getA4SafeTableHeightPx() {
         // Posiziona i numeri delle sotto-pagine alla coordinata di stampa esatta senza toccare i valori modificati a mano
         document.querySelectorAll('#print-area.live-edit-mode .a4-break-marker').forEach(mk => {
             const subIdx = parseInt(mk.getAttribute('data-subpage') || '1', 10);
-            mk.style.top = `calc(${subIdx} * 277mm + 265mm)`;
+            mk.style.top = `calc(${subIdx} * 277mm + 270mm)`;
         });
         const originalTitle = document.title;
         document.title = pdfTitle;
