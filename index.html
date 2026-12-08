@@ -202,19 +202,9 @@
         }
         .kdp-spine-guide { border-left: 1px dashed rgba(245, 158, 11, 0.35); border-right: 1px dashed rgba(245, 158, 11, 0.35); }
         .kdp-barcode-guide { border: 1px dashed rgba(148, 163, 184, 0.45); color: #64748B; }
-        .payhip-cover-sheet { width: 210mm; height: 297mm; background: #0F172A !important; color: #FFFFFF; font-family: 'Segoe UI', Arial, sans-serif; padding: 17mm 17mm 15mm 17mm; box-sizing: border-box; margin: 0; display: flex; flex-direction: column; justify-content: space-between; align-items: center; text-align: center; overflow: hidden; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-        #print-area.live-edit-mode .live-edit-paper > .a4-sheet.payhip-cover-wrapper { padding: 0 !important; background: #0F172A !important; overflow: hidden; }
-        .header-page-badge { font-family: monospace; font-size: 8.5pt; font-weight: 800; color: #1e3a8a; background: #eff6ff; border: 1px dashed #93c5fd; padding: 0 6px; border-radius: 4px; cursor: text; white-space: nowrap; min-width: 18px; display: inline-block; }
-        .header-page-badge:empty { background: #f8fafc; border-color: #cbd5e1; }
         @media print {
             .kdp-spine-guide { border: none !important; }
             .kdp-barcode-guide { border: none !important; color: transparent !important; }
-            #print-area.live-edit-mode .live-edit-paper > .a4-sheet.payhip-cover-wrapper,
-            .payhip-cover-wrapper { width: 185mm !important; height: 274.5mm !important; min-height: 274.5mm !important; max-height: 274.5mm !important; margin: 0 !important; padding: 0 !important; background: #0F172A !important; position: relative !important; z-index: 2000 !important; overflow: visible !important; box-sizing: border-box !important; }
-            .payhip-cover-sheet { position: absolute !important; left: -12.5mm !important; top: -11mm !important; width: 210mm !important; height: 297mm !important; z-index: 2000 !important; }
-            .header-page-badge { background: transparent !important; border: none !important; border-left: 1.5px solid #cbd5e1 !important; border-radius: 0 !important; padding: 0 0 0 8px !important; color: #1e3a8a !important; font-size: 8.5pt !important; font-weight: 800 !important; }
-            .header-page-badge:only-child { border-left: none !important; padding-left: 0 !important; }
-            .header-page-badge:empty { display: none !important; }
         }
         ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.5); border-radius: 10px;}
@@ -479,9 +469,6 @@
                     </label>
                     <label class="text-slate-300 hover:text-white cursor-pointer text-sm flex items-center gap-2 font-semibold border-l border-slate-600 pl-3" title="Stampa Foglio di Marcia con gli Obiettivi Didattici all'inizio di ogni capitolo">
                         <input type="checkbox" id="batch-obiettivi" class="w-4 h-4 accent-teal-400 rounded cursor-pointer"> <span class="hidden md:inline text-teal-400 font-bold">Obiettivi</span><span class="md:hidden text-teal-400 font-bold">Ob.</span>
-                    </label>
-                    <label class="text-slate-300 hover:text-white cursor-pointer text-sm flex items-center gap-2 font-semibold border-l border-slate-600 pl-3" title="Solo Edizione Digitale Payhip: inserisce la Copertina A4 verticale davanti al Frontespizio">
-                        <input type="checkbox" id="batch-copertina-payhip" onchange="if(this.checked && document.getElementById('batch-chiusura-type')) document.getElementById('batch-chiusura-type').value='digitale';" class="w-4 h-4 accent-sky-400 rounded cursor-pointer"> <span class="hidden lg:inline text-sky-300 font-bold">Copertina (Payhip)</span><span class="lg:hidden text-sky-300 font-bold">Cop.</span>
                     </label>
                     <label class="text-slate-300 hover:text-white cursor-pointer text-sm flex items-center gap-2 font-semibold border-l border-slate-600 pl-3" title="Pag. 1: Frontespizio con Copyright e Nota Tecnica">
                         <input type="checkbox" id="batch-frontespizio" class="w-4 h-4 accent-amber-400 rounded cursor-pointer"> <span class="hidden lg:inline text-amber-300 font-bold">Frontespizio</span><span class="lg:hidden text-amber-300 font-bold">Front.</span>
@@ -1803,12 +1790,9 @@ function createPrintHeader(meta, docTitle) {
         const brandLabel = isPersonalBrand ? 'DALLA NORMA ALLA STRADA' : 'CONTI AUTOSCUOLE';
         return `
             <div class="print-header-container">
-                <div style="display:flex; justify-content: space-between; align-items: baseline; gap: 8px;">
+                <div style="display:flex; justify-content: space-between; align-items: baseline;">
                     <p class="print-header-aula">${brandLabel} <span style="color:#555;">| <span class="live-aula-target">${meta.aula || docTitle}</span></span></p>
-                    <div style="display:flex; align-items: baseline; gap: 8px; white-space: nowrap; flex-shrink: 0;">
-                        ${meta.tempo ? `<span style="font-size: 9pt; font-weight: bold; color: #555;"><i class="fa-regular fa-clock"></i> ${meta.tempo}</span>` : ''}
-                        <span class="header-page-badge" contenteditable="true" title="Numero pagina (modificabile o cancellabile)"></span>
-                    </div>
+                    ${meta.tempo ? `<span style="font-size: 9pt; font-weight: bold; color: #555;"><i class="fa-regular fa-clock"></i> ${meta.tempo}</span>` : ''}
                 </div>
                 <h1 class="print-header-ob">${meta.argomento || 'Documento senza titolo'}</h1>
                 <h2 class="print-header-arg">${meta.obiettivo || ''}</h2>
@@ -1990,16 +1974,13 @@ function createPrintHeader(meta, docTitle) {
 
         let headerHtml = `
             <div style="border-bottom: 2.5px solid #000; padding-bottom: 10px; margin-bottom: 16px;">
-                <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px;">
+                <div style="display: flex; justify-content: space-between; align-items: baseline;">
                     <p style="font-size: 8.5pt; color: #000; margin: 0; text-transform: uppercase; font-weight: 900; letter-spacing: 1px;">
                         ${(document.getElementById('batch-brand-personale') && document.getElementById('batch-brand-personale').checked) ? 'DALLA NORMA ALLA STRADA' : 'CONTI AUTOSCUOLE'} <span style="font-weight: normal; color: #444;">| ROADMAP COMPETENZE</span>
                     </p>
-                    <div style="display:flex; align-items: baseline; gap: 8px; white-space: nowrap; flex-shrink: 0;">
-                        <span style="font-size: 9pt; font-weight: 800; color: #000; font-family: monospace;">
-                            ${totalObiettiviCount} Competenze ${timeStr ? `• Totale: ~${timeStr}` : ''}
-                        </span>
-                        <span class="header-page-badge" contenteditable="true" title="Numero pagina (modificabile o cancellabile)"></span>
-                    </div>
+                    <span style="font-size: 9pt; font-weight: 800; color: #000; font-family: monospace;">
+                        ${totalObiettiviCount} Competenze ${timeStr ? `• Totale: ~${timeStr}` : ''}
+                    </span>
                 </div>
                 <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-top: 6px;">
                     <div>
@@ -2065,42 +2046,12 @@ function getEditorialSpecConfig(aulaStr) {
     };
 }
 
-function generatePayhipCoverSheetHtml(aulaStr) {
-    const isMerci = (aulaStr || "").toUpperCase().includes("MERCI");
-    const t1El = document.getElementById('ed-kdp-title1');
-    const t2El = document.getElementById('ed-kdp-title2');
-    const subEl = document.getElementById('ed-kdp-sub');
-    const eyeEl = document.getElementById('ed-kdp-eyebrow');
-
-    let t1 = isMerci ? 'CQC MERCI' : 'CQC PERSONE';
-    let t2 = isMerci ? 'SPECIALISTICA TRASPORTO COSE' : 'SPECIALISTICA VIAGGIATORI';
-    let subOp = isMerci
-        ? 'Manuale Completo per Autocarri, Autoarticolati e Trasporti Eccezionali • Programma 2021'
-        : 'Manuale Completo per Autobus, Scuolabus e NCC • Programma 2021';
-    let eyebrow = isMerci
-        ? 'COLLANA DALLA NORMA ALLA STRADA • OBIETTIVI 1.1 - 1.2 - 1.3 - 2.1 - 3.7'
-        : 'COLLANA DALLA NORMA ALLA STRADA • OBIETTIVI 1.5 - 1.6 - 2.3 - 3.8';
-
-    if (t1El && t1El.value.trim() && !(isMerci && t1El.value.trim() === 'CQC PERSONE')) t1 = t1El.value.trim();
-    if (t2El && t2El.value.trim() && !(isMerci && t2El.value.trim() === 'SPECIALISTICA VIAGGIATORI')) t2 = t2El.value.trim();
-    if (subEl && subEl.value.trim() && !(isMerci && subEl.value.trim().includes('Autobus'))) subOp = subEl.value.trim();
-    if (eyeEl && eyeEl.value.trim() && !(isMerci && eyeEl.value.trim().includes('1.5 - 1.6'))) eyebrow = eyeEl.value.trim();
-
-    return `
-        <div class="batch-page payhip-cover-wrapper" data-no-footer-preview="true" data-single-page="true" data-no-page-count="true" data-no-page-number="true">
-            <div class="payhip-cover-sheet">
-                ${buildFrontCoverInnerHtml(t1, t2, subOp, eyebrow)}
-            </div>
-        </div>
-    `;
-}
-
 function generateFrontespizioSheetHtml(aulaStr) {
     const cfg = getEditorialSpecConfig(aulaStr);
     const year = new Date().getFullYear();
 
     return `
-        <div class="batch-page" data-no-footer-preview="true" data-no-page-number="true">
+        <div class="batch-page" data-no-footer-preview="true">
             <div style="font-family: 'Segoe UI', Arial, sans-serif; color: #000000; display: flex; flex-direction: column; justify-content: space-between; min-height: 256mm; max-height: 264mm; padding: 2mm 4mm; box-sizing: border-box;">
                 
                 <!-- INTESTAZIONE COLLANA -->
@@ -2227,7 +2178,7 @@ function generateRetroMetodoSheetHtml(aulaStr) {
     `;
 
     return `
-        <div class="batch-page" data-idx-retro="true" data-no-page-number="true">
+        <div class="batch-page" data-idx-retro="true">
             <table class="print-table">
                 <thead class="print-thead"><tr><td>${headerHtml}</td></tr></thead>
                 <tfoot class="print-tfoot"><tr><td style="height: 22mm; border: none; padding: 0;"></td></tr></tfoot>
@@ -2257,10 +2208,7 @@ function generateChiusuraResourcesSheetHtml(aulaStr) {
 
     const headerHtml = `
         <div style="border-bottom: 2.5px solid #000000; padding-bottom: 8px; margin-bottom: 14px;">
-            <div style="display:flex; justify-content:space-between; align-items:baseline; gap:8px;">
-                <div style="font-size: 8.5pt; font-weight: 800; color: #d97706; text-transform: uppercase; letter-spacing: 1px;">DALLA NORMA ALLA STRADA &bull; RISORSE EXTRA</div>
-                <span class="header-page-badge" contenteditable="true" title="Numero pagina (modificabile o cancellabile)"></span>
-            </div>
+            <div style="font-size: 8.5pt; font-weight: 800; color: #d97706; text-transform: uppercase; letter-spacing: 1px;">DALLA NORMA ALLA STRADA &bull; RISORSE EXTRA</div>
             <h1 style="font-size: 15.5pt; font-weight: 900; color: #000000; margin: 4px 0 0 0; text-transform: uppercase;">Risorse Extra Gratuite per i Lettori del Manuale</h1>
         </div>
     `;
@@ -2333,11 +2281,8 @@ function generateChiusuraDigitalSheetHtml(aulaStr) {
 
     const headerHtml = `
         <div style="border-bottom: 2.5px solid #000000; padding-bottom: 8px; margin-bottom: 12px;">
-            <div style="display:flex; justify-content:space-between; align-items:baseline; gap:8px;">
-                <div style="font-size: 8.5pt; font-weight: 800; color: #d97706; text-transform: uppercase; letter-spacing: 0.8px;">
-                    DALLA NORMA ALLA STRADA <span style="color: #475569; font-weight: 700;">| ${bookTitle.toUpperCase()}</span>
-                </div>
-                <span class="header-page-badge" contenteditable="true" title="Numero pagina (modificabile o cancellabile)"></span>
+            <div style="font-size: 8.5pt; font-weight: 800; color: #d97706; text-transform: uppercase; letter-spacing: 0.8px;">
+                DALLA NORMA ALLA STRADA <span style="color: #475569; font-weight: 700;">| ${bookTitle.toUpperCase()}</span>
             </div>
             <h1 style="font-size: 13.5pt; font-weight: 900; color: #000000; margin: 4px 0 0 0; text-transform: uppercase; line-height: 1.15;">
                 HAI COMPLETATO IL PERCORSO? CONTINUA CON IL METODO &ldquo;DALLA NORMA ALLA STRADA&rdquo;
@@ -2481,8 +2426,12 @@ function generateIndiceSheetHtml(selectedDocs, opts) {
             capCompetenze += compCount;
             capMinutes += mins;
 
-            // Mantiene esattamente il titolo originale del paragrafo salvato in archivio
+            // Pulisce eventuale prefisso lungo ripetuto nel titolo paragrafo
             let parTitle = (doc.argomento || "Modulo").trim();
+            parTitle = parTitle.replace(/^\d+\.\s*Obiettivo\s+[\d\.]+\s*Par\.\s*\d+\s*/i, '');
+            if (!/^\d+\.\d+/.test(parTitle)) {
+                parTitle = `${capIdx + 1}.${parIdx + 1} ${parTitle}`;
+            }
 
             parsList.push({
                 title: parTitle,
@@ -2494,13 +2443,18 @@ function generateIndiceSheetHtml(selectedDocs, opts) {
         grandTotalCompetenze += capCompetenze;
         grandTotalMinutes += capMinutes;
 
-        // Mantiene esattamente il titolo originale del capitolo/obiettivo selezionato
-        let capCode = "";
+        // Separa intestazione Capitolo/Obiettivo dal sottotitolo descrittivo
+        let capCode = `CAPITOLO ${capIdx + 1}`;
         let capDesc = capRaw.trim();
         const dashSplit = capRaw.match(/^(.+?)\s*[-–—]\s*(.+)$/);
         if (dashSplit) {
-            capCode = dashSplit[1].trim().toUpperCase();
-            capDesc = dashSplit[2].trim();
+            const leftClean = dashSplit[1].replace(/^\d+\.\s*/, '').trim().toUpperCase();
+            capCode = leftClean.startsWith('CAPITOLO') ? leftClean : `CAPITOLO ${capIdx + 1} — ${leftClean}`;
+            let rightClean = dashSplit[2].trim();
+            if (rightClean === rightClean.toUpperCase()) {
+                rightClean = rightClean.charAt(0).toUpperCase() + rightClean.slice(1).toLowerCase();
+            }
+            capDesc = rightClean;
         }
 
         chaptersData.push({
@@ -2543,7 +2497,7 @@ function generateIndiceSheetHtml(selectedDocs, opts) {
 
         chaptersHtml += `
             <div class="ind-cap-block">
-                ${ch.capCode ? `<div class="ind-cap-code">${ch.capCode}</div>` : ''}
+                <div class="ind-cap-code">${ch.capCode}</div>
                 <div class="ind-cap-row">
                     <a href="#idx-cap-${capIdx}" class="ind-link">
                         <span>${ch.capDesc} (${ch.competenze} Competenze &bull; ~${ch.mins.toLocaleString('it-IT')} min)</span>
@@ -2588,7 +2542,7 @@ function generateIndiceSheetHtml(selectedDocs, opts) {
     `;
 
     return `
-        <div class="batch-page" data-no-page-number="true">
+        <div class="batch-page">
             <table class="print-table">
                 <thead class="print-thead"><tr><td>${headerHtml}</td></tr></thead>
                 <tfoot class="print-tfoot"><tr><td style="height: 22mm; border: none; padding: 0;"></td></tr></tfoot>
@@ -2605,7 +2559,6 @@ function buildBatchHtmlContent() {
         const wantDispense = document.getElementById('batch-dispense') ? document.getElementById('batch-dispense').checked : false;
         const wantConcept = document.getElementById('batch-concept') ? document.getElementById('batch-concept').checked : false;
         const wantObiettivi = document.getElementById('batch-obiettivi') ? document.getElementById('batch-obiettivi').checked : false;
-        const wantCopertinaPayhip = document.getElementById('batch-copertina-payhip') ? document.getElementById('batch-copertina-payhip').checked : false;
         const wantFrontespizio = document.getElementById('batch-frontespizio') ? document.getElementById('batch-frontespizio').checked : false;
         const wantRetro = document.getElementById('batch-retro') ? document.getElementById('batch-retro').checked : false;
         const wantIndice = document.getElementById('batch-indice') ? document.getElementById('batch-indice').checked : false;
@@ -2613,7 +2566,7 @@ function buildBatchHtmlContent() {
         const forceMappaBreak = document.getElementById('batch-mappe-break') ? document.getElementById('batch-mappe-break').checked : false;
         const unisciPagine = document.getElementById('batch-unisci') ? document.getElementById('batch-unisci').checked : false;
 
-        if(!wantMappe && !wantMatrici && !wantDispense && !wantConcept && !wantObiettivi && !wantCopertinaPayhip && !wantFrontespizio && !wantRetro && !wantIndice && !wantChiusura) {
+        if(!wantMappe && !wantMatrici && !wantDispense && !wantConcept && !wantObiettivi && !wantFrontespizio && !wantRetro && !wantIndice && !wantChiusura) {
             alert("Seleziona almeno un tipo di documento da esportare/stampare.");
             return null;
         }
@@ -2634,12 +2587,7 @@ function buildBatchHtmlContent() {
 
         const refAula = selectedDocObjects.length > 0 ? selectedDocObjects[0].aula : "CQC Persone: Specialistica Viaggiatori";
 
-        // COPERTINA DIGITALE PAYHIP (A4 VERTICALE DAVANTI AL FRONTESPIZIO)
-        if (wantCopertinaPayhip) {
-            combinedHtml += generatePayhipCoverSheetHtml(refAula);
-        }
-
-        // PAGINA 1 (O PAGINA 2 SE PRESENTE COPERTINA PAYHIP): FRONTESPIZIO
+        // PAGINA 1: FRONTESPIZIO
         if (wantFrontespizio) {
             combinedHtml += generateFrontespizioSheetHtml(refAula);
         }
@@ -2899,7 +2847,6 @@ function mmToPx(mm) {
 
 function countRealPagesForBlock(block) {
         if (!block) return 0;
-        if (block.hasAttribute('data-single-page')) return 1;
         if (block.style && block.style.height === '1px') return 1;
         const contentEl = block.querySelector('table.print-table') || block.querySelector('.infografica-wrapper');
         if (!contentEl) return 1;
@@ -2921,6 +2868,8 @@ function countRealPagesForBlock(block) {
 
     function syncIndexPageNumbers(container) {
         const indiceSheet = container.querySelector('.indice-sheet');
+        if (!indiceSheet) return;
+
         const isAlreadyVisible = container.classList.contains('live-edit-paper');
         const prevStyle = container.getAttribute('style') || '';
         if (!isAlreadyVisible) {
@@ -2934,15 +2883,13 @@ function countRealPagesForBlock(block) {
             el.hasAttribute('data-idx-block')
         );
 
-        let pageCursor = 1; // Conta a partire dal Frontespizio (esclude la Copertina)
+        let pageCursor = 1;
         const capPages = {};
         const parPages = {};
         let retroPage = null;
         let endPage = null;
 
         blocks.forEach(blk => {
-            if (blk.hasAttribute('data-no-page-count')) return;
-
             if (blk.hasAttribute('data-idx-retro')) retroPage = pageCursor;
             if (blk.hasAttribute('data-idx-cap')) {
                 const cId = blk.getAttribute('data-idx-cap');
@@ -2954,32 +2901,25 @@ function countRealPagesForBlock(block) {
             }
             if (blk.hasAttribute('data-idx-end')) endPage = pageCursor;
 
-            const showBadge = !blk.hasAttribute('data-no-page-number');
-            blk.querySelectorAll('.header-page-badge').forEach(badge => {
-                badge.innerText = showBadge ? `Pag. ${pageCursor}` : '';
-            });
-
             pageCursor += countRealPagesForBlock(blk);
         });
 
-        if (indiceSheet) {
-            if (retroPage !== null) {
-                const el = indiceSheet.querySelector('[data-for-retro="true"]');
-                if (el) el.innerText = `Pag. ${retroPage}`;
-            }
-            if (Object.keys(capPages).length > 0) {
-                Object.keys(capPages).forEach(cId => {
-                    const el = indiceSheet.querySelector(`[data-for-cap="${cId}"]`);
-                    if (el) el.innerText = `Pag. ${capPages[cId]}`;
-                });
-                Object.keys(parPages).forEach(pId => {
-                    const el = indiceSheet.querySelector(`[data-for-par="${pId}"]`);
-                    if (el) el.innerText = `Pag. ${parPages[pId]}`;
-                });
-                if (endPage !== null) {
-                    const el = indiceSheet.querySelector('[data-for-end="true"]');
-                    if (el) el.innerText = `Pag. ${endPage}`;
-                }
+        if (retroPage !== null) {
+            const el = indiceSheet.querySelector('[data-for-retro="true"]');
+            if (el) el.innerText = `Pag. ${retroPage}`;
+        }
+        if (Object.keys(capPages).length > 0) {
+            Object.keys(capPages).forEach(cId => {
+                const el = indiceSheet.querySelector(`[data-for-cap="${cId}"]`);
+                if (el) el.innerText = `Pag. ${capPages[cId]}`;
+            });
+            Object.keys(parPages).forEach(pId => {
+                const el = indiceSheet.querySelector(`[data-for-par="${pId}"]`);
+                if (el) el.innerText = `Pag. ${parPages[pId]}`;
+            });
+            if (endPage !== null) {
+                const el = indiceSheet.querySelector('[data-for-end="true"]');
+                if (el) el.innerText = `Pag. ${endPage}`;
             }
         }
 
