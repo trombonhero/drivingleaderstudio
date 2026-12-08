@@ -209,13 +209,14 @@
         }
         .kdp-spine-guide { border-left: 1px dashed rgba(245, 158, 11, 0.35); border-right: 1px dashed rgba(245, 158, 11, 0.35); }
         .kdp-barcode-guide { border: 1px dashed rgba(148, 163, 184, 0.45); color: #64748B; }
-        .payhip-cover-sheet { width: 210mm; height: 296.8mm; background: #0F172A !important; color: #FFFFFF; font-family: 'Segoe UI', Arial, sans-serif; padding: 17mm 17mm 15mm 17mm; box-sizing: border-box; margin: 0; display: flex; flex-direction: column; justify-content: space-between; align-items: center; text-align: center; overflow: hidden; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        .payhip-cover-sheet { width: 210mm; height: 297mm; background: #0F172A !important; color: #FFFFFF; font-family: 'Segoe UI', Arial, sans-serif; padding: 17mm 17mm 15mm 17mm; box-sizing: border-box; margin: 0; display: flex; flex-direction: column; justify-content: space-between; align-items: center; text-align: center; overflow: hidden; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
         #print-area.live-edit-mode .live-edit-paper > .a4-sheet.payhip-cover-wrapper { padding: 0 !important; background: #0F172A !important; overflow: hidden; }
         @media print {
             .kdp-spine-guide { border: none !important; }
             .kdp-barcode-guide { border: none !important; color: transparent !important; }
             #print-area.live-edit-mode .live-edit-paper > .a4-sheet.payhip-cover-wrapper,
-            .payhip-cover-wrapper { width: 210mm !important; height: 296.8mm !important; min-height: 296.8mm !important; max-height: 296.8mm !important; margin: 0 !important; padding: 0 !important; background: #0F172A !important; position: relative !important; z-index: 2000 !important; overflow: hidden !important; box-sizing: border-box !important; }
+            .payhip-cover-wrapper { width: 190mm !important; height: 276.5mm !important; min-height: 276.5mm !important; max-height: 276.5mm !important; margin: 0 !important; padding: 0 !important; background: #0F172A !important; position: relative !important; z-index: 2000 !important; overflow: visible !important; box-sizing: border-box !important; }
+            .payhip-cover-sheet { position: absolute !important; left: -10mm !important; top: -10mm !important; width: 210mm !important; height: 297mm !important; z-index: 2000 !important; }
         }
         ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.5); border-radius: 10px;}
@@ -3029,17 +3030,6 @@ function getA4SafeTableHeightPx() {
 
         let payhipStyle = document.getElementById('payhip-cover-batch-style');
         if (payhipStyle) payhipStyle.remove();
-        if (wantCopertinaPayhip) {
-            payhipStyle = document.createElement('style');
-            payhipStyle.id = 'payhip-cover-batch-style';
-            payhipStyle.textContent = `
-                @media print {
-                    @page :first { size: A4 portrait; margin: 0; }
-                    #print-area .print-footer { left: 10mm !important; width: 190mm !important; bottom: 10mm !important; height: 14mm !important; box-sizing: border-box !important; }
-                }
-            `;
-            document.head.appendChild(payhipStyle);
-        }
 
         if (isLiveEdit) {
             printArea.classList.add('live-edit-mode');
