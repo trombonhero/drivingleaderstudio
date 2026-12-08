@@ -1792,7 +1792,7 @@ function createPrintHeader(meta, docTitle) {
             <div class="print-header-container">
                 <div style="display:flex; justify-content: space-between; align-items: baseline;">
                     <p class="print-header-aula">${brandLabel} <span style="color:#555;">| <span class="live-aula-target">${meta.aula || docTitle}</span></span></p>
-                    ${meta.tempo ? `<span style="font-size: 9pt; font-weight: bold; color: #555;"><i class="fa-regular fa-clock"></i> ${meta.tempo}</span>` : ''}
+                    <span style="font-size: 9pt; font-weight: bold; color: #555;">${meta.tempo ? `<i class="fa-regular fa-clock"></i> ${meta.tempo}` : ''}<span class="header-pag-num" data-has-tempo="${meta.tempo ? '1' : '0'}"></span></span>
                 </div>
                 <h1 class="print-header-ob">${meta.argomento || 'Documento senza titolo'}</h1>
                 <h2 class="print-header-arg">${meta.obiettivo || ''}</h2>
@@ -1979,7 +1979,7 @@ function createPrintHeader(meta, docTitle) {
                         ${(document.getElementById('batch-brand-personale') && document.getElementById('batch-brand-personale').checked) ? 'DALLA NORMA ALLA STRADA' : 'CONTI AUTOSCUOLE'} <span style="font-weight: normal; color: #444;">| ROADMAP COMPETENZE</span>
                     </p>
                     <span style="font-size: 9pt; font-weight: 800; color: #000; font-family: monospace;">
-                        ${totalObiettiviCount} Competenze ${timeStr ? `• Totale: ~${timeStr}` : ''}
+                        ${totalObiettiviCount} Competenze ${timeStr ? `• Totale: ~${timeStr}` : ''}<span class="header-pag-num" data-has-tempo="1"></span>
                     </span>
                 </div>
                 <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-top: 6px;">
@@ -2426,12 +2426,8 @@ function generateIndiceSheetHtml(selectedDocs, opts) {
             capCompetenze += compCount;
             capMinutes += mins;
 
-            // Pulisce eventuale prefisso lungo ripetuto nel titolo paragrafo
+            // Mantiene esattamente il titolo originale del paragrafo salvato in archivio
             let parTitle = (doc.argomento || "Modulo").trim();
-            parTitle = parTitle.replace(/^\d+\.\s*Obiettivo\s+[\d\.]+\s*Par\.\s*\d+\s*/i, '');
-            if (!/^\d+\.\d+/.test(parTitle)) {
-                parTitle = `${capIdx + 1}.${parIdx + 1} ${parTitle}`;
-            }
 
             parsList.push({
                 title: parTitle,
@@ -2443,18 +2439,13 @@ function generateIndiceSheetHtml(selectedDocs, opts) {
         grandTotalCompetenze += capCompetenze;
         grandTotalMinutes += capMinutes;
 
-        // Separa intestazione Capitolo/Obiettivo dal sottotitolo descrittivo
-        let capCode = `CAPITOLO ${capIdx + 1}`;
+        // Mantiene esattamente il titolo originale del capitolo/obiettivo selezionato
+        let capCode = "";
         let capDesc = capRaw.trim();
         const dashSplit = capRaw.match(/^(.+?)\s*[-–—]\s*(.+)$/);
         if (dashSplit) {
-            const leftClean = dashSplit[1].replace(/^\d+\.\s*/, '').trim().toUpperCase();
-            capCode = leftClean.startsWith('CAPITOLO') ? leftClean : `CAPITOLO ${capIdx + 1} — ${leftClean}`;
-            let rightClean = dashSplit[2].trim();
-            if (rightClean === rightClean.toUpperCase()) {
-                rightClean = rightClean.charAt(0).toUpperCase() + rightClean.slice(1).toLowerCase();
-            }
-            capDesc = rightClean;
+            capCode = dashSplit[1].trim().toUpperCase();
+            capDesc = dashSplit[2].trim();
         }
 
         chaptersData.push({
@@ -2497,7 +2488,7 @@ function generateIndiceSheetHtml(selectedDocs, opts) {
 
         chaptersHtml += `
             <div class="ind-cap-block">
-                <div class="ind-cap-code">${ch.capCode}</div>
+                ${ch.capCode ? `<div class="ind-cap-code">${ch.capCode}</div>` : ''}
                 <div class="ind-cap-row">
                     <a href="#idx-cap-${capIdx}" class="ind-link">
                         <span>${ch.capDesc} (${ch.competenze} Competenze &bull; ~${ch.mins.toLocaleString('it-IT')} min)</span>
@@ -2868,7 +2859,6 @@ function countRealPagesForBlock(block) {
 
     function syncIndexPageNumbers(container) {
         const indiceSheet = container.querySelector('.indice-sheet');
-        if (!indiceSheet) return;
 
         const isAlreadyVisible = container.classList.contains('live-edit-paper');
         const prevStyle = container.getAttribute('style') || '';
@@ -2901,25 +2891,35 @@ function countRealPagesForBlock(block) {
             }
             if (blk.hasAttribute('data-idx-end')) endPage = pageCursor;
 
+            blk.querySelectorAll('.header-pag-num').forEach(el => {
+                if (el.getAttribute('data-has-tempo') === '1') {
+                    el.innerHTML = ` &bull; Pag. ${pageCursor}`;
+                } else {
+                    el.innerText = `Pag. ${pageCursor}`;
+                }
+            });
+
             pageCursor += countRealPagesForBlock(blk);
         });
 
-        if (retroPage !== null) {
-            const el = indiceSheet.querySelector('[data-for-retro="true"]');
-            if (el) el.innerText = `Pag. ${retroPage}`;
-        }
-        if (Object.keys(capPages).length > 0) {
-            Object.keys(capPages).forEach(cId => {
-                const el = indiceSheet.querySelector(`[data-for-cap="${cId}"]`);
-                if (el) el.innerText = `Pag. ${capPages[cId]}`;
-            });
-            Object.keys(parPages).forEach(pId => {
-                const el = indiceSheet.querySelector(`[data-for-par="${pId}"]`);
-                if (el) el.innerText = `Pag. ${parPages[pId]}`;
-            });
-            if (endPage !== null) {
-                const el = indiceSheet.querySelector('[data-for-end="true"]');
-                if (el) el.innerText = `Pag. ${endPage}`;
+        if (indiceSheet) {
+            if (retroPage !== null) {
+                const el = indiceSheet.querySelector('[data-for-retro="true"]');
+                if (el) el.innerText = `Pag. ${retroPage}`;
+            }
+            if (Object.keys(capPages).length > 0) {
+                Object.keys(capPages).forEach(cId => {
+                    const el = indiceSheet.querySelector(`[data-for-cap="${cId}"]`);
+                    if (el) el.innerText = `Pag. ${capPages[cId]}`;
+                });
+                Object.keys(parPages).forEach(pId => {
+                    const el = indiceSheet.querySelector(`[data-for-par="${pId}"]`);
+                    if (el) el.innerText = `Pag. ${parPages[pId]}`;
+                });
+                if (endPage !== null) {
+                    const el = indiceSheet.querySelector('[data-for-end="true"]');
+                    if (el) el.innerText = `Pag. ${endPage}`;
+                }
             }
         }
 
