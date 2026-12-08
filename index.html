@@ -110,11 +110,14 @@
         #print-area { display: none; }
         #print-area.live-edit-mode { display: block !important; position: fixed; inset: 0; z-index: 99999; background: #94a3b8; overflow-y: auto; padding: 74px 20px 50px 20px; color: black !important; font-family: 'Segoe UI', Arial, sans-serif; font-size: 10pt !important; }
         #print-area.live-edit-mode .live-edit-paper { max-width: 210mm; margin: 0 auto; background: transparent; padding: 0; outline: none; color: #000 !important; font-size: 10pt !important; }
-        #print-area.live-edit-mode .live-edit-paper > .a4-sheet { width: 210mm; min-height: 297mm; background: #ffffff; padding: 11mm 12.5mm; margin: 0 auto 24px auto; box-shadow: 0 14px 32px rgba(15, 23, 42, 0.35); border-radius: 3px; position: relative; box-sizing: border-box; font-size: 10pt !important; }
+        #print-area.live-edit-mode .live-edit-paper > .a4-sheet { width: 210mm; min-height: 297mm; background: #ffffff; padding: 10mm; margin: 0 auto 24px auto; box-shadow: 0 14px 32px rgba(15, 23, 42, 0.35); border-radius: 3px; position: relative; box-sizing: border-box; font-size: 10pt !important; }
         #print-area.live-edit-mode .live-edit-paper > .a4-blank-notice { width: 210mm; background: #f8fafc; border: 2px dashed #64748b; padding: 12px 16px; margin: 0 auto 24px auto; border-radius: 6px; text-align: center; font-size: 12px; font-weight: 700; color: #334155; }
-        .a4-break-marker { position: absolute; left: 8mm; right: 8mm; border-top: 2px dashed #dc2626; pointer-events: none; z-index: 50; display: flex; flex-direction: column; align-items: center; }
-        .a4-break-marker span { background: #dc2626; color: #ffffff; font-size: 9px; font-weight: 800; letter-spacing: 0.4px; padding: 2px 10px; border-radius: 0 0 6px 6px; box-shadow: 0 2px 6px rgba(220,38,38,0.35); max-width: 95%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .a4-footer-zone { position: absolute; bottom: 11mm; left: 12.5mm; right: 12.5mm; height: 22mm; border-top: 1.5px solid #cbd5e1; background: rgba(248, 250, 252, 0.92); display: flex; align-items: center; justify-content: space-between; padding: 4px 6px 0 6px; font-size: 7.5pt; color: #64748b; pointer-events: none; z-index: 40; }
+        .a4-break-marker { position: absolute; left: 6mm; right: 6mm; border-top: 2px dashed #dc2626; pointer-events: none; z-index: 50; display: flex; flex-direction: column; align-items: center; }
+        .a4-break-marker > span.no-print { background: #dc2626; color: #ffffff; font-size: 9px; font-weight: 800; letter-spacing: 0.4px; padding: 2px 10px; border-radius: 0 0 6px 6px; box-shadow: 0 2px 6px rgba(220,38,38,0.35); max-width: 95%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .a4-footer-zone { position: absolute; bottom: 10mm; left: 10mm; right: 10mm; height: 22mm; border-top: 1.5px solid #cbd5e1; background: rgba(248, 250, 252, 0.92); display: flex; align-items: center; justify-content: space-between; padding: 4px 6px 0 6px; font-size: 7.5pt; color: #64748b; pointer-events: none; z-index: 40; }
+        .live-page-num { pointer-events: auto; cursor: text; font-family: 'Segoe UI', Arial, sans-serif; font-size: 8.5pt; font-weight: 800; color: #1e3a8a; background: #eff6ff; border: 1px dashed #93c5fd; padding: 1px 8px; border-radius: 4px; min-width: 22px; text-align: center; display: inline-block; }
+        .live-page-num:empty { background: #fef2f2; border-color: #fca5a5; min-width: 18px; }
+        .a4-break-marker .live-page-num { margin-top: 3px; }
         #print-area.live-edit-mode .print-footer,
         #print-area.live-edit-mode .ui-header-box { display: none !important; }
 
@@ -191,7 +194,7 @@
         #print-area.live-edit-mode .ind-pag { font-family: monospace; font-weight: 800; color: #1e3a8a !important; background: #eff6ff; border: 1px dashed #93c5fd; padding: 0 5px; border-radius: 3px; white-space: nowrap; flex-shrink: 0; cursor: text; }
         a.ind-link { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; width: 100%; color: inherit !important; text-decoration: none !important; }
         @media print {
-            #live-edit-toolbar, .a4-break-marker { display: none !important; }
+            #live-edit-toolbar { display: none !important; }
             #print-area.live-edit-mode .force-break-before { border-top: none !important; padding-top: 0 !important; }
             #print-area.live-edit-mode .force-break-before::before { display: none !important; }
             #print-area.live-edit-mode { position: static !important; background: white !important; padding: 0 !important; overflow: visible !important; }
@@ -199,15 +202,20 @@
             #print-area.live-edit-mode .live-edit-paper > .a4-sheet { width: auto !important; min-height: 0 !important; padding: 0 !important; margin: 0 !important; box-shadow: none !important; border-radius: 0 !important; }
             #print-area.live-edit-mode .live-edit-paper > .a4-blank-notice { width: auto !important; border: none !important; background: transparent !important; color: transparent !important; padding: 0 !important; margin: 0 !important; height: 1px !important; overflow: hidden !important; }
             #print-area.live-edit-mode .print-footer { display: flex !important; }
+            .a4-footer-zone { border: none !important; background: transparent !important; bottom: auto !important; top: 265mm !important; left: 0 !important; right: 0 !important; height: auto !important; padding: 0 !important; justify-content: center !important; z-index: 1500 !important; }
+            .a4-break-marker { border: none !important; background: transparent !important; left: 0 !important; right: 0 !important; justify-content: center !important; z-index: 1500 !important; }
+            .live-page-num { background: transparent !important; border: none !important; color: #334155 !important; font-size: 8pt !important; font-weight: 800 !important; padding: 0 !important; margin: 0 !important; }
+            .live-page-num:empty { display: none !important; }
         }
         .kdp-spine-guide { border-left: 1px dashed rgba(245, 158, 11, 0.35); border-right: 1px dashed rgba(245, 158, 11, 0.35); }
         .kdp-barcode-guide { border: 1px dashed rgba(148, 163, 184, 0.45); color: #64748B; }
-        .payhip-cover-sheet { width: 210mm; height: 297mm; background: #0F172A !important; color: #FFFFFF; font-family: 'Segoe UI', Arial, sans-serif; padding: 17mm 17mm 15mm 17mm; box-sizing: border-box; margin: 0; display: flex; flex-direction: column; justify-content: space-between; align-items: center; text-align: center; overflow: hidden; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        .payhip-cover-sheet { width: 210mm; height: 296.8mm; background: #0F172A !important; color: #FFFFFF; font-family: 'Segoe UI', Arial, sans-serif; padding: 17mm 17mm 15mm 17mm; box-sizing: border-box; margin: 0; display: flex; flex-direction: column; justify-content: space-between; align-items: center; text-align: center; overflow: hidden; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
         #print-area.live-edit-mode .live-edit-paper > .a4-sheet.payhip-cover-wrapper { padding: 0 !important; background: #0F172A !important; overflow: hidden; }
         @media print {
             .kdp-spine-guide { border: none !important; }
             .kdp-barcode-guide { border: none !important; color: transparent !important; }
-            .payhip-cover-wrapper { width: 210mm !important; height: 297mm !important; margin: 0 !important; padding: 0 !important; background: #0F172A !important; position: relative; z-index: 2000; overflow: hidden; }
+            #print-area.live-edit-mode .live-edit-paper > .a4-sheet.payhip-cover-wrapper,
+            .payhip-cover-wrapper { width: 210mm !important; height: 296.8mm !important; min-height: 296.8mm !important; max-height: 296.8mm !important; margin: 0 !important; padding: 0 !important; background: #0F172A !important; position: relative !important; z-index: 2000 !important; overflow: hidden !important; box-sizing: border-box !important; }
         }
         ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.5); border-radius: 10px;}
@@ -222,11 +230,11 @@
             #app-ui, #maximize-backdrop, #batch-action-bar, .ui-header-box { display: none !important; }
             #print-area { display: block !important; padding: 0 !important; font-family: 'Segoe UI', Arial, sans-serif; overflow: visible !important; }
             
-            /* Margini KDP-ready (11mm alto/basso, 12.5mm lato rilegatura e taglio) */
-            @page { size: A4 portrait; margin: 11mm 12.5mm !important; } 
+            /* Margine pulito originale di 10mm (senza !important per consentire @page :first a 0mm sulla copertina) */
+            @page { size: A4 portrait; margin: 10mm; } 
             
             /* Footer fisso a fondo pagina */
-            .print-footer { position: fixed; bottom: 0; left: 0; width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; border-top: 1.5px solid #cbd5e1; padding-top: 5px; font-size: 8pt; color: #475569; background: white; z-index: 1000; height: 14mm; overflow: hidden !important; page-break-inside: avoid !important; break-inside: avoid !important; }
+            .print-footer { position: fixed; bottom: 0; left: 0; width: 100%; display: flex; align-items: center; justify-content: space-between; border-top: 1.5px solid #cbd5e1; padding-top: 6px; font-size: 8pt; color: #475569; background: white; z-index: 1000; height: 14mm; overflow: hidden !important; page-break-inside: avoid !important; break-inside: avoid !important; }
             .print-footer img { height: 22px; max-height: 22px; object-fit: contain; display: block; margin-bottom: 2px; }
             .print-footer-text { font-weight: 800; letter-spacing: 0.5px; }
 
@@ -2078,7 +2086,7 @@ function generatePayhipCoverSheetHtml(aulaStr) {
     if (eyeEl && eyeEl.value.trim() && !(isMerci && eyeEl.value.trim().includes('1.5 - 1.6'))) eyebrow = eyeEl.value.trim();
 
     return `
-        <div class="batch-page payhip-cover-wrapper" data-no-footer-preview="true" data-single-page="true">
+        <div class="batch-page payhip-cover-wrapper" data-no-footer-preview="true" data-single-page="true" data-no-page-count="true" data-no-page-number="true">
             <div class="payhip-cover-sheet">
                 ${buildFrontCoverInnerHtml(t1, t2, subOp, eyebrow)}
             </div>
@@ -2091,7 +2099,7 @@ function generateFrontespizioSheetHtml(aulaStr) {
     const year = new Date().getFullYear();
 
     return `
-        <div class="batch-page" data-no-footer-preview="true">
+        <div class="batch-page" data-no-footer-preview="true" data-no-page-number="true">
             <div style="font-family: 'Segoe UI', Arial, sans-serif; color: #000000; display: flex; flex-direction: column; justify-content: space-between; min-height: 256mm; max-height: 264mm; padding: 2mm 4mm; box-sizing: border-box;">
                 
                 <!-- INTESTAZIONE COLLANA -->
@@ -2218,7 +2226,7 @@ function generateRetroMetodoSheetHtml(aulaStr) {
     `;
 
     return `
-        <div class="batch-page" data-idx-retro="true">
+        <div class="batch-page" data-idx-retro="true" data-no-page-number="true">
             <table class="print-table">
                 <thead class="print-thead"><tr><td>${headerHtml}</td></tr></thead>
                 <tfoot class="print-tfoot"><tr><td style="height: 22mm; border: none; padding: 0;"></td></tr></tfoot>
@@ -2573,7 +2581,7 @@ function generateIndiceSheetHtml(selectedDocs, opts) {
     `;
 
     return `
-        <div class="batch-page">
+        <div class="batch-page" data-no-page-number="true">
             <table class="print-table">
                 <thead class="print-thead"><tr><td>${headerHtml}</td></tr></thead>
                 <tfoot class="print-tfoot"><tr><td style="height: 22mm; border: none; padding: 0;"></td></tr></tfoot>
@@ -2760,15 +2768,15 @@ function mmToPx(mm) {
         return px;
     }
 
-    function getA4SafeTableHeightPx() {
-        // 297mm A4 - 22mm margini @page (11mm x 2) - 2mm tolleranza = 273mm reali utili
-        return mmToPx(273);
+function getA4SafeTableHeightPx() {
+        // 297mm A4 - 20mm margini @page (10mm x 2) - 17mm margine sicurezza footer/browser = 260mm utili
+        return mmToPx(260);
     }
 
     function autoFitDispenseForPrint(container) {
-        // Scala fissa e identica su tutto il manuale: nessuna variazione automatica per pagina
+        // Dimensione originale 100% senza riduzioni
         container.querySelectorAll('.dispensa-page').forEach(dp => {
-            dp.style.zoom = '0.94';
+            dp.style.zoom = '1';
         });
     }
 
@@ -2782,11 +2790,9 @@ function mmToPx(mm) {
         const tfootPx = hasTfoot ? contentEl.querySelector('tfoot.print-tfoot').offsetHeight : mmToPx(22);
         const theadPx = contentEl.querySelector('thead.print-thead') ? contentEl.querySelector('thead.print-thead').offsetHeight : 0;
 
-        // Sottrae la barra di controllo .no-print che in stampa sparisce
         const controlBar = sheet.querySelector('.no-print');
         const controlBarH = controlBar ? controlBar.offsetHeight + 8 : 0;
 
-        // Spazio netto per il corpo centrale su OGNI pagina (sottraendo sia Header che Footer)
         const usableBodyPerPagePx = Math.max(450, safeTablePx - theadPx - tfootPx);
         const actualBodyH = contentEl.offsetHeight - theadPx - (hasTfoot ? tfootPx : 0) - controlBarH;
         const statusBadge = sheet.querySelector('.page-status-badge');
@@ -2802,7 +2808,6 @@ function mmToPx(mm) {
         } else {
             const overflowPx = Math.round(actualBodyH - usableBodyPerPagePx);
             const pageCount = 1 + Math.ceil(overflowPx / usableBodyPerPagePx);
-            const isDispensa = !!sheet.querySelector('.dispensa-page');
             const headerTitleEl = contentEl.querySelector('.print-header-ob');
             const headerTitleShort = headerTitleEl ? headerTitleEl.innerText.trim().slice(0, 42) : 'Intestazione capitolo';
 
@@ -2818,10 +2823,11 @@ function mmToPx(mm) {
                 const breakY = tbodyStartY + (p * usableBodyPerPagePx);
                 if (breakY < sheet.scrollHeight - 20) {
                     const marker = document.createElement('div');
-                    marker.className = 'a4-break-marker no-print';
+                    marker.className = 'a4-break-marker';
                     marker.setAttribute('contenteditable', 'false');
+                    marker.setAttribute('data-subpage', String(p));
                     marker.style.top = breakY + 'px';
-                    marker.innerHTML = `<span>✂️ Fine Pag. ${p} (Footer) &mdash; Inizio Pag. ${p + 1} (Header ripetuto: ${headerTitleShort}…)</span>`;
+                    marker.innerHTML = `<span class="no-print">✂️ Fine Pag. ${p} (Footer) &mdash; Inizio Pag. ${p + 1} (Header ripetuto: ${headerTitleShort}…)</span>`;
                     sheet.appendChild(marker);
                 }
             }
@@ -2846,7 +2852,6 @@ function mmToPx(mm) {
             const target = td ? td.firstElementChild : block.firstElementChild;
             if (!target) return;
 
-            const fixedZoom = Math.round((parseFloat(target.style.zoom) || 1) * 100);
             const bar = document.createElement('div');
             bar.className = 'no-print';
             bar.setAttribute('contenteditable', 'false');
@@ -2854,7 +2859,7 @@ function mmToPx(mm) {
             bar.innerHTML = `
                 <span class="page-status-badge" style="font-size:11px; font-weight:800; padding:2px 8px; border-radius:4px; border:1px solid #cbd5e1;">Calcolo...</span>
                 <span style="font-size:11px; font-weight:700; color:#475569; background:#f1f5f9; border:1px solid #cbd5e1; padding:2px 8px; border-radius:4px;">
-                    Formato Fisso Uniforme: <strong>${fixedZoom}%</strong>
+                    Scala Testo: <strong>100%</strong>
                 </span>
             `;
             if (td) td.insertBefore(bar, target);
@@ -2862,11 +2867,12 @@ function mmToPx(mm) {
 
             if (!block.hasAttribute('data-no-footer-preview')) {
                 const footerPreview = document.createElement('div');
-                footerPreview.className = 'a4-footer-zone no-print';
+                footerPreview.className = 'a4-footer-zone';
                 footerPreview.setAttribute('contenteditable', 'false');
                 footerPreview.innerHTML = `
-                    <span style="font-weight:800;">${footerLeftLabel}</span>
-                    <span style="font-style:italic;">A cura di Michele Fortunato &copy; ${new Date().getFullYear()}</span>
+                    <span class="no-print" style="font-weight:800;">${footerLeftLabel}</span>
+                    <span class="live-page-num-slot"></span>
+                    <span class="no-print" style="font-style:italic;">A cura di Michele Fortunato &copy; ${new Date().getFullYear()}</span>
                 `;
                 block.appendChild(footerPreview);
             }
@@ -2875,15 +2881,17 @@ function mmToPx(mm) {
         });
 
         let editTimer = null;
-        paperEl.addEventListener('input', () => {
+        paperEl.addEventListener('input', (e) => {
+            if (e.target && e.target.classList && e.target.classList.contains('live-page-num')) return;
             clearTimeout(editTimer);
             editTimer = setTimeout(() => {
                 paperEl.querySelectorAll('.a4-sheet').forEach(s => refreshSheetPagination(s));
-            }, 250);
+                syncIndexPageNumbers(paperEl, true);
+            }, 300);
         });
     }
 
-function countRealPagesForBlock(block) {
+    function countRealPagesForBlock(block) {
         if (!block) return 0;
         if (block.hasAttribute('data-single-page')) return 1;
         if (block.style && block.style.height === '1px') return 1;
@@ -2905,12 +2913,11 @@ function countRealPagesForBlock(block) {
         return 1 + Math.ceil(overflowPx / usableBodyPerPagePx);
     }
 
-    function syncIndexPageNumbers(container) {
+    function syncIndexPageNumbers(container, skipIndexTextUpdate = false) {
         const indiceSheet = container.querySelector('.indice-sheet');
-        if (!indiceSheet) return;
-
         const isAlreadyVisible = container.classList.contains('live-edit-paper');
         const prevStyle = container.getAttribute('style') || '';
+
         if (!isAlreadyVisible) {
             container.classList.add('live-edit-mode');
             container.style.cssText = 'display:block !important; position:fixed; left:-9999px; top:0; width:210mm; padding:0; visibility:hidden;';
@@ -2922,13 +2929,16 @@ function countRealPagesForBlock(block) {
             el.hasAttribute('data-idx-block')
         );
 
-        let pageCursor = 1;
+        let pageCursor = 1; // Conta a partire dal Frontespizio (esclude la Copertina)
         const capPages = {};
         const parPages = {};
         let retroPage = null;
         let endPage = null;
 
         blocks.forEach(blk => {
+            // La copertina non conta come pagina
+            if (blk.hasAttribute('data-no-page-count')) return;
+
             if (blk.hasAttribute('data-idx-retro')) retroPage = pageCursor;
             if (blk.hasAttribute('data-idx-cap')) {
                 const cId = blk.getAttribute('data-idx-cap');
@@ -2940,25 +2950,61 @@ function countRealPagesForBlock(block) {
             }
             if (blk.hasAttribute('data-idx-end')) endPage = pageCursor;
 
-            pageCursor += countRealPagesForBlock(blk);
+            const blockPages = countRealPagesForBlock(blk);
+            const showFooterNum = !blk.hasAttribute('data-no-page-number');
+
+            // Aggiorna i numeri di pagina al centro del footer per questo blocco
+            blk.querySelectorAll('.live-page-num').forEach(n => n.remove());
+            if (showFooterNum) {
+                if (isAlreadyVisible) {
+                    const slot0 = blk.querySelector('.a4-footer-zone .live-page-num-slot');
+                    if (slot0) {
+                        slot0.innerHTML = `<span class="live-page-num" contenteditable="true" title="Modifica o cancella numero pagina">${pageCursor}</span>`;
+                    }
+                    blk.querySelectorAll('.a4-break-marker').forEach(mk => {
+                        const subIdx = parseInt(mk.getAttribute('data-subpage') || '1', 10);
+                        const pageNumVal = pageCursor + subIdx;
+                        mk.style.setProperty('--print-top', `calc(${subIdx} * 277mm + 265mm)`);
+                        const numEl = document.createElement('span');
+                        numEl.className = 'live-page-num';
+                        numEl.setAttribute('contenteditable', 'true');
+                        numEl.setAttribute('title', 'Modifica o cancella numero pagina');
+                        numEl.innerText = String(pageNumVal);
+                        mk.appendChild(numEl);
+                    });
+                } else {
+                    blk.style.position = 'relative';
+                    for (let p = 0; p < blockPages; p++) {
+                        const numEl = document.createElement('span');
+                        numEl.className = 'live-page-num';
+                        numEl.style.cssText = `position:absolute; left:50%; transform:translateX(-50%); top:calc(${p} * 277mm + 265mm); z-index:1500;`;
+                        numEl.innerText = String(pageCursor + p);
+                        blk.appendChild(numEl);
+                    }
+                }
+            }
+
+            pageCursor += blockPages;
         });
 
-        if (retroPage !== null) {
-            const el = indiceSheet.querySelector('[data-for-retro="true"]');
-            if (el) el.innerText = `Pag. ${retroPage}`;
-        }
-        if (Object.keys(capPages).length > 0) {
-            Object.keys(capPages).forEach(cId => {
-                const el = indiceSheet.querySelector(`[data-for-cap="${cId}"]`);
-                if (el) el.innerText = `Pag. ${capPages[cId]}`;
-            });
-            Object.keys(parPages).forEach(pId => {
-                const el = indiceSheet.querySelector(`[data-for-par="${pId}"]`);
-                if (el) el.innerText = `Pag. ${parPages[pId]}`;
-            });
-            if (endPage !== null) {
-                const el = indiceSheet.querySelector('[data-for-end="true"]');
-                if (el) el.innerText = `Pag. ${endPage}`;
+        if (indiceSheet && !skipIndexTextUpdate) {
+            if (retroPage !== null) {
+                const el = indiceSheet.querySelector('[data-for-retro="true"]');
+                if (el) el.innerText = `Pag. ${retroPage}`;
+            }
+            if (Object.keys(capPages).length > 0) {
+                Object.keys(capPages).forEach(cId => {
+                    const el = indiceSheet.querySelector(`[data-for-cap="${cId}"]`);
+                    if (el) el.innerText = `Pag. ${capPages[cId]}`;
+                });
+                Object.keys(parPages).forEach(pId => {
+                    const el = indiceSheet.querySelector(`[data-for-par="${pId}"]`);
+                    if (el) el.innerText = `Pag. ${parPages[pId]}`;
+                });
+                if (endPage !== null) {
+                    const el = indiceSheet.querySelector('[data-for-end="true"]');
+                    if (el) el.innerText = `Pag. ${endPage}`;
+                }
             }
         }
 
@@ -2976,6 +3022,8 @@ function countRealPagesForBlock(block) {
         const isLiveEdit = document.getElementById('batch-live-edit') && document.getElementById('batch-live-edit').checked;
         const wantCopertinaPayhip = document.getElementById('batch-copertina-payhip') && document.getElementById('batch-copertina-payhip').checked;
         const printArea = document.getElementById('print-area');
+        if (!printArea) return;
+
         const originalTitle = document.title;
         const targetTitle = getAutomatedPrintName(built.baseName, built.meta);
 
@@ -2986,8 +3034,7 @@ function countRealPagesForBlock(block) {
             payhipStyle.id = 'payhip-cover-batch-style';
             payhipStyle.textContent = `
                 @media print {
-                    @page :first { size: A4 portrait; margin: 0 !important; }
-                    #print-area .print-footer { left: 0 !important; right: 25mm !important; bottom: 22mm !important; width: auto !important; }
+                    @page :first { size: A4 portrait; margin: 0; }
                 }
             `;
             document.head.appendChild(payhipStyle);
@@ -3004,7 +3051,7 @@ function countRealPagesForBlock(block) {
                         <button type="button" onmousedown="event.preventDefault(); toggleManualBreakAtCursor()" title="Manda a capo il blocco selezionato (Ctrl+Invio)" class="bg-indigo-600 hover:bg-indigo-500 text-white border border-indigo-400 px-2.5 py-1.5 rounded-lg font-bold text-xs transition flex items-center gap-1">
                             <i class="fa-solid fa-turn-down"></i> Sposta a capo
                         </button>
-                        <button type="button" onclick="syncIndexPageNumbers(document.querySelector('.live-edit-paper'))" title="Ricalcola tutti i numeri di pagina nell'Indice" class="bg-teal-600 hover:bg-teal-500 text-white border border-teal-400 px-2.5 py-1.5 rounded-lg font-bold text-xs transition flex items-center gap-1">
+                        <button type="button" onclick="syncIndexPageNumbers(document.querySelector('.live-edit-paper'))" title="Ricalcola tutti i numeri di pagina nell'Indice e nel Footer" class="bg-teal-600 hover:bg-teal-500 text-white border border-teal-400 px-2.5 py-1.5 rounded-lg font-bold text-xs transition flex items-center gap-1">
                             <i class="fa-solid fa-rotate"></i> Aggiorna Pag. Indice
                         </button>
                     </div>
@@ -3040,10 +3087,18 @@ function countRealPagesForBlock(block) {
     }
 
     function triggerLiveEditWindowPrint(pdfTitle) {
+        // Posiziona i numeri delle sotto-pagine alla coordinata di stampa esatta senza toccare i valori modificati a mano
+        document.querySelectorAll('#print-area.live-edit-mode .a4-break-marker').forEach(mk => {
+            const subIdx = parseInt(mk.getAttribute('data-subpage') || '1', 10);
+            mk.style.top = `calc(${subIdx} * 277mm + 265mm)`;
+        });
         const originalTitle = document.title;
         document.title = pdfTitle;
         window.print();
-        setTimeout(() => { document.title = originalTitle; }, 1000);
+        setTimeout(() => {
+            document.title = originalTitle;
+            document.querySelectorAll('#print-area.live-edit-mode .a4-sheet').forEach(s => refreshSheetPagination(s));
+        }, 1000);
     }
 
     function closeLiveEditPrint() {
